@@ -23,11 +23,18 @@
   /* the same 73 configurations regrouped by primary capability (window.RONDO_CAPS / RONDO_CAP); inside a
      capability pile the dealt grid is sectioned by embodiment */
   const CAP = window.RONDO_CAP || {};
+  const GLYPH = {
+    TS: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>',
+    PC: '<path d="M2 12h6M16 12h6M5 9l3 3-3 3M19 9l-3 3 3 3M12 4v16"/>',
+    MA: '<path d="M3 19C6 9 12 5 21 5" stroke-dasharray="2.2 2.6"/><circle cx="4.5" cy="17" r="2.4"/><path d="M17 2.5L21 5l-3 3.6"/>',
+    FR: '<path d="M3.5 17a8.5 8.5 0 0 1 17 0"/><path d="M12 17l4.5-5.5"/><circle cx="12" cy="17" r="1.6"/><path d="M5.5 11.5l1.4 1M18.5 11.5l-1.4 1M12 8.5v1.8"/>',
+    LHP: '<circle cx="4.5" cy="18" r="2.2"/><circle cx="12" cy="11" r="2.2"/><circle cx="19.5" cy="4.5" r="2.2"/><path d="M6.2 16.4l4.1-3.8M13.7 9.4l4.1-3.3"/>',
+  };
   const CSETS = (window.RONDO_CAPS || []).map(C => {
     const secs = [], items = [];
     SETS.forEach(S => { const own = S.items.filter(it => CAP[S.dir + it.id] === C.k).map(it => ({ ...it, sec: S.name }));
       if (own.length) { secs.push({ name: S.name }); items.push(...own); } });
-    return { k: C.k, name: C.name, secs, items, nv: items.filter(i => i.v).length };
+    return { k: C.k, name: C.name, secs, items, nv: items.filter(i => i.v).length, fold: true };
   }).filter(C => C.items.length);
 
   root.innerHTML = `<div class="stacks">
@@ -45,9 +52,18 @@
     const top = S.items.filter(i => i.v).slice(0, 4).reverse();          // last appended = top of the pile
     const cards = [0, 1, 2, 3].map(i => { const it = top[i - (4 - top.length)];
       return `<span class="pc" style="--r:${ROT[i]}deg;--j:${i}">${it ? `<img alt="" src="${it.poster}" loading="lazy" decoding="async">` : ''}</span>`; }).join('');
-    b.innerHTML = `<span class="pile">${cards}${S.nv ? '' : '<span class="pile-rec"><i></i>Recording</span>'}</span>
+    if (S.fold) {                                             // a macOS folder: back with tab, papers, front flap
+      b.className += ' fold';
+      const docs = S.items.filter(i => i.v).slice(0, 3).map((it, i) => `<span class="fd-doc" style="--i:${i}"><img alt="" src="${it.poster}" loading="lazy" decoding="async"></span>`).join('');
+      b.innerHTML = `<span class="fd"><svg class="fd-back" viewBox="0 0 100 80" aria-hidden="true"><path d="M6 9.5Q6 5 10.5 5H35Q38.3 5 40.2 7.6L42.6 11H89.5Q94 11 94 15.5V73.5Q94 78 89.5 78H10.5Q6 78 6 73.5Z"/></svg>
+        <span class="fd-mouth">${docs}</span>
+        <span class="fd-front"><svg class="fd-glyph" viewBox="0 0 24 24" aria-hidden="true">${GLYPH[S.k] || ''}</svg></span></span>
+        <span class="stack-name">${esc(S.name)}</span><span class="stack-n">${S.items.length} tasks</span>`;
+    } else b.innerHTML = `<span class="pile">${cards}${S.nv ? '' : '<span class="pile-rec"><i></i>Recording</span>'}</span>
       <span class="stack-name">${esc(S.name)}</span><span class="stack-n">${S.items.length} tasks</span>`;
-    b.addEventListener('click', () => open(S));
+    // a folder first presses down and swings its flap open (anticipation), then the cards come out of its mouth
+    b.addEventListener('click', () => { if (busy || cur) return;
+      if (S.fold && !reduce) { b.classList.add('is-opening'); busy = true; setTimeout(() => { busy = false; open(S); }, 230); } else open(S); });
     row.appendChild(b); S.el = b;
   }));
 
@@ -78,13 +94,13 @@
 
   /* ---------- deal out / gather in ---------- */
   let cur = null, busy = false;
-  const pileOf = S => S.el.querySelector('.pile');
+  const pileOf = S => S.el.querySelector('.pile, .fd-mouth');
   const colsFor = n => n <= 5 ? n : n <= 12 ? 5 : 8;
   // transform that puts a tile exactly over the pile's top card
-  function onPile(tileR, pileR, i) {
-    const s = pileR.width / tileR.width;
+  function onPile(tileR, pileR, i, fold) {
+    const s = pileR.width / tileR.width * (fold ? .62 : 1);
     const dx = pileR.left + pileR.width / 2 - (tileR.left + tileR.width / 2), dy = pileR.top + pileR.height / 2 - (tileR.top + tileR.height / 2);
-    return `translate(${dx}px, ${dy}px) scale(${s}) rotate(${i < 4 ? ROT[3 - i] : 0}deg)`;
+    return `translate(${dx}px, ${dy}px) scale(${s}) rotate(${i < 4 && !fold ? ROT[3 - i] : 0}deg)`;
   }
   function open(S) {
     if (busy || cur) return; busy = true; cur = S;
@@ -98,12 +114,15 @@
     deal.querySelector('.deal-title b').textContent = S.name;
     deal.querySelector('.deal-title span').textContent = `${S.items.length} tasks`;
     deal.hidden = false; root.classList.add('is-open'); S.el.classList.add('is-src');
+    // opened from the lower (capability) row: the grid starts at the top of the gallery, so glide the page up to it
+    const gTop = root.getBoundingClientRect().top;
+    if (!reduce && gTop < 60) scrollTo({ top: scrollY + gTop - 120, behavior: 'smooth' });
     const n = tiles.length;
-    tiles.forEach((t, i) => { const r = t.getBoundingClientRect(); t.style.transition = 'none'; t.style.transform = onPile(r, pileR, i); t.style.opacity = i < 4 ? 1 : 0; t.style.zIndex = n - i; });
+    tiles.forEach((t, i) => { const r = t.getBoundingClientRect(); t.style.transition = 'none'; t.style.transform = onPile(r, pileR, i, S.fold); t.style.opacity = i < 4 && !S.fold ? 1 : 0; t.style.zIndex = n - i; });
     grid.offsetWidth;                                         // commit the start state
     tiles.forEach((t, i) => {
       const d = reduce ? 0 : Math.min(i, 24) * 18;
-      t.style.transition = reduce ? 'none' : `transform .78s cubic-bezier(.25,1.18,.4,1) ${d}ms, opacity .3s ease ${d}ms`;
+      t.style.transition = reduce ? 'none' : `transform .78s cubic-bezier(.25,1.18,.4,1) ${d}ms, opacity ${S.fold ? '.18s' : '.3s'} ease ${d}ms`;
       t.style.transform = ''; t.style.opacity = '';
     });
     setTimeout(() => { tiles.forEach(t => { t.style.transition = ''; t.style.zIndex = ''; }); busy = false; deal.querySelector('.deal-back').focus({ preventScroll: true }); }, reduce ? 0 : 780 + Math.min(n, 24) * 18);
@@ -128,9 +147,10 @@
       if (i < HOME) {                                         // the first twelve fly home, deepest first; the top four
         const d = reduce ? 0 : (HOME - 1 - i) * STEP + 60;    // land last and form the pile, the others fade as they land
         t.style.zIndex = 50 - i;
-        t.style.transition = reduce ? 'none' : `transform ${FLY}ms cubic-bezier(.45,0,.15,1) ${d}ms` + (i < 4 ? '' : `, opacity .2s ease ${d + FLY - 160}ms`);
-        t.style.transform = onPile(r, pileR, i);
-        if (i >= 4) t.style.opacity = 0;
+        const fades = i >= 4 || S.fold;
+        t.style.transition = reduce ? 'none' : `transform ${FLY}ms cubic-bezier(.45,0,.15,1) ${d}ms` + (fades ? `, opacity .2s ease ${d + FLY - 160}ms` : '');
+        t.style.transform = onPile(r, pileR, i, S.fold);
+        if (fades) t.style.opacity = 0;
       } else {                                                // the rest: settle and fade in place, row by row
         const d = reduce ? 0 : Math.min(rows.get(Math.round(r.top)), 6) * 28;
         t.style.transition = reduce ? 'none' : `transform .3s ease ${d}ms, opacity .22s ease ${d}ms`;
@@ -139,7 +159,7 @@
     });
     root.classList.add('is-closing');
     setTimeout(() => {
-      root.classList.remove('is-open', 'is-closing'); S.el.classList.remove('is-src');
+      root.classList.remove('is-open', 'is-closing'); S.el.classList.remove('is-src', 'is-opening');
       deal.hidden = true; grid.innerHTML = ''; cur = null; busy = false; S.el.focus({ preventScroll: true });
     }, reduce ? 0 : FLY + LAST_FLY + 80);
   }

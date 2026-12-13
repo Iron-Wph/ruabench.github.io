@@ -764,3 +764,26 @@ html.logo-static .hero-logo { transition: none; }
 .sub-card .seg button small { font: 400 11px/1 var(--body); }
 .sub-ok span { font: 400 13px/1.3 var(--body); }
 .sub-lb { font: 600 13px/1 var(--body); letter-spacing: 0; text-transform: none; }
+
+/* ---------- 02 tasks: capability piles are macOS folders (back with tab, papers inside, front flap) ----------
+   hover: the flap tips open and the papers peek out, each a beat after the last (overlap);
+   click: the folder presses down (anticipation), the flap swings open, the cards leave through the mouth;
+   back: the cards drop in and the flap shuts with a small settle. */
+.fold .fd { position: relative; display: block; width: 74%; aspect-ratio: 100 / 80; margin-bottom: 22px; perspective: 520px; transform-origin: 50% 100%; }
+.fd-back { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 14px 22px rgba(0,0,0,.45)); }
+.fd-back path { fill: #3a8fd6; }
+.fd-mouth { position: absolute; left: 13%; right: 13%; top: 16%; bottom: 26%; }
+.fd-doc { position: absolute; inset: 0; border-radius: 4px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1.5px #fff, 0 4px 10px rgba(0,0,0,.35);
+  transform: translateY(calc(var(--i) * 5%)) rotate(calc((var(--i) - 1) * 3.5deg)); transition: transform .5s cubic-bezier(.3,1.4,.45,1) calc(var(--i) * 40ms), opacity .25s ease; }
+.fd-doc img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fd-front { position: absolute; left: 6%; right: 6%; top: 27%; bottom: 2.5%; border-radius: 7px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, #8dd1fb 0%, #6cbdf5 55%, #59afee 100%); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(0,0,0,.08), 0 -2px 6px rgba(0,0,0,.18);
+  transform-origin: 50% 100%; transform: rotateX(0deg); transition: transform .55s cubic-bezier(.3,1.55,.5,1), filter .4s ease; }
+.fd-glyph { width: 30%; height: auto; fill: none; stroke: #3f95d6; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 0 rgba(255,255,255,.55)); opacity: .9; }
+.fold:hover .fd-front, .fold:focus-visible .fd-front { transform: rotateX(-24deg); filter: brightness(1.04); }
+.fold:hover .fd-doc, .fold:focus-visible .fd-doc { transform: translateY(calc(-16% + var(--i) * 5%)) rotate(calc((var(--i) - 1) * 7deg)); }
+.fold.is-opening .fd { animation: fdpress .23s cubic-bezier(.3,0,.3,1); }
+.fold.is-opening .fd-front { transform: rotateX(-52deg); filter: brightness(.92); transition-duration: .42s; }
+.fold.is-opening .fd-doc { transform: translateY(-34%) rotate(0deg); opacity: 0; transition: transform .3s cubic-bezier(.4,0,.2,1) calc(120ms + var(--i) * 35ms), opacity .2s ease calc(170ms + var(--i) * 35ms); }
+@keyframes fdpress { 0% { transform: none; } 45% { transform: scale(1.03, .94); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fd-front, .fd-doc { transition: none; } .fold.is-opening .fd { animation: none; } }
