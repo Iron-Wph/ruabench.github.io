@@ -108,7 +108,6 @@
     grid.innerHTML = ''; grid.style.setProperty('--cols', colsFor(S.items.length));
     const tiles = []; let sec;
     S.items.forEach(it => {
-      if (S.secs.length > 1 && it.sec !== sec) { sec = it.sec; const h = document.createElement('div'); h.className = 'deal-sec'; h.textContent = sec; grid.appendChild(h); }
       const t = tile(it); tiles.push(t); grid.appendChild(t);
     });
     deal.querySelector('.deal-title b').textContent = S.name;
