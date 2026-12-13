@@ -154,7 +154,7 @@
     grid.className = 'lib-ring';
     grid.innerHTML = `<div class="ring-cam"><div class="ring"></div></div>
       <button class="ring-nav ring-prev" type="button" aria-label="Turn left">‹</button><button class="ring-nav ring-next" type="button" aria-label="Turn right">›</button>
-      <div class="ring-cap" aria-live="polite"><b></b><span></span><i></i></div><div class="ring-hint">${fine ? 'drag to spin · click a video to watch' : 'swipe to spin · tap a video to watch'}</div>`;
+      <div class="ring-cap" aria-live="polite"><b></b><span></span><i></i></div><div class="ring-hint">${fine ? 'Drag to spin · click a video to watch' : 'swipe to spin · tap a video to watch'}</div>`;
     const ringEl = grid.querySelector('.ring'), cap = grid.querySelector('.ring-cap');
     const tiles = items.map(it => {
       const a = document.createElement('a');

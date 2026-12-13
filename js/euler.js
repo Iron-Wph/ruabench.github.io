@@ -135,7 +135,7 @@
       dlbl[o.N].setAttribute('x', 18); dlbl[o.N].setAttribute('y', 4);
     }
     bestTag.setAttribute('x', px(top.L)); bestTag.setAttribute('y', py(top.score) - 22);
-    bestTag.textContent = 'best here';
+    bestTag.textContent = 'Best here';
   }
   function setRegime(i) {
     regime = i;

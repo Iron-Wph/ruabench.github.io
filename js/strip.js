@@ -63,7 +63,7 @@
       const cut = Math.max(0, Math.min(W, lineX - x));    // px from card's left edge to the line
       c.el.style.setProperty('--cut', (cut / W * 100).toFixed(2) + '%');
       const a = ((now - c.shot) / 1000).toFixed(1);
-      if (a !== c.lastAge) { c.lastAge = a; c.age.textContent = `observed ${a} s ago`; }
+      if (a !== c.lastAge) { c.lastAge = a; c.age.textContent = `Observed ${a} s ago`; }
     }
     requestAnimationFrame(frame);
   }

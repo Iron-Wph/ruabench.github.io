@@ -794,3 +794,7 @@ html.logo-static .hero-logo { transition: none; }
 /* the small labels (everything set in the mono face, e.g. "What the agent last saw"): preview switch ?small=comic | ?small=times */
 html[data-small="times"], html[data-small="times"][data-theme] { --mono: "Times New Roman", Times, serif; }
 html[data-small="comic"], html[data-small="comic"][data-theme] { --mono: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive; }
+html[data-small] body * { text-transform: none !important; }
+/* mixed case wants normal tracking; the display face (titles, big numbers) keeps its own */
+html[data-small] body *:not(.wordmark, .display, .display *, .lede, .verdict-line, .chapter-title, .chapter-title *, .stat .n, .clk-name, .pareto h3, .eu-readout b,
+  .pl-name, .ring-cap span, .cl-plus, .cl-over .cl-name, .reel-cap, .reel-cap *, .bud-word, .tw-card h3, .stack-name, .deal-title b, .katex, .katex *) { letter-spacing: .01em !important; }

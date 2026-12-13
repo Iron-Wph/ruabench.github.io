@@ -69,7 +69,7 @@
     const was = cutNo >= 0 ? CUTS[cutNo][1] : '', k = CUTS[n][1], fast = k === 'fast';
     cutNo = n;
     bud.classList.toggle('is-fast', fast);
-    if (k !== was) { scene.textContent = 'scene · ' + k; word.textContent = fast ? 'Act.' : 'Think.'; }
+    if (k !== was) { scene.textContent = 'Scene · ' + k; word.textContent = fast ? 'Act.' : 'Think.'; }
     if (k !== was || fast) { word.classList.remove('pop'); void word.offsetWidth; word.classList.add('pop'); }   // every fast cut hits
   }
 
