@@ -15,7 +15,7 @@
   const SETS = GROUPS.map(G => {
     const items = G.secs.flatMap(s => s.items.map(it => {
       const base = `media/${G.dir}${it.id}`, q = window.RondoFootage ? window.RondoFootage.ver(`${G.dir}${it.id}`) : '';
-      return { ...it, sec: s.name, poster: it.v ? `${base}/poster.jpg${q}` : '', prev: `${base}/sm.mp4${q}`,
+      return { ...it, sec: s.name, emb: G.name, poster: it.v ? `${base}/poster.jpg${q}` : '', prev: `${base}/sm.mp4${q}`,
         open: el => window.RondoPlayer && (window.RondoPlayer.open(`${G.dir}${it.id}`, 'md', el) || window.RondoPlayer.openItem({ id: `${it.no} · ${it.id}`, name: it.name, meta: `Expert rollout · ${G.name}`, src: `${base}/md.mp4${q}`, poster: `${base}/poster.jpg${q}` }, el)) };
     }));
     return { ...G, items, nv: items.filter(i => i.v).length };
@@ -71,7 +71,7 @@
   function tile(it) {
     const a = document.createElement(it.v ? 'button' : 'div');
     a.className = 'gt' + (it.v ? '' : ' gt--rec');
-    const cap = `<span class="gt-cap"><b>${esc(it.name)}</b><i>${esc(it.no)} · ${esc(it.id)}</i></span>`;
+    const cap = `<span class="gt-cap"><b><em>${esc(it.no)}</em>${esc(it.name)}</b><i>${esc(it.emb.replace("dexterous hand", "dex hand"))}</i></span>`;   // number + name, embodiment below
     if (!it.v) {
       a.innerHTML = `<span class="gt-in"><span class="gt-rec"><i></i>Recording</span>${cap}</span>`;
       return a;

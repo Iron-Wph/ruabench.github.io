@@ -650,14 +650,15 @@ html[data-theme="exam"] .reel-cap, html[data-theme="paper"] .reel-cap { font-sty
 .gt video { opacity: 0; transition: opacity .25s ease, transform .45s var(--ease); }
 .gt.is-live video { opacity: 1; }
 .gal.is-open:not(.is-closing) .gt:hover img, .gal.is-open:not(.is-closing) .gt:hover video { transform: scale(1.04); }
-.gt-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 3px; padding: 22px 9px 8px; background: linear-gradient(transparent, rgba(0,0,0,.75)); opacity: 0; transition: opacity .25s ease; }
-.gt-cap b { font: 500 12px/1.25 var(--body); }
-.gt-cap i { font: 500 9px/1 var(--mono); font-style: normal; letter-spacing: .1em; opacity: .7; }
+.gt-cap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 3px; padding: 22px 9px 8px; background: linear-gradient(transparent, rgba(0,0,0,.8)); opacity: 1; transition: opacity .25s ease; }
+.gt-cap b { font: 500 12px/1.25 var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gt-cap b em { font: 600 10px/1 var(--mono); font-style: normal; margin-right: 6px; opacity: .8; }
+.gt-cap i { font: 500 9px/1.1 var(--mono); font-style: normal; opacity: .65; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gt:hover .gt-cap, .gt:focus-visible .gt-cap { opacity: 1; }
 .gt:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 10px; }
 @media (max-width: 1100px) { .deal-grid { grid-template-columns: repeat(min(var(--cols), 6), minmax(0, 1fr)); } }
 @media (max-width: 760px) { .stacks { gap: 6px; } .stack { padding: 22px 4px 16px; } .pile { width: 78%; margin-bottom: 16px; } .stack-name { font-size: 15px; text-align: center; }
-  .deal-grid { grid-template-columns: repeat(min(var(--cols), 3), minmax(0, 1fr)); gap: 8px; } .gt-cap { opacity: 1; } .gt-cap i { display: none; } }
+  .deal-grid { grid-template-columns: repeat(min(var(--cols), 3), minmax(0, 1fr)); gap: 8px; } .gt-cap b { white-space: normal; } }
 
 /* 77-task list: section labels in the dealt grid, and cards for tasks whose footage is not published yet */
 .deal-sec { grid-column: 1 / -1; margin: 10px 0 -2px; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); transition: opacity .3s ease; }
