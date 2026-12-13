@@ -822,6 +822,7 @@ body *:not(.wordmark, .display, .display *, .lede, .verdict-line, .chapter-title
 .byline-title { margin: 0 0 clamp(26px, 3vw, 40px); font: 600 min(1.95vw, 28px)/1.2 var(--display); letter-spacing: -.015em; color: var(--ink); white-space: nowrap; }
 .byline-title b { font-weight: 700; color: var(--time); }
 .byline-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px 24px; padding: 22px 0; border-top: 1px solid var(--line); }
+.byline .aff-names { margin-bottom: 4px; }
 .byline-k { padding-top: 4px; font: 500 11px/1.4 var(--mono); color: var(--ink-faint); }
 .authors { margin: 0; font: 400 15px/1.95 var(--body); color: color-mix(in srgb, var(--ink) 88%, transparent); }
 .au { display: inline-block; margin-right: .95em; white-space: nowrap; }
@@ -830,10 +831,11 @@ body *:not(.wordmark, .display, .display *, .lede, .verdict-line, .chapter-title
 .byline-note { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 8px 0 0; font: 400 11.5px/1.4 var(--mono); color: var(--ink-faint); }
 .aff-names { margin: 0 0 18px; font: 400 14px/1.9 var(--body); color: color-mix(in srgb, var(--ink) 80%, transparent); }
 .aff-names span { display: inline-block; margin-right: 1.1em; white-space: nowrap; }
-/* one light plate, logos side by side in the paper's three rows and per-logo scales */
-.aff-strip { display: flex; flex-direction: column; gap: clamp(10px, 1.2vw, 16px); padding: clamp(16px, 2vw, 26px) clamp(18px, 2.4vw, 32px); border-radius: 12px; background: #fff; }
-.aff-row { display: flex; justify-content: space-between; align-items: center; gap: clamp(10px, 1.4vw, 22px); }
-.aff-row img { display: block; height: calc(var(--s) * clamp(22px, 2.5vw, 36px)); width: auto; max-width: none; flex: none; }
+/* a full-bleed white band, logos side by side in the paper's three rows and per-logo scales */
+.aff-band { margin: 8px calc(50% - 50vw) 0; background: #fff; }
+.aff-strip { max-width: 1440px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(14px, 1.8vw, 26px); padding: clamp(26px, 3.4vw, 48px) var(--gutter); }
+.aff-row { display: flex; justify-content: space-between; align-items: center; gap: clamp(12px, 1.6vw, 28px); }
+.aff-row img { display: block; height: calc(var(--s) * clamp(24px, 3vw, 44px)); width: auto; max-width: none; flex: none; }
 @media (max-width: 900px) { .byline-title { white-space: normal; font-size: clamp(20px, 5vw, 26px); }
   .aff-strip { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 14px 20px; } .aff-row { display: contents; } .aff-row img { height: calc(var(--s) * 26px); } }
 @media (max-width: 640px) { .byline-row { grid-template-columns: 1fr; } .authors { font-size: 14px; } .aff-row img { height: calc(var(--s) * 22px); } }
