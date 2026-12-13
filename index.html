@@ -13,10 +13,10 @@
 (function () { var back = false; try { back = sessionStorage.getItem('rua-seen') === '1' && parseFloat(sessionStorage.getItem('rua-y') || '0') > 10; } catch (e) {}
   if ((location.hash && location.hash !== '#top') || back) { var h = document.documentElement; h.classList.add('jump'); setTimeout(function () { h.classList.remove('jump'); }, 1500); } })();</script>
 <style>html.jump body { opacity: 0; } html.jumped body { transition: opacity .25s ease; }</style>
-<link href="fonts/fonts.css" rel="stylesheet">
+<link href="fonts/fonts.css?v=1214a" rel="stylesheet">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="css/site.css?v=1214g">
-<script>(function(){try{var p=new URLSearchParams(location.search),t=p.get('theme'),f=p.get('small');if(t)document.documentElement.dataset.theme=t;if(f)document.documentElement.dataset.small=f;}catch(e){}})();</script>
+<link rel="stylesheet" href="css/site.css?v=1214h">
+<script>(function(){try{var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
 <body>
 

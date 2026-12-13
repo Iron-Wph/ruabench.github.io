@@ -769,32 +769,30 @@ html.logo-static .hero-logo { transition: none; }
    hover: the flap tips open and the papers peek out, each a beat after the last (overlap);
    click: the folder presses down (anticipation), the flap swings open, the cards leave through the mouth;
    back: the cards drop in and the flap shuts with a small settle. */
-.fold { --gold: #c9a45c; }
 .fold .fd { position: relative; display: block; width: 74%; aspect-ratio: 100 / 80; margin-bottom: 22px; perspective: 520px; transform-origin: 50% 100%; }
-.fd-back { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 14px 22px rgba(0,0,0,.45)); }
-.fd-back path { fill: #121212; stroke: color-mix(in srgb, var(--gold) 45%, transparent); stroke-width: .6; }
+.fd-back { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 14px 20px rgba(0,0,0,.55)); }
+.fd-back path { fill: #8d8d92; }
 .fd-mouth { position: absolute; left: 13%; right: 13%; top: 16%; bottom: 26%; }
-.fd-doc { position: absolute; inset: 0; border-radius: 4px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 55%, transparent), 0 4px 10px rgba(0,0,0,.6);
-  transform: translateY(calc(var(--i) * 5%)) rotate(calc((var(--i) - 1) * 3.5deg)); transition: transform .5s cubic-bezier(.3,1.4,.45,1) calc(var(--i) * 40ms), opacity .25s ease; }
-.fd-doc img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.85) brightness(.9); }
+.fd-doc { position: absolute; inset: 0; border-radius: 3px; overflow: hidden; background: #fff; padding: 4%; box-sizing: border-box; box-shadow: 0 2px 6px rgba(0,0,0,.3);
+  transform: translateY(calc(var(--i) * 5%)) rotate(calc((var(--i) - 1) * 3deg)); transition: transform .5s cubic-bezier(.3,1.4,.45,1) calc(var(--i) * 40ms), opacity .25s ease; }
+.fd-doc img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 1px; filter: grayscale(1) contrast(1.05); transition: filter .4s ease; }
+.fold:hover .fd-doc img, .fold:focus-visible .fd-doc img { filter: none; }
 .fd-front { position: absolute; left: 6%; right: 6%; top: 27%; bottom: 2.5%; border-radius: 7px; display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(180deg, #232323 0%, #161616 55%, #0d0d0d 100%);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gold) 85%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--gold) 22%, transparent), 0 -2px 8px rgba(0,0,0,.6);
-  transform-origin: 50% 100%; transform: rotateX(0deg); transition: transform .55s cubic-bezier(.3,1.55,.5,1), filter .4s ease, box-shadow .4s ease; }
-.fd-glyph { width: 30%; height: auto; fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--gold) 45%, transparent)); opacity: .9; }
-.fold:hover .fd-front, .fold:focus-visible .fd-front { transform: rotateX(-24deg); filter: brightness(1.15);
-  box-shadow: inset 0 1px 0 var(--gold), inset 0 0 0 1px color-mix(in srgb, var(--gold) 40%, transparent), 0 -2px 18px color-mix(in srgb, var(--gold) 25%, transparent); }
+  background: linear-gradient(180deg, #ececef 0%, #d9d9dd 50%, #c6c6cb 100%);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(0,0,0,.12), 0 -1px 4px rgba(0,0,0,.25);
+  transform-origin: 50% 100%; transform: rotateX(0deg); transition: transform .55s cubic-bezier(.3,1.55,.5,1), filter .4s ease; }
+.fd-glyph { width: 30%; height: auto; fill: none; stroke: #a3a3a8; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 0 rgba(255,255,255,.9)); }
+.fold:hover .fd-front, .fold:focus-visible .fd-front { transform: rotateX(-24deg); filter: brightness(1.03); }
 .fold:hover .fd-doc, .fold:focus-visible .fd-doc { transform: translateY(calc(-16% + var(--i) * 5%)) rotate(calc((var(--i) - 1) * 7deg)); }
 .fold.is-opening .fd { animation: fdpress .23s cubic-bezier(.3,0,.3,1); }
-.fold.is-opening .fd-front { transform: rotateX(-52deg); filter: brightness(1.1); transition-duration: .42s; }
+.fold.is-opening .fd-front { transform: rotateX(-52deg); filter: brightness(.94); transition-duration: .42s; }
 .fold.is-opening .fd-doc { transform: translateY(-34%) rotate(0deg); opacity: 0; transition: transform .3s cubic-bezier(.4,0,.2,1) calc(120ms + var(--i) * 35ms), opacity .2s ease calc(170ms + var(--i) * 35ms); }
 @keyframes fdpress { 0% { transform: none; } 45% { transform: scale(1.03, .94); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .fd-front, .fd-doc { transition: none; } .fold.is-opening .fd { animation: none; } }
 
-/* the small labels (everything set in the mono face, e.g. "What the agent last saw"): preview switch ?small=comic | ?small=times */
-html[data-small="times"], html[data-small="times"][data-theme] { --mono: "Times New Roman", Times, serif; }
-html[data-small="comic"], html[data-small="comic"][data-theme] { --mono: "Comic Sans MS", "Comic Sans", "Comic Neue", cursive; }
-html[data-small] body * { text-transform: none !important; }
-/* mixed case wants normal tracking; the display face (titles, big numbers) keeps its own */
-html[data-small] body *:not(.wordmark, .display, .display *, .lede, .verdict-line, .chapter-title, .chapter-title *, .stat .n, .clk-name, .pareto h3, .eu-readout b,
+/* the small labels (everything set in the mono face, e.g. "What the agent last saw"): Comic, in mixed case with normal tracking.
+   Comic Sans MS where the system has it (macOS, Windows), the bundled Comic Neue elsewhere (iOS, Android, Linux). */
+:root, html[data-theme] { --mono: "Comic Sans MS", "Comic Neue", "Comic Sans", sans-serif; }
+body * { text-transform: none !important; }
+body *:not(.wordmark, .display, .display *, .lede, .verdict-line, .chapter-title, .chapter-title *, .stat .n, .clk-name, .pareto h3, .eu-readout b,
   .pl-name, .ring-cap span, .cl-plus, .cl-over .cl-name, .reel-cap, .reel-cap *, .bud-word, .tw-card h3, .stack-name, .deal-title b, .katex, .katex *) { letter-spacing: .01em !important; }
