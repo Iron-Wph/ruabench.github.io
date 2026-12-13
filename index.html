@@ -15,7 +15,7 @@
 <style>html.jump body { opacity: 0; } html.jumped body { transition: opacity .25s ease; }</style>
 <link href="fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="css/site.css?v=1214a">
+<link rel="stylesheet" href="css/site.css?v=1214b">
 <script>(function(){try{var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
 <body>
@@ -158,22 +158,17 @@
   <div class="chapter-head reveal" data-glyph="graph">
     <div class="chapter-no">03 / Compositional generalization</div>
     <h2 class="chapter-title"><span class="line"><span>Seen skills.</span></span><span class="line"><span>Unseen order.</span></span></h2>
-    <p class="chapter-lede">Ten held-out tasks chain subtasks drawn from the training tasks. Every skill they need is covered in training — what is new is the order, the dependencies, and the state that carries over from one stage to the next.</p>
+    <p class="chapter-lede">10 held-out compositional tasks chain atomic tasks into unseen multi-stage workflows. Episodes never reset between stages, so physical state and elapsed simulation time carry forward.</p>
   </div>
   <div class="clash" id="merge">
     <div class="clash-pin">
       <div class="clash-top"><span class="merge-k">Held-out task</span><div class="merge-tabs"></div></div>
       <div class="clash-stage">
-        <figure class="cl-card cl-a"><div class="cl-screen"></div><figcaption><span class="cl-tag">A · trained alone</span><b class="cl-id"></b><span class="cl-name"></span></figcaption></figure>
-        <figure class="cl-card cl-b"><div class="cl-screen"></div><figcaption><span class="cl-tag">B · trained alone</span><b class="cl-id"></b><span class="cl-name"></span></figcaption></figure>
+        <figure class="cl-card cl-a"><div class="cl-screen"></div><figcaption><span class="cl-name"></span></figcaption></figure>
+        <figure class="cl-card cl-b"><div class="cl-screen"></div><figcaption><span class="cl-name"></span></figcaption></figure>
         <div class="cl-plus" aria-hidden="true">+</div>
         <figure class="cl-c"><div class="cl-screen"></div>
-          <div class="cl-over">
-            <span class="cl-tag cl-tag--c">A + B · never trained together</span>
-            <div class="cl-title"><b class="cl-id"></b><h3 class="cl-name"></h3></div>
-            <div class="cl-steps"><span class="cl-s a"><i>1 · from A</i><b class="cl-sa"></b></span><span class="cl-s b"><i>2 · from B</i><b class="cl-sb"></b></span></div>
-            <div class="cl-carry"><span class="cl-carry-k">State carried from 1 to 2</span><span class="cl-chips"></span></div>
-          </div>
+          <div class="cl-over"><h3 class="cl-name"></h3></div>
         </figure>
         <div class="cl-ring" aria-hidden="true"></div>
         <div class="cl-flash" aria-hidden="true"></div>
@@ -272,7 +267,7 @@ window.texAll = root => (root || document).querySelectorAll('[data-tex]').forEac
 <script src="js/timing.js?v=1206d"></script>
 <script src="js/library.js?v=1208a"></script>
 <script src="js/why.js?v=1203n"></script>
-<script src="js/sections.js?v=1203n"></script>
+<script src="js/sections.js?v=1214a"></script>
 <script src="js/gallery.js?v=1214a"></script>
 <script src="js/dots.js?v=1207d"></script>
 <script src="js/euler.js?v=1207c"></script>

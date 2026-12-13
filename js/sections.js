@@ -62,7 +62,7 @@
     const q = sel => merge.querySelector(sel);
     const M = window.RONDO_MEDIA || {};
     const tabs = q('.merge-tabs'), stageEl = q('.clash-stage'), A = q('.cl-a'), B = q('.cl-b'), C = q('.cl-c'), plus = q('.cl-plus');
-    const overKids = [...q('.cl-over').children], chipsEl = q('.cl-chips');
+    const overKids = [...q('.cl-over').children];
     const clamp01 = x => Math.max(0, Math.min(1, x)), sm = x => x * x * (3 - 2 * x);
     const HIT = .40, OPEN = .16;                       // impact at 40 % of the scroll, C fully open 16 % later
     let cur = 0, inView = false, hit = false, raf2 = 0, vert = false, W = 0, H = 0;
@@ -100,11 +100,8 @@
         const v = VIDS[i][key]; warm(v);
         if (old !== v) { if (old) { F.pause(old); old.replaceWith(v); } else scr.append(v); }
         try { v.currentTime = 0; } catch (e) { /* not loaded yet */ }
-        el.querySelector('.cl-id').textContent = t.id;
-        el.querySelector('.cl-name').textContent = t.name;
+        el.querySelector('.cl-name').textContent = t.name;          // the frames carry the task name only
       }
-      q('.cl-sa').textContent = k.sa; q('.cl-sb').textContent = k.sb;
-      chipsEl.innerHTML = k.carry.split(' · ').map(c => `<span class="cl-chip">${c}</span>`).join('');
       if (inView) merge.querySelectorAll('video').forEach(v => F.play(v));
       frameM();
     }
@@ -150,13 +147,12 @@
       // then the caption, the two steps, and the carried state, one after another
       const t = (p - HIT - OPEN * .6) / (1 - HIT - OPEN * .6);
       overKids.forEach((el, i) => el.classList.toggle('is-in', isStatic || t > i * .1));
-      chipsEl.querySelectorAll('.cl-chip').forEach((el, i) => el.classList.toggle('is-in', isStatic || t > .32 + i * .09));
       merge.classList.toggle('done', p >= 1);
       if (tStart >= 0 && p < 1) kick();
     }
     const kick = () => { if (!raf2 && inView) raf2 = requestAnimationFrame(frameM); };
     if (COMPS.length) {
-      tabs.innerHTML = COMPS.map(k => `<button class="chip-btn" type="button">${k.c}</button>`).join('');
+      tabs.innerHTML = COMPS.map(k => `<button class="chip-btn" type="button">${byId(k.c).name || k.c}</button>`).join('');
       tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show([...tabs.children].indexOf(b)); replay(); } });
       q('.clash-replay').addEventListener('click', replay);
       dims = measureM();

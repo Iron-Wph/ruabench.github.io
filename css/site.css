@@ -446,7 +446,7 @@ html[data-intro="wall"] .tile-vid--hero, html[data-intro="ready"] .tile-vid--her
 .cl-tag--c { color: var(--night); background: var(--time); }
 .cl-title { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
 .cl-title .cl-id { font: 500 12px/1 var(--mono); letter-spacing: .1em; color: rgba(255,255,255,.65); }
-.cl-title .cl-name { margin: 0; font: var(--display-w) clamp(24px, 3.4vw, 50px)/1.05 var(--display); letter-spacing: -.02em; }
+.cl-over .cl-name { margin: 0; font: var(--display-w) clamp(24px, 3.4vw, 50px)/1.05 var(--display); letter-spacing: -.02em; }
 .cl-steps { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 16px; }
 .cl-s { display: inline-flex; align-items: baseline; gap: 10px; padding: 9px 13px; border-radius: 10px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
 .cl-s i { font: 500 9.5px/1 var(--mono); font-style: normal; letter-spacing: .14em; text-transform: uppercase; }
