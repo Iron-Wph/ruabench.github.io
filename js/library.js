@@ -12,7 +12,6 @@
   const mmss = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`.replace(/:60$/, ':59');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const srcLabel = it => `Expert rollout · ${it.gname}`;
-  const label = it => `${it.no} · ${it.id}` + (it.held ? ' · composite' : '');
 
   /* ---------- player dialog ---------- */
   const pl = document.createElement('dialog'); pl.className = 'pl';
@@ -193,9 +192,9 @@
     const wrap = x => ((x % 360) + 540) % 360 - 180;
     function setCap(t) {
       if (!t) return;
-      cap.querySelector('b').textContent = label(t.it);
+      cap.querySelector('b').textContent = t.it.no;
       cap.querySelector('span').textContent = t.it.name;
-      cap.querySelector('i').textContent = t.it.gname + ' · ' + mmss(t.it.dur) + (t.it.close ? ' · + close-up' : '') + (t.it.wrist === 2 ? ' · + wrist cams' : t.it.wrist === 1 ? ' · + wrist cam' : '');
+      cap.querySelector('i').textContent = t.it.gname;   // number + name + embodiment, nothing else
     }
     function play(t) {
       if (!t.vid) { t.vid = F.video(t.it.d, 'sm', ''); t.a.querySelector('.rt-f').insertBefore(t.vid, t.a.querySelector('.rt-dur')); t.vid.addEventListener('playing', () => t.vid.classList.add('on')); }
