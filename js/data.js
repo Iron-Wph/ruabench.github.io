@@ -121,4 +121,11 @@ window.RONDO_BASELINES = [
       ['56','DX-TITRATE-01','Swirl Flask',1], ['57','DX-TEA-01','Pour Tea',1],
     ]) }] },
   ];
+  /* five capability dimensions (paper, Sec. 3.1.1); RONDO_CAP = primary label of every configuration,
+     keyed by media path (dir + id), from research/rua/能力标签/final_labels_73.csv */
+  window.RONDO_CAPS = [
+    { k: 'TS', name: 'Target Selection' }, { k: 'PC', name: 'Precise Execution' }, { k: 'MA', name: 'Motion Prediction' },
+    { k: 'FR', name: 'Reactive Control' }, { k: 'LHP', name: 'Long-Horizon Planning' },
+  ];
+  window.RONDO_CAP = {"C-TR-01":"TS","C-TR-02":"TS","W-U15":"TS","W-U17":"PC","W-U12":"TS","F-DEV-01":"FR","D-LEAK-02":"FR","L-DISTILL-01":"FR","W-U01":"PC","W-U02":"PC","W-U03":"PC","W-U07":"MA","W-U08":"MA","W-U14":"TS","L-TITRATE-01":"FR","L-EXTRACT-01":"FR","BOOK-EXTRACT-01":"PC","BASKET-RECOVER-01":"MA","COLD-RETRIEVE-01":"FR","CARTON-SHIP-01":"LHP","LID-PROP-01":"PC","WORD-ASSEMBLY-01":"TS","WIND-SHIELD-01":"PC","BALL-REFLECT-01":"MA","TRACK-CLEAR-01":"MA","CUP-SEARCH-01":"TS","PANCAKE-FLIP-01":"FR","R-FOAM-01":"FR","R-PICKLE-01":"FR","R-ELECTRORECOVERY-01":"FR","R-IRON-OXYGEN-01":"LHP","L-CARBONATE-01":"FR","TRACK-PACK-01":"LHP","CUP-BOUNCE-01":"MA","C-ORDER-CARTON-LAPTOP":"TS","C-BOWL-SETS":"PC","C-EXTRACT-TITRATE":"LHP","C-PICKLE-IRON-OXYGEN":"LHP","DRAWER-DISPATCH-01":"TS","W-CUP-RESCUE-01":"PC","C-STEAK-SERVICE":"LHP","C-PROP-TOOL-SORT-01":"LHP","hand/W-U15":"TS","hand/D-LEAK-02":"FR","hand/W-U02":"PC","hand/W-U08":"MA","hand/BOOK-EXTRACT-01":"PC","hand/COLD-RETRIEVE-01":"FR","hand/WORD-ASSEMBLY-01":"TS","hand/CUP-SEARCH-01":"TS","bi/W-U15-DUAL":"TS","bi/D-LEAK-02-DUAL":"FR","bi/W-U02-DUAL":"PC","bi/W-U08":"MA","bi/BOOK-EXTRACT-DUAL-01":"PC","bi/COLD-RETRIEVE-DUAL-01":"FR","bi/B-WORD-ASSEMBLY-01":"TS","bi/B-CUP-SEARCH-01":"TS","bi/B-TOOLBOX-01":"MA","bi/B-LABEL-UP-03":"TS","bi/B-COFFEE-01":"FR","bi/B-MATCH-LAMP-01":"LHP","bi/B-TRAY-BALL-01":"FR","bi/B-KIT-COMPLETE-01":"TS","bi/B-ORDER-KIT-01":"TS","bi/B-ROT-INSERT-01":"MA","bi/B-TOMATO-CONVEYOR-01":"PC","bi/B-LEGO-PYRAMID-CONVEYOR-01":"PC","bi-hand/DX-EGG-01":"MA","bi-hand/DX-JET-01":"FR","bi-hand/DX-PETRI-01":"FR","bi-hand/DX-TITRATE-01":"FR","bi-hand/DX-TEA-01":"FR"};
 })();

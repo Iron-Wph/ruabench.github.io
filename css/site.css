@@ -613,7 +613,9 @@ html[data-theme="exam"] .reel-cap, html[data-theme="paper"] .reel-cap { font-sty
 /* ---------- 02 tasks: three stacks that deal out into a grid (macOS Dock Stacks) ---------- */
 .gal { display: grid; margin-top: 10px; }
 .gal > * { grid-area: 1 / 1; }
-.stacks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-self: start; transition: opacity .35s ease; }
+.stacks { display: grid; gap: clamp(18px, 3vh, 34px); align-self: start; transition: opacity .35s ease; }
+.stack-grid { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 16px; }
+.stack-k { margin: 0 0 4px; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); }
 .gal.is-open .stacks { opacity: 0; pointer-events: none; }
 .gal.is-closing .stacks { opacity: 1; transition: opacity .45s ease .5s; }
 .stack { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 36px 12px 26px; border: 0; border-radius: 22px; background: none; color: var(--ink); font: inherit; cursor: pointer; transition: background .35s ease; }
@@ -667,7 +669,7 @@ html[data-theme="exam"] .reel-cap, html[data-theme="paper"] .reel-cap { font-sty
 .gt--rec .gt-cap i { color: var(--ink-faint); opacity: 1; }
 .gt-rec { position: absolute; top: 10px; left: 10px; display: flex; align-items: center; gap: 6px; font: 500 9px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); }
 .gt-rec i { width: 5px; height: 5px; border-radius: 50%; background: var(--miss); animation: gtblink 1.2s steps(2, jump-none) infinite; }
-@media (max-width: 760px) { .stacks { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 4px; } }
+@media (max-width: 760px) { .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 4px; } }
 .lib-grid { margin-top: 34px; }
 
 /* 12-05: homepage jump to the standalone leaderboard page */

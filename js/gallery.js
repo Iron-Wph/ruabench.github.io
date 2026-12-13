@@ -20,14 +20,25 @@
     }));
     return { ...G, items, nv: items.filter(i => i.v).length };
   });
+  /* the same 73 configurations regrouped by primary capability (window.RONDO_CAPS / RONDO_CAP); inside a
+     capability pile the dealt grid is sectioned by embodiment */
+  const CAP = window.RONDO_CAP || {};
+  const CSETS = (window.RONDO_CAPS || []).map(C => {
+    const secs = [], items = [];
+    SETS.forEach(S => { const own = S.items.filter(it => CAP[S.dir + it.id] === C.k).map(it => ({ ...it, sec: S.name }));
+      if (own.length) { secs.push({ name: S.name }); items.push(...own); } });
+    return { k: C.k, name: C.name, secs, items, nv: items.filter(i => i.v).length };
+  }).filter(C => C.items.length);
 
-  root.innerHTML = `<div class="stacks"></div>
-    <div class="deal" hidden><div class="deal-bar"><button type="button" class="deal-back"><span aria-hidden="true">‹</span> All embodiments</button>
+  root.innerHTML = `<div class="stacks">
+      <div class="stack-row"><div class="stack-k">By embodiment</div><div class="stack-grid" style="--n:${SETS.length}"></div></div>
+      <div class="stack-row"><div class="stack-k">By capability</div><div class="stack-grid" style="--n:${CSETS.length}"></div></div></div>
+    <div class="deal" hidden><div class="deal-bar"><button type="button" class="deal-back"><span aria-hidden="true">‹</span> All tasks</button>
       <div class="deal-title"><b></b><span></span></div></div><div class="deal-grid"></div></div>`;
-  const stacksEl = root.querySelector('.stacks'), deal = root.querySelector('.deal'), grid = root.querySelector('.deal-grid');
+  const rowsEl = root.querySelectorAll('.stack-grid'), deal = root.querySelector('.deal'), grid = root.querySelector('.deal-grid');
 
-  /* ---------- the four piles ---------- */
-  SETS.forEach(S => {
+  /* ---------- the piles: four embodiments, then five capabilities ---------- */
+  [[SETS, rowsEl[0]], [CSETS, rowsEl[1]]].forEach(([sets, row]) => sets.forEach(S => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'stack' + (S.nv ? '' : ' stack--soon');
     b.setAttribute('aria-label', `${S.name}: ${S.items.length} tasks. Open.`);
@@ -37,8 +48,8 @@
     b.innerHTML = `<span class="pile">${cards}${S.nv ? '' : '<span class="pile-rec"><i></i>Recording</span>'}</span>
       <span class="stack-name">${esc(S.name)}</span><span class="stack-n">${S.items.length} tasks</span>`;
     b.addEventListener('click', () => open(S));
-    stacksEl.appendChild(b); S.el = b;
-  });
+    row.appendChild(b); S.el = b;
+  }));
 
   /* ---------- a tile in the dealt grid ---------- */
   function tile(it) {
