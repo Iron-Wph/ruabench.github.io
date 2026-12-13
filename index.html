@@ -103,9 +103,9 @@
 <!-- ============ 01 TIMING ============ -->
 <section class="chapter" id="timing">
   <div class="chapter-head reveal" data-glyph="clock">
-    <div class="chapter-no">01 / Timing regimes</div>
+    <div class="chapter-no">01 / Timing modes</div>
     <h2 class="chapter-title"><span class="line"><span>Same agent. Same thought.</span></span><span class="line"><span>Four clocks.</span></span></h2>
-    <p class="chapter-lede">Every task is defined in simulation time. What changes between regimes is only how fast simulation time runs while the robot is reasoning. Offline pauses the world during inference; the three online regimes let it keep moving at a target real-time factor <span class="tex" data-tex="\rho"></span>.</p>
+    <p class="chapter-lede">Task dynamics and action windows are fixed in simulation time. The four timing modes differ only in how fast simulation time runs during inference, set by the real-time factor <span class="tex" data-tex="\rho = \Delta t_{\text{sim}} / \Delta t_{\text{wall}}"></span>. Offline pauses the world while the system thinks.</p>
   </div>
 
   <div class="timing reveal" id="timing-demo">
@@ -135,7 +135,7 @@
   </div>
   <div class="stats stats--in reveal" id="stats" data-dots data-dots-k=".6" data-dots-pitch="11">
   <div class="stat"><span class="n" data-count="73">0</span><span class="l">dynamic tasks</span></div>
-  <div class="stat"><span class="n" data-count="4">0</span><span class="l">timing regimes</span></div>
+  <div class="stat"><span class="n" data-count="4">0</span><span class="l">timing modes</span></div>
   <div class="stat"><span class="n" data-count="4">0</span><span class="l">embodiments</span></div>
   <div class="stat"><span class="n" data-count="3">0</span><span class="l">scenarios</span></div>
   <div class="stat"><span class="n" data-count="8">0</span><span class="l">baselines</span></div>
@@ -182,7 +182,7 @@
 <section class="chapter" id="results">
   <div class="chapter-head reveal" data-glyph="bars">
     <div class="chapter-no">04 / Leaderboard</div>
-    <h2 class="chapter-title"><span class="line"><span>Seven systems.</span></span><span class="line"><span>Four regimes.</span></span></h2>
+    <h2 class="chapter-title"><span class="line"><span>Agents and policies.</span></span><span class="line"><span>Four timing modes.</span></span></h2>
   </div>
   <a class="lb-cta reveal" href="leaderboard/" aria-label="Open the leaderboard">
     <img src="leaderboard/session/rt.jpg" alt="" loading="lazy">
@@ -215,8 +215,8 @@
   </div>
   <div class="cite-grid reveal">
     <pre class="bib"><code>@techreport{ruabench2026,
-  title  = {RUABench: Real-Time Evaluation of Robot
-            Manipulation in Worlds That Keep Moving},
+  title  = {RUABench: Benchmarking Robot-Use Agents
+            in Real-Time},
   author = {RUABench Team},
   year   = {2026},
   note   = {Technical report, in preparation}
