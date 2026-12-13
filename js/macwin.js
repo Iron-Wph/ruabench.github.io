@@ -1,11 +1,10 @@
-/* RUABench — every framed window gets a macOS title bar: red / yellow / green traffic lights (and, where it helps,
+/* RUABench — every video window gets a macOS title bar: red / yellow / green traffic lights (and, where it helps,
    a title). The bar floats over the top of the frame like a unified macOS title bar, so no layout changes; overlays
    that sat in the top-left corner move below it (css: .has-mac). In the video player the red light closes it. */
 (() => {
   'use strict';
   const WINDOWS = [
-    ['.sc', ''], ['.tw-media', ''], ['.clk-media', ''], ['.glyph-screen', ''], ['.cl-card', ''], ['.cl-c', ''],
-    ['.euler-card', ''], ['.lb-cta', 'ruabench.github.io/leaderboard'], ['.bib', 'ruabench.bib'],
+    ['.sc', ''], ['.tw-media', ''], ['.clk-media', ''], ['.cl-card', ''], ['.cl-c', ''],   // video windows only
   ];
   const bar = title => {
     const b = document.createElement('span'); b.className = 'mac-bar'; b.setAttribute('aria-hidden', 'true');

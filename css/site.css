@@ -799,8 +799,7 @@ body * { text-transform: none !important; }
 body *:not(.wordmark, .display, .display *, .lede, .verdict-line, .chapter-title, .chapter-title *, .stat .n, .clk-name, .pareto h3, .eu-readout b,
   .pl-name, .ring-cap span, .cl-plus, .cl-over .cl-name, .reel-cap, .reel-cap *, .bud-word, .tw-card h3, .stack-name, .deal-title b, .katex, .katex *) { letter-spacing: .01em !important; }
 
-/* ---------- macOS window chrome (js/macwin.js): a unified title bar with traffic lights over every framed window ---------- */
-.euler-card.has-mac, .bib.has-mac { position: relative; }
+/* ---------- macOS window chrome (js/macwin.js): a unified title bar with traffic lights over the video windows ---------- */
 .mac-bar { position: absolute; z-index: 6; left: 0; right: 0; top: 0; height: 26px; display: flex; align-items: center; gap: 7px; padding: 0 11px;
   background: linear-gradient(rgba(38,38,40,.82), rgba(30,30,32,.74)); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4);
   border-bottom: 1px solid rgba(255,255,255,.07); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); pointer-events: none; }
@@ -813,10 +812,6 @@ body *:not(.wordmark, .display, .display *, .lede, .verdict-line, .chapter-title
 .clk-media.has-mac .mac-bar, .cl-card .mac-bar { height: 22px; gap: 6px; padding: 0 9px; }
 .clk-media.has-mac .mac-bar i { width: 9px; height: 9px; }
 .clk-media.has-mac .clk-state { top: 30px; }
-.euler-card.has-mac { padding-top: 46px; overflow: hidden; }
-.euler-card .mac-bar { border-radius: 18px 18px 0 0; }
-.bib.has-mac { padding-top: 46px; }
-.lb-cta .mac-bar { z-index: 2; }
 /* the player: lights in its own top bar, red closes */
 .pl.has-lights .pl-top { justify-content: flex-start; align-items: center; }
 .pl.has-lights .pl-acts { display: none; }
