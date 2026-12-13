@@ -771,22 +771,21 @@ html.logo-static .hero-logo { transition: none; }
    click: the folder presses down (anticipation), the flap swings open, the cards leave through the mouth;
    back: the cards drop in and the flap shuts with a small settle. */
 .fold .fd { position: relative; display: block; width: 74%; aspect-ratio: 100 / 80; margin-bottom: 22px; perspective: 520px; transform-origin: 50% 100%; }
-.fd-back { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 14px 20px rgba(0,0,0,.55)); }
-.fd-back path { fill: #8d8d92; }
+.fd-back { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 14px 22px rgba(0,0,0,.6)); }
+.fd-back path { fill: #121212; stroke: rgba(255,255,255,.14); stroke-width: .6; }
 .fd-mouth { position: absolute; left: 13%; right: 13%; top: 16%; bottom: 26%; }
-.fd-doc { position: absolute; inset: 0; border-radius: 3px; overflow: hidden; background: #fff; padding: 4%; box-sizing: border-box; box-shadow: 0 2px 6px rgba(0,0,0,.3);
+.fd-doc { position: absolute; inset: 0; border-radius: 3px; overflow: hidden; background: #fff; padding: 4%; box-sizing: border-box; box-shadow: 0 2px 6px rgba(0,0,0,.4);
   transform: translateY(calc(var(--i) * 5%)) rotate(calc((var(--i) - 1) * 3deg)); transition: transform .5s cubic-bezier(.3,1.4,.45,1) calc(var(--i) * 40ms), opacity .25s ease; }
-.fd-doc img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 1px; filter: grayscale(1) contrast(1.05); transition: filter .4s ease; }
-.fold:hover .fd-doc img, .fold:focus-visible .fd-doc img { filter: none; }
+.fd-doc img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 1px; filter: saturate(.85) brightness(.9); }
 .fd-front { position: absolute; left: 6%; right: 6%; top: 27%; bottom: 2.5%; border-radius: 7px; display: flex; align-items: center; justify-content: center;
-  background: linear-gradient(180deg, #ececef 0%, #d9d9dd 50%, #c6c6cb 100%);
-  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(0,0,0,.12), 0 -1px 4px rgba(0,0,0,.25);
+  background: linear-gradient(180deg, #262628 0%, #18181a 55%, #0e0e0f 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 .5px rgba(255,255,255,.08), 0 -1px 6px rgba(0,0,0,.5);
   transform-origin: 50% 100%; transform: rotateX(0deg); transition: transform .55s cubic-bezier(.3,1.55,.5,1), filter .4s ease; }
-.fd-glyph { width: 30%; height: auto; fill: none; stroke: #a3a3a8; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 0 rgba(255,255,255,.9)); }
-.fold:hover .fd-front, .fold:focus-visible .fd-front { transform: rotateX(-24deg); filter: brightness(1.03); }
+.fd-glyph { width: 30%; height: auto; fill: none; stroke: rgba(255,255,255,.78); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.fold:hover .fd-front, .fold:focus-visible .fd-front { transform: rotateX(-24deg); filter: brightness(1.2); }
 .fold:hover .fd-doc, .fold:focus-visible .fd-doc { transform: translateY(calc(-16% + var(--i) * 5%)) rotate(calc((var(--i) - 1) * 7deg)); }
 .fold.is-opening .fd { animation: fdpress .23s cubic-bezier(.3,0,.3,1); }
-.fold.is-opening .fd-front { transform: rotateX(-52deg); filter: brightness(.94); transition-duration: .42s; }
+.fold.is-opening .fd-front { transform: rotateX(-52deg); filter: brightness(1.1); transition-duration: .42s; }
 .fold.is-opening .fd-doc { transform: translateY(-34%) rotate(0deg); opacity: 0; transition: transform .3s cubic-bezier(.4,0,.2,1) calc(120ms + var(--i) * 35ms), opacity .2s ease calc(170ms + var(--i) * 35ms); }
 @keyframes fdpress { 0% { transform: none; } 45% { transform: scale(1.03, .94); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .fd-front, .fd-doc { transition: none; } .fold.is-opening .fd { animation: none; } }
@@ -802,17 +801,14 @@ body *:not(.wordmark, .display, .display *, .lede, .verdict-line, .chapter-title
 
 /* ---------- macOS window chrome (js/macwin.js): a unified title bar with traffic lights over the video windows ---------- */
 .mac-bar { position: absolute; z-index: 6; left: 0; right: 0; top: 0; height: 26px; display: flex; align-items: center; gap: 7px; padding: 0 11px;
-  background: linear-gradient(rgba(38,38,40,.82), rgba(30,30,32,.74)); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4);
+  background: linear-gradient(#2b2b2e, #222225);
   border-bottom: 1px solid rgba(255,255,255,.07); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); pointer-events: none; }
 .mac-bar i, .mac-lights i, .mac-lights button { flex: none; width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.28); }
 .mac-bar i:nth-child(1), .mac-lights button { background: #ff5f57; } .mac-bar i:nth-child(2), .mac-lights i:nth-of-type(1) { background: #febc2e; } .mac-bar i:nth-child(3), .mac-lights i:nth-of-type(2) { background: #28c840; }
 .mac-bar span { position: absolute; left: 50%; transform: translateX(-50%); max-width: 70%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 11px/1 var(--mono); color: rgba(255,255,255,.55); }
-/* overlays that lived in the top-left / top-right corner sit below the bar */
-.has-mac .tw-chip, .has-mac .clk-state { top: 36px; }
-.has-mac .lat-late { top: 32px; }
-.clk-media.has-mac .mac-bar, .cl-card .mac-bar { height: 22px; gap: 6px; padding: 0 9px; }
-.clk-media.has-mac .mac-bar i { width: 9px; height: 9px; }
-.clk-media.has-mac .clk-state { top: 30px; }
+.rt-f .mac-bar, .gt-in .mac-bar { height: 18px; gap: 5px; padding: 0 8px; }
+.rt-f .mac-bar i, .gt-in .mac-bar i { width: 8px; height: 8px; }
+.gt-in.has-mac img, .gt-in.has-mac video, .rt-f.has-mac > img, .rt-f.has-mac > video { top: 18px; height: calc(100% - 18px); }
 /* the player: lights in its own top bar, red closes */
 .pl.has-lights .pl-top { justify-content: flex-start; align-items: center; }
 .pl.has-lights .pl-acts { display: none; }
@@ -820,6 +816,3 @@ body *:not(.wordmark, .display, .display *, .lede, .verdict-line, .chapter-title
 .mac-lights button, .mac-lights i { width: 13px; height: 13px; padding: 0; border: 0; }
 .mac-lights button { cursor: pointer; position: relative; }
 .mac-lights:hover button::after { content: "×"; position: absolute; inset: 0; display: grid; place-items: center; font: 700 11px/1 var(--body); color: rgba(80,0,0,.75); }
-.sc .mac-bar { height: 22px; gap: 6px; padding: 0 9px; z-index: 3; }
-.sc .mac-bar i { width: 9px; height: 9px; }
-.has-mac .sc-age { top: 3px; right: 8px; padding: 3px 7px; z-index: 4; }

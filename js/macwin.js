@@ -1,10 +1,9 @@
-/* RUABench — every video window gets a macOS title bar: red / yellow / green traffic lights (and, where it helps,
-   a title). The bar floats over the top of the frame like a unified macOS title bar, so no layout changes; overlays
-   that sat in the top-left corner move below it (css: .has-mac). In the video player the red light closes it. */
+/* RUABench — the video-library and task-gallery windows get a macOS title bar: red / yellow / green traffic lights (and, where it helps,
+   a title). The bar floats over the top of the frame like a unified macOS title bar, so no layout changes. In the video player the red light closes it. */
 (() => {
   'use strict';
   const WINDOWS = [
-    ['.sc', ''], ['.tw-media', ''], ['.clk-media', ''], ['.cl-card', ''], ['.cl-c', ''],   // video windows only
+    ['.rt-f', ''], ['.gt-in', ''],   // only the video library (Watch every rollout) and the task gallery
   ];
   const bar = title => {
     const b = document.createElement('span'); b.className = 'mac-bar'; b.setAttribute('aria-hidden', 'true');
