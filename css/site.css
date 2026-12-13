@@ -819,7 +819,8 @@ body *:not(.wordmark, .display, .display *, .lede, .verdict-line, .chapter-title
 
 /* ---------- byline: authors + affiliations (index.html #authors), set like the paper's cover ---------- */
 .byline { max-width: 1440px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) var(--gutter) clamp(24px, 4vw, 48px); }
-.byline-title { margin: 0 0 clamp(26px, 3vw, 40px); font: 600 min(1.95vw, 28px)/1.2 var(--display); letter-spacing: -.015em; color: var(--ink); white-space: nowrap; }
+.byline-title { margin: 0 0 clamp(30px, 3.6vw, 52px); font: 600 min(3.7vw, 54px)/1.1 var(--display); letter-spacing: -.025em; color: var(--ink); }
+.byline-title span { display: block; white-space: nowrap; }
 .byline-title b { font-weight: 700; color: var(--time); }
 .byline-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px 24px; padding: 22px 0; border-top: 1px solid var(--line); }
 .byline .aff-names { margin-bottom: 4px; }
@@ -836,6 +837,6 @@ body *:not(.wordmark, .display, .display *, .lede, .verdict-line, .chapter-title
 .aff-strip { max-width: 1440px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(14px, 1.8vw, 26px); padding: clamp(26px, 3.4vw, 48px) var(--gutter); }
 .aff-row { display: flex; justify-content: space-between; align-items: center; gap: clamp(12px, 1.6vw, 28px); }
 .aff-row img { display: block; height: calc(var(--s) * clamp(24px, 3vw, 44px)); width: auto; max-width: none; flex: none; }
-@media (max-width: 900px) { .byline-title { white-space: normal; font-size: clamp(20px, 5vw, 26px); }
+@media (max-width: 900px) { .byline-title { font-size: clamp(26px, 6.6vw, 40px); } .byline-title span { display: inline; white-space: normal; }
   .aff-strip { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 14px 20px; } .aff-row { display: contents; } .aff-row img { height: calc(var(--s) * 26px); } }
 @media (max-width: 640px) { .byline-row { grid-template-columns: 1fr; } .authors { font-size: 14px; } .aff-row img { height: calc(var(--s) * 22px); } }
