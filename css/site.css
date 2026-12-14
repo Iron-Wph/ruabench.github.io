@@ -855,16 +855,9 @@ a.bl-btn:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,2
 .au sup { margin: 0 0 0 1px; }
 /* byline: role groups as in the paper's team roster */
 .authors--grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 18px; }
-.authors--grid .au, .authors--core .au { margin-right: 0; }
-.authors--core { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.au--core { display: flex; align-items: baseline; white-space: normal; }
-.au-n { flex: 0 0 11.5em; white-space: nowrap; }
-.au-dom { font: 400 13px/1.5 var(--body); color: var(--ink-faint); padding-right: 22px; }
-.au--core:nth-child(2n) { padding-left: 22px; border-left: 1px solid color-mix(in srgb, var(--bl-accent) 30%, transparent); }
+.authors--grid .au { margin-right: 0; }
 @media (max-width: 1100px) { .authors--grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .authors--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .byline-row--au .byline-v { min-width: 0; } .authors--core { grid-template-columns: minmax(0, 1fr); } .au-dom { min-width: 0; } .au--core:nth-child(2n) { padding-left: 0; border-left: 0; }
-  .au-n { flex-basis: 10em; } .au-dom { padding-right: 0; } }
+@media (max-width: 760px) { .authors--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .byline-note { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 8px 0 0; font: 400 11.5px/1.4 var(--mono); color: var(--ink-faint); }
 /* a full-bleed white band, logos side by side in the paper's three rows and per-logo scales */
 .aff-logos { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 8px; margin: 2px 0 0; }
