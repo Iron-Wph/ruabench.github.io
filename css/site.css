@@ -254,9 +254,9 @@ main { position: relative; z-index: 1; background: var(--night); }
 .pending-t { font: 500 12px var(--mono); fill: var(--time); letter-spacing: .1em; text-transform: uppercase; }
 
 /* ---------- cite + foot ---------- */
-.cite-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; }
+.cite-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.bib .bf { display: block; white-space: pre-wrap; padding-left: 12ch; text-indent: -12ch; }
 .bib { margin: 0; padding: 22px 24px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); overflow-x: auto; font: 400 13px/1.6 var(--mono); color: color-mix(in srgb, var(--ink) 85%, transparent); }
-.credits p { color: var(--ink-dim); margin: 0; }
 .foot { position: relative; display: flex; justify-content: space-between; align-items: baseline; padding: 80px var(--gutter) 70px; border-top: 1px solid var(--line); font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); max-width: 1440px; margin: 80px auto 0; }
 
 .pareto { margin-top: 72px; }
