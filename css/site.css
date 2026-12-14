@@ -832,7 +832,8 @@ body *:not(.wordmark, .display, .display *, .lede, .verdict-line, .chapter-title
 a.bl-link:hover span { text-decoration: underline; }
 .bl-link.is-soon { color: color-mix(in srgb, var(--ink) 80%, transparent); }
 .bl-ico { width: 16px; height: 16px; flex: none; display: block; object-fit: contain; }
-img.bl-ico { width: 17px; height: 17px; filter: brightness(0) invert(1); opacity: .8; }
+.bl-ico--arxiv { color: #b31b1b; width: 18px; height: 18px; }
+.bl-ico--tile { box-sizing: border-box; width: 22px; height: 22px; padding: 2px; background: #fff; border-radius: 5px; }
 .bl-chs { display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; }
 .bl-ch { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: color-mix(in srgb, var(--ink) 62%, transparent); font-size: 14px; cursor: default; }
 .bl-ch + .bl-ch::before { content: ""; width: 1px; height: 12px; margin: 0 12px; background: var(--line); }
