@@ -1,0 +1,95 @@
+/* Non-simulation guides */
+.header .doc-locale {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  font: 700 .86rem/1.3 var(--body);
+  color: var(--ink);
+  padding: .36rem .55rem;
+  background: var(--panel2);
+  border: 1px solid var(--edge2);
+  border-radius: .32rem;
+  white-space: nowrap;
+}
+.header .doc-locale:hover, .header .doc-locale:focus-visible {
+  color: var(--time);
+  border-color: var(--time);
+  text-decoration: none;
+}
+.guide-jump { display: flex; gap: .4rem 1.15rem; flex-wrap: wrap; margin: .9rem 0 1.6rem; }
+.guide-jump a { color: var(--time); font: 700 .98rem/1.6 var(--race); }
+.guide-body .guide-links { font-size: .92rem; color: var(--dim); }
+.guide-body .guide-table { table-layout: fixed; }
+.guide-body .guide-table :is(td, th) { overflow-wrap: anywhere; white-space: normal; }
+.guide-body .guide-table th:first-child { width: 29%; }
+.guide-body .guide-table th:nth-child(3) { width: 25%; }
+.guide-body .contract-table th:first-child { width: 32%; }
+.guide-body .contract-table th:nth-child(3) { width: 28%; }
+.guide-body .camera-table th:nth-child(3) { width: 47%; }
+.guide-body .command-options + .command-options,
+.guide-body .joint-fold + .joint-fold { margin-top: -.85rem; }
+.guide-body .setup-notes summary { overflow-wrap: anywhere; }
+.guide-body details[data-jump]:target { border-left: 3px solid var(--time); }
+.guide-body .joint-order { border-top: 1px solid var(--edge); padding: .8rem 0 .35rem; }
+.guide-body .joint-order p { font-size: .94rem; margin: .5rem 0; }
+.guide-body .joint-order code { line-height: 1.85; }
+.guide-body h3 { font-family: var(--body); margin: 1.45rem 0 .7rem; font-size: 1.14rem; }
+.guide-body .table-wrap:focus-visible { outline: 2px solid var(--time); }
+.guide-body .table-wrap { max-width: 100%; }
+.guide-body a { overflow-wrap: anywhere; }
+html[lang="zh-Hans"] {
+  --body: Inter, "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", sans-serif;
+  --race: TW, "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", sans-serif;
+}
+:lang(zh-Hans) .guide-body p, :lang(zh-Hans) .guide-body li { line-height: 1.82; }
+:lang(zh-Hans) .guide-body h1 { line-height: 1.2; font-style: normal; letter-spacing: -.02em; }
+:lang(zh-Hans) .guide-body h2 { letter-spacing: 0; line-height: 1.42; }
+:lang(zh-Hans) .guide-body .data th { font-style: normal; letter-spacing: 0; }
+:lang(zh-Hans) .guide-body .data :is(th,td) { line-height: 1.55; }
+:lang(zh-Hans) .toc a { line-height: 1.55; }
+:lang(zh-Hans) .tower > .tw-group > summary { font-style: normal; font-weight: 800; }
+:lang(zh-Hans) .guide-body .home-guides a { font-style: normal; }
+@media (max-width: 60rem) {
+  .header { gap: .82rem; padding-inline: .85rem; }
+  .header .search-btn { min-width: 0; }
+}
+@media (max-width: 39rem) {
+  .guide-body .guide-table th:first-child { width: 24%; }
+  .guide-body :is(.contract-table,.camera-table) thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .guide-body :is(.contract-table,.camera-table) tbody tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .guide-body .camera-table tbody tr { grid-template-columns: 38% 62%; }
+  .guide-body :is(.contract-table,.camera-table) tbody th:first-child {
+    grid-column: 1 / -1; width: auto; background: var(--panel2); border-left: 3px solid var(--red);
+  }
+  .guide-body :is(.contract-table,.camera-table) td { min-width: 0; }
+  .guide-body :is(.contract-table,.camera-table) td::before {
+    content: attr(data-label); display: block; color: var(--dim); font-weight: 600; margin-bottom: .25rem;
+  }
+  .guide-body .flag-table th:first-child { width: 38%; }
+  .guide-body .guide-table :is(td,th) { padding: .55rem; font-size: .84rem; }
+  .guide-body .guide-table code { font-size: .8rem; }
+  .guide-body .command-options { padding-inline: .55rem; }
+  .guide-body .guide-jump { gap: .45rem .9rem; }
+}
+@media (max-width: 29rem) {
+  .header { gap: .58rem; padding-inline: .7rem; }
+  .header .brand-sub { display: none; }
+  .header .doc-locale { font-size: .78rem; padding: .32rem .45rem; }
+}
+@media (max-width: 22rem) {
+  .header { gap: .44rem; padding-inline: .5rem; }
+  .header .brand img { height: 21px; }
+}
+
+/* Keep all seven sections visible on a laptop when the guide links are open. */
+@media (min-width: 52.01rem) and (max-height: 61rem) {
+  .sidebar { padding-block: .5rem; }
+  .tower > .tw-group { margin-bottom: .375rem; }
+  .tower > .tw-group > summary { padding-block: .4rem; }
+  .doc-group > .tw-guides a { padding-block: clamp(.14rem, 3vh - 1.3rem, .42rem); }
+}
+
+.guide-body .overview-table th:first-child { width: 37%; }
+.guide-body .overview-table td a { display: block; }
+.guide-body .overview-table tbody th { text-align: left; }

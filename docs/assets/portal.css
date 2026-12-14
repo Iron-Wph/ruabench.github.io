@@ -1,0 +1,141 @@
+/* Keep task counts on the simulation groups. */
+.tw-group.doc-group > summary { background: var(--cap); color: var(--cap-ink); }
+.doc-group > .tw-guides { margin-bottom: 0 !important; }
+.tw-guides a[aria-current="location"] {
+  background: #20202c;
+  color: #fff;
+  box-shadow: inset 3px 0 0 var(--time);
+}
+.doc-group .external-arrow { float: right; color: var(--dim); }
+.pagination a[rel="next"]:only-child { margin-left: auto; }
+@media (min-width: 52.01rem) and (max-height: 52rem) {
+  .tower > .tw-group { margin-bottom: .5rem; }
+  .doc-group > .tw-guides a { padding-block: .32rem; }
+}
+.tower :is(a, summary):focus-visible { outline: 2px solid var(--time); outline-offset: -2px; }
+
+/* One parent disclosure contains the overview, legend and capability branches. */
+.sidebar { overflow-anchor: none; }
+.simulation-group > summary {
+  color: var(--cap-ink);
+}
+.simulation-group > summary .tw-n { text-transform: none; }
+.simulation-group > .tw-guides { margin-bottom: .5rem !important; }
+.simulation-group > .tw-legend { margin-bottom: .5rem; }
+.simulation-branches {
+  margin-left: .75rem;
+  padding-left: .65rem;
+  border-left: 1px solid var(--edge2);
+}
+.simulation-branches > .tw-group { margin-bottom: .28rem; }
+.simulation-branches > .tw-group > summary {
+  position: relative;
+  padding: .45rem .65rem;
+  border-radius: 0 .35rem 0 0;
+  background: var(--panel3);
+  color: var(--ink);
+  font-size: .88rem;
+}
+.simulation-branches > .tw-group > summary::before {
+  content: "";
+  position: absolute;
+  left: -.65rem;
+  width: .65rem;
+  height: 1px;
+  background: var(--edge2);
+}
+.simulation-branches .tw-group[open] > summary,
+.simulation-branches .tw-group > summary:hover {
+  background: #2a2026;
+  box-shadow: inset 3px 0 var(--red);
+}
+.simulation-branches .tw-n { color: var(--time); }
+.simulation-branches .tw-row .nm { overflow-wrap: anywhere; }
+
+/* The original page links also work before JavaScript runs. */
+.tower-home, .guide-index > summary, .guide-group-title {
+  display: block;
+  padding: .55rem .9rem;
+  border-top-right-radius: .6rem;
+  background: var(--red);
+  color: var(--ink);
+  font: 900 italic 1.05rem/1 var(--race);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.tower-home, .guide-index { margin-bottom: .75rem; }
+.guide-index > summary { display: list-item; cursor: pointer; }
+.guide-index .tw-guides { margin-bottom: .75rem !important; }
+
+.recording-source { padding: .2rem .55rem .3rem; text-align: right; background: var(--panel); font: 600 .78rem var(--race); }
+.recording-source a, .task-run-link a { color: var(--time); }
+.task-run-link { margin-top: 1rem; }
+
+.guide-body { min-width: 0; }
+.guide-body .sources { margin-top: 2rem; padding-top: .8rem; border-top: 1px solid var(--edge); color: var(--dim); font-size: .9rem; }
+.guide-body .sources b { margin-right: .4rem; color: var(--ink); }
+.guide-body .codebox { margin: .8rem 0 1.3rem; background: var(--panel); border: 1px solid var(--edge2); border-radius: .35rem; overflow: hidden; }
+.guide-body .codebar { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .35rem .8rem; color: var(--dim); border-bottom: 1px solid var(--edge2); font: 600 .85rem var(--race); }
+.guide-body .copy { border: 1px solid var(--edge2); border-radius: .25rem; padding: .22rem .65rem; background: var(--panel2); color: var(--ink); font: inherit; cursor: pointer; }
+.guide-body .copy:hover { border-color: var(--time); }
+.guide-body .codebox pre { padding: .9rem 1rem; margin: 0; overflow-x: auto; color: var(--ink); font: .87rem/1.6 var(--mono); tab-size: 4; }
+.guide-body .codebox pre code { padding: 0; background: transparent; font: inherit; overflow-wrap: normal; }
+.guide-body :not(pre) > code, .guide-body samp { overflow-wrap: anywhere; }
+.guide-body .setup-notes { margin: .8rem 0 1.4rem; padding: 0 .9rem; background: var(--panel); border: 1px solid var(--edge2); }
+.guide-body .setup-notes summary { padding: .7rem 0; color: var(--ink); font: 700 1rem var(--race); cursor: pointer; }
+.guide-body .setup-notes[open] > summary { margin-bottom: .4rem; }
+.guide-body .task-example { display: grid; grid-template-columns: minmax(0, 45%) 1fr; align-items: center; gap: 1.1rem; padding-block: .8rem; margin: 1.6rem 0; border-block: 1px solid var(--edge); }
+.guide-body .task-example img { display: block; width: 100%; height: auto; border-radius: .2rem; }
+.guide-body .task-example figcaption { display: grid; gap: .3rem; color: var(--dim); font-size: .92rem; }
+.guide-body .task-example strong { color: var(--ink); }
+
+.project-paper .paper-heading {
+  padding: clamp(1.15rem, 3vw, 2.1rem);
+  border: 1px solid var(--edge2);
+  border-bottom: 3px solid var(--red);
+  background: linear-gradient(90deg,#060609 5%,rgba(6,6,9,.94) 35%,rgba(6,6,9,.6) 65%,rgba(6,6,9,.05)), url("../media/race-grid.jpg") 60% center / cover no-repeat;
+}
+.project-paper .paper-heading h1 { margin: 0 0 .4rem; font-size: clamp(2.7rem,5vw,4rem); }
+.project-paper .paper-title { max-width: 33ch; margin: 0; color: white; font: 700 clamp(1.18rem,2vw,1.62rem)/1.15 var(--display); }
+.project-paper .home-intro { max-width: 48ch; margin: .8rem 0 0; color: #eee; font-size: .95rem; }
+.home-guides { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: 1rem; }
+.home-guides a { padding: .45rem .7rem; color: white; border: 1px solid #696974; background: #111116; font: 700 .94rem/1.25 var(--race); }
+.home-guides a:first-child { background: var(--red); border-color: var(--red); }
+.home-guides a:hover { text-decoration: underline; }
+.project-paper .paper-record { margin: 1.3rem 0 2rem; }
+.project-paper .record-row { display: grid; grid-template-columns: minmax(6rem, 18%) minmax(0, 1fr); align-items: baseline; gap: .8rem; padding: .6rem 0; border-bottom: 1px solid var(--edge); }
+.project-paper .record-row dt { color: var(--dim); font: 700 .83rem var(--race); letter-spacing: .045em; text-transform: uppercase; }
+.project-paper .record-row dd { min-width: 0; margin: 0; }
+.project-paper .author-list { margin: 0; line-height: 1.8; }
+.project-paper .author-list > span { white-space: nowrap; font-weight: 600; }
+.project-paper .author-list sup, .project-paper .author-roles sup { color: var(--time); font-size: .72em; }
+.project-paper .author-roles { margin: .45rem 0 0; font-size: .85rem; color: var(--dim); }
+.project-paper .affiliation-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; padding: .8rem; margin: 0; list-style: none; background: #fff; }
+.project-paper .affiliation-logos li { flex: 0 0 max(74px, calc((100% - 3rem) / 6)); min-width: 0; margin: 0; }
+.project-paper .affiliation-logos img { display: block; width: 100%; height: 31px; object-fit: contain; }
+.project-paper .record-sep { color: var(--dim); }
+.project-paper .project-film, .project-paper .overview-figure { margin: 1.4rem 0; }
+.project-paper .project-film video, .project-paper .overview-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--edge2); }
+.project-paper figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .8rem; margin-top: .3rem; font: 400 .87rem var(--label); color: var(--dim); }
+.project-paper .citation pre { max-height: 21rem; }
+.guide-body [id], .project-paper [id] { scroll-margin-top: .3rem; }
+@media (max-width: 40rem) {
+  .guide-body .task-example, .project-paper .record-row { grid-template-columns: 1fr; gap: .35rem; }
+  .project-paper .paper-heading { background-image: linear-gradient(90deg,rgba(6,6,9,.97),rgba(6,6,9,.65)),url("../media/race-grid.jpg"); }
+}
+
+/* Keep access to the code visible beside the search control, including on phones. */
+.header .hdr-link { white-space: nowrap; }
+.header .repo-link { display: inline-flex; color: var(--ink); }
+.header .repo-link:hover, .header .repo-link:focus-visible { color: var(--time); }
+.header .repo-link + .hdr-link { margin-left: 0; }
+@media (max-width: 52rem) {
+  .header .repo-link { margin-left: 0; }
+}
+@media (max-width: 28rem) {
+  .header { gap: .65rem; padding-inline: .8rem; }
+  .header .repo-link { font-size: .82rem; }
+}
+@media (max-width: 24rem) {
+  .header .brand-sub { display: none; }
+}
