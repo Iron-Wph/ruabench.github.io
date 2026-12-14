@@ -7,7 +7,7 @@ window.RONDO_MEDIA = {
   'C-EXTRACT-TITRATE': { close: false, hd: true, wrist: 1, dur: 165.3, v: '096201', src: 'clean' },
   'C-ORDER-CARTON-LAPTOP': { close: true, wrist: 1, dur: 111.0, v: '096210', src: 'clean' },
   'C-PICKLE-IRON-OXYGEN': { close: false, hd: true, wrist: 1, dur: 154.7, v: '096218', src: 'clean' },
-  'C-PROP-TOOL-SORT-01': { close: false, wrist: 1, dur: 294.1, v: '096232', src: 'clean' },
+  'C-PROP-TOOL-SORT-01': { close: false, wrist: 1, dur: 294.1, v: '249964', src: 'clean' },
   'C-STEAK-SERVICE': { close: true, wrist: 1, dur: 115.3, v: '096245', src: 'clean' },
   'C-TR-01': { close: true, wrist: 1, dur: 9.8, v: '096249', src: 'clean' },
   'C-TR-02': { close: true, wrist: 1, dur: 97.0, v: '096253', src: 'clean' },
