@@ -822,21 +822,30 @@ body *:not(.wordmark, .display, .display *, .lede, .verdict-line, .chapter-title
 .byline-title { margin: 0 0 clamp(30px, 3.6vw, 52px); font: 600 min(3.7vw, 54px)/1.1 var(--display); letter-spacing: -.025em; color: var(--ink); }
 .byline-title span { display: block; white-space: nowrap; }
 .byline-title b { font-weight: 700; color: var(--time); }
-.byline-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px 24px; padding: 22px 0; border-top: 1px solid var(--line); }
-.byline .aff-names { margin-bottom: 4px; }
-.byline-k { padding-top: 4px; font: 500 11px/1.4 var(--mono); color: var(--ink-faint); }
+.byline-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 24px; padding: 7px 0; align-items: baseline; font: 400 15px/1.5 var(--body); color: var(--ink); }
+.byline-title + .byline-row { padding-top: 22px; border-top: 1px solid var(--line); }
+.byline-row:nth-of-type(1) { padding-bottom: 12px; }
+.byline-row:nth-of-type(2) { padding-bottom: 16px; }
+.byline-row--connect { margin-top: 12px; padding-top: 19px; border-top: 1px solid var(--line); }
+.bl-soon { color: var(--ink-faint); font-size: 14px; }
+.bl-link { display: inline-flex; align-items: center; gap: 8px; margin-right: 10px; font-weight: 500; color: var(--time); text-decoration: none; }
+a.bl-link:hover span { text-decoration: underline; }
+.bl-link.is-soon { color: color-mix(in srgb, var(--ink) 80%, transparent); }
+.bl-ico { width: 16px; height: 16px; flex: none; display: block; object-fit: contain; }
+img.bl-ico { filter: brightness(0) invert(1); opacity: .8; width: 17px; height: 17px; }
+.bl-chs { display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; }
+.bl-ch { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: color-mix(in srgb, var(--ink) 62%, transparent); font-size: 14px; cursor: default; }
+.bl-ch + .bl-ch::before { content: ""; width: 1px; height: 12px; margin: 0 12px; background: var(--line); }
+.byline-k { padding-top: 0; font: 500 11px/1.4 var(--mono); color: var(--ink-faint); }
 .authors { margin: 0; font: 400 15px/1.95 var(--body); color: color-mix(in srgb, var(--ink) 88%, transparent); }
 .au { display: inline-block; margin-right: .95em; white-space: nowrap; }
-.au sup, .aff-names sup { margin-right: 1px; font: 500 9.5px/0 var(--mono); color: var(--time); vertical-align: .75em; }
+.au sup { margin-right: 1px; font: 500 9.5px/0 var(--mono); color: var(--time); vertical-align: .75em; }
 .au sup { margin: 0 0 0 1px; }
 .byline-note { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 8px 0 0; font: 400 11.5px/1.4 var(--mono); color: var(--ink-faint); }
-.aff-names { margin: 0 0 18px; font: 400 14px/1.9 var(--body); color: color-mix(in srgb, var(--ink) 80%, transparent); }
-.aff-names span { display: inline-block; margin-right: 1.1em; white-space: nowrap; }
 /* a full-bleed white band, logos side by side in the paper's three rows and per-logo scales */
-.aff-logos { display: flex; flex-direction: column; gap: 14px; margin: 4px 0 18px; }
+.aff-logos { display: flex; flex-direction: column; gap: 14px; margin: 2px 0 0; }
 .aff-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px clamp(10px, 1.2vw, 18px); }
 .aff-row img { display: block; height: calc(var(--s) * clamp(16px, 2.2vw - 7px, 24px)); width: auto; max-width: none; flex: none; filter: brightness(0) invert(1); opacity: .88; }
-.byline .aff-names { margin: 0; font-size: 12.5px; color: color-mix(in srgb, var(--ink) 55%, transparent); }
 @media (max-width: 900px) { .byline-title { font-size: clamp(26px, 6.6vw, 40px); } .byline-title span { display: inline; white-space: normal; }
   .aff-logos { flex-direction: row; flex-wrap: wrap; gap: 12px 18px; } .aff-row { display: contents; } .aff-row img { height: calc(var(--s) * 20px); } }
-@media (max-width: 640px) { .byline-row { grid-template-columns: 1fr; } .authors { font-size: 14px; } .aff-row img { height: calc(var(--s) * 18px); } }
+@media (max-width: 640px) { .byline-row { grid-template-columns: 1fr; gap: 2px; padding: 6px 0; } .byline-title + .byline-row { padding-top: 18px; } .authors { font-size: 14px; } .aff-row img { height: calc(var(--s) * 18px); } }
