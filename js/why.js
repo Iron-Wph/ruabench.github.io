@@ -12,7 +12,7 @@
 
   /* ---------- latency: memory frames ---------- */
   // media/why/latency.mp4 (rondo-assets/reel/why_latency.json): parcel centre x (fraction of width) at the moment of each look
-  const LOOKS = [{ t: 0.3, x: .32 }, { t: 2.4, x: .55 }, { t: 4.6, x: .22 }];
+  const LOOKS = [{ t: 0.3, x: .22 }, { t: 2.4, x: .41 }, { t: 4.6, x: .66 }];
   const MW = .22, MH = .42, MY = .71, SHOW = 1.75;
   const cv = lat.querySelector('canvas'), cx = cv.getContext('2d'), lateB = lat.querySelector('.lat-late b');
   cv.width = 1280; cv.height = 720;

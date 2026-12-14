@@ -11,7 +11,7 @@
     { name: 'Online-Medium', sub: String.raw`\rho = 0.25`, rho: 0.25 },
     { name: 'Online-Real-Time', sub: String.raw`\rho = 1`, rho: 1 },
   ];
-  const ACT = 1.0, SRC = 'media/why/clocks.mp4', POSTER = 'media/why/clocks.jpg', DUR = 24.0, HOLD = 1.6;
+  const ACT = 1.0, SRC = 'media/why/clocks.mp4?v=1215a', POSTER = 'media/why/clocks.jpg?v=1215a', DUR = 24.0, HOLD = 1.6;
   const box = document.getElementById('clocks'); if (!box) return;
   const latEl = document.getElementById('lat'), latVal = document.getElementById('lat-val');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
