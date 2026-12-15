@@ -16,7 +16,7 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 .ses[aria-selected=true]{background:#e10600;color:#fff}
 .ses:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* tower */
-.tower{position:absolute;left:1.2cqw;top:50%;translate:0 -46%;width:37.5cqw;transition:opacity .3s}
+.tower{position:absolute;left:1.2cqw;top:50%;translate:0 -46%;width:33.6cqw;transition:opacity .3s}
 .head{background:#e10600;height:4.2cqw;display:flex;align-items:center;justify-content:space-between;padding:0 1.2cqw;font-weight:900;font-style:italic;font-size:1.9cqw;border-top-right-radius:.6cqw}
 .head small{font-size:1.35cqw;font-weight:700;font-style:normal}
 .emb{display:flex;background:#0d0d14}.ov .emb{display:none}
@@ -32,9 +32,10 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 .row.nr .pos{background:#3a3a44;color:#c9c9d2;font-size:1.2cqw}
 .bar{width:.45cqw;background:var(--c)}
 /* 12-15: logo + car side by side, like the paper's Figure 1 leaderboard */
-.logo{width:11.8cqw;background:#fff;display:flex;align-items:center;justify-content:center;gap:.25cqw;padding:0 .35cqw}
-.logo img{display:block;width:calc(var(--lw,2.5cqw)*.8);height:auto;flex-shrink:0}
-.logo img.car{width:auto;height:2.45cqw;margin-right:-.1cqw}
+/* 12-15b: the whole cell 1/3 smaller (user) */
+.logo{width:7.9cqw;background:#fff;display:flex;align-items:center;justify-content:center;gap:.17cqw;padding:0 .24cqw}
+.logo img{display:block;width:calc(var(--lw,2.5cqw)*.533);height:auto;flex-shrink:0}
+.logo img.car{width:auto;height:1.63cqw;margin-right:-.07cqw}
 .name{flex:1 1 0;min-width:0;display:flex;align-items:center;padding-left:.8cqw;font-weight:700;font-size:1.12cqw;white-space:nowrap;overflow:hidden}
 .v{width:5.2cqw;display:flex;align-items:center;justify-content:flex-end;padding-right:.9cqw;font-weight:700;font-size:1.45cqw;font-variant-numeric:tabular-nums}
 .v.sr{font-size:1.1cqw;color:#c9c9d2;font-weight:600}
