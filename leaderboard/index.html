@@ -15,10 +15,18 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 .ses span{font-weight:600;font-size:.85cqw;letter-spacing:.12em}
 .ses[aria-selected=true]{background:#e10600;color:#fff}
 .ses:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* 12-15e: embodiment bar, under the timing bar */
+.embs{position:absolute;top:5.5cqw;right:1.6cqw;display:flex;gap:.3cqw;background:#0d0d14;border:1px solid #2a2a34;padding:.26cqw;border-radius:.4cqw}
+.emb{all:unset;cursor:pointer;padding:.36cqw .8cqw;border-radius:.3cqw;text-align:center;min-width:5.4cqw;color:#b9b9c4}
+.emb b{display:block;font-weight:900;font-style:italic;font-size:.82cqw;letter-spacing:.04em}
+.emb span{font-weight:600;font-size:.62cqw;letter-spacing:.1em;color:#7d7d8a}
+.emb[aria-selected=true]{background:#fff;color:#15151e}.emb[aria-selected=true] span{color:#15151e}
+.emb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.part .bg.on{opacity:.45}
 /* tower */
 .tower{position:absolute;left:1.2cqw;top:50%;translate:0 -46%;width:33.6cqw;transition:opacity .3s}
 .head{background:#e10600;height:4.2cqw;display:flex;align-items:center;justify-content:space-between;padding:0 1.2cqw;font-weight:900;font-style:italic;font-size:1.9cqw;border-top-right-radius:.6cqw}
-.head small{font-size:1.35cqw;font-weight:700;font-style:normal}
+.head small{font-size:1.25cqw;font-weight:700;font-style:normal;white-space:nowrap}
 .cols{display:flex;justify-content:flex-end;gap:0;background:#0d0d14;font-size:.75cqw;letter-spacing:.12em;color:#8f8f9c;padding:.25cqw 0}
 .cols span{width:5.2cqw;text-align:right;padding-right:.9cqw}
 .row{display:flex;align-items:stretch;height:3.7cqw;background:#15151e;border-top:1px solid #34343f;cursor:pointer;animation:in .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms)}
@@ -44,7 +52,7 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 /* garage detail */
 .garage{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .6s}
 .garage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
-.det .garage{opacity:1;pointer-events:auto}.det .garage img{transform:none}.det .tower,.det .sessions{opacity:0;pointer-events:none}
+.det .garage{opacity:1;pointer-events:auto}.det .garage img{transform:none}.det .tower,.det .sessions,.det .embs{opacity:0;pointer-events:none}
 .card{position:absolute;left:2.4cqw;bottom:2.6cqw;width:31cqw;background:rgba(10,10,14,.84);border-left:.5cqw solid var(--c);padding:1.5cqw 1.7cqw;transform:translateY(12%);opacity:0;transition:transform .5s .25s cubic-bezier(.2,.8,.2,1),opacity .4s .25s}
 .det .card{transform:none;opacity:1}
 .card h2{font-weight:900;font-style:italic;font-size:2.5cqw;line-height:1.05}
@@ -64,6 +72,7 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 <a id="home" href="../#results">← RUABench</a>
 <video class="bg" data-s="offline" poster="session/offline.jpg?v=1215c" src="video/offline.mp4?v=1215c" muted playsinline preload="metadata"></video><video class="bg" data-s="slow" poster="session/slow.jpg?v=1215c" src="video/slow.mp4?v=1215c" muted playsinline preload="metadata"></video><video class="bg" data-s="medium" poster="session/medium.jpg?v=1215c" src="video/medium.mp4?v=1215c" muted playsinline preload="metadata"></video><video class="bg" data-s="rt" poster="session/rt.jpg?v=1215c" src="video/rt.mp4?v=1215c" muted playsinline preload="metadata"></video>
 <div class="sessions" role="tablist" id="ses"></div>
+<div class="embs" role="tablist" id="embs"></div>
 <div class="tower" id="tower"><div class="head"><span id="hname"></span><small id="hsub"></small></div>
 <div class="cols"><span>SR %</span><span>SCORE</span></div><div id="rows"></div>
 </div>
@@ -131,16 +140,21 @@ const M=[   // 12-15: listed in the paper's Figure 1 order (only breaks ties / o
    sd:[null,null,null,null],
    bd:[null,null,null,null]}},   // 12-13 added (released 2026-12-11). 12-14: numbers removed -- they were GPT-6.2 Astra (xhigh), not 6.3; 6.3 runs not finished yet
 ];
-let si=-1;   /* 12-15c (user): AVERAGE board first = mean of the four timing modes (the paper's Average column); si=-1.
+let si=-1,ei=-1;   /* 12-15e (user): the embodiment axis is back -- on ALL 73 tasks only the six agents are complete,
+    so pi0.5 / GR00T / FastWAM can only appear on the embodiments they finished. ei=-1 = every embodiment. */
+/* 12-15c (user): AVERAGE board first = mean of the four timing modes (the paper's Average column); si=-1.
     12-15b (user): only the four timing-mode boards -- no OVERALL tab, no embodiment split. Each board = that mode over all 73 tasks
    (each embodiment's cell weighted by its task count, as in the paper); only systems with all 73 tasks finished are listed. */
 const W={sg:42,bg:18,sd:8,bd:5},NT=73;
-function agg(m,ss){let w=0,a=0,b=0,any=false;
-  for(const e of E)for(const s of ss){const x=m.r[e.k][s];if(x)any=true;if(done(x)){w+=W[e.k];a+=W[e.k]*x[0];b+=W[e.k]*x[1]}}
-  if(w===NT*ss.length)return[a/w,b/w];if(!w)return any?['run',0]:null;return['part',Math.round(w/ss.length)]}const $=id=>document.getElementById(id),st=$('stage');
+const esel=()=>ei<0?E.map(e=>e.k):[E[ei].k];           // the embodiments the current board covers
+const ntasks=es=>es.reduce((a,k)=>a+W[k],0);
+function agg(m,ss,es){es=es||esel();const N=ntasks(es);let w=0,a=0,b=0,any=false;
+  for(const k of es)for(const s of ss){const x=m.r[k][s];if(x)any=true;if(done(x)){w+=W[k];a+=W[k]*x[0];b+=W[k]*x[1]}}
+  if(w===N*ss.length)return[a/w,b/w];if(!w)return any?['run',0]:null;return['part',Math.round(w/ss.length)]}const $=id=>document.getElementById(id),st=$('stage');
 const done=x=>!!x&&typeof x[0]==='number';
-const stat=x=>!x?'<div class="st none">NOT YET RUN</div>':x[0]==='part'?`<div class="st">${x[1]}/${NT} TASKS</div>`:x[0]==='run'?(x[1]?`<div class="st">RUNNING ${x[1]}%</div>`:'<div class="st">RUNNING</div>'):'';
+const stat=x=>!x?'<div class="st none">NOT YET RUN</div>':x[0]==='part'?`<div class="st">${x[1]}/${ntasks(esel())} TASKS</div>`:x[0]==='run'?(x[1]?`<div class="st">RUNNING ${x[1]}%</div>`:'<div class="st">RUNNING</div>'):'';
 $('ses').innerHTML='<button class="ses" role="tab" data-i="-1"><b>AVERAGE</b></button>'+S.map((s,i)=>`<button class="ses" role="tab" data-i="${i}"><b>${s.n}</b></button>`).join('');
+$('embs').innerHTML=`<button class="emb" role="tab" data-i="-1"><b>ALL</b><span>${NT} TASKS</span></button>`+E.map((e,i)=>`<button class="emb" role="tab" data-i="${i}"><b>${e.s}</b><span>${W[e.k]} TASKS</span></button>`).join('');
 /* 12-05b: the camera move plays ONCE per page load (first session shown).
    12-09: every other switch shows a still <img> of the session's final frame (= its poster) instead of
    seeking a <video> to the end -- browsers kept showing frame 0 (the close-up) while/if the seek never landed.
@@ -152,24 +166,28 @@ function showBg(k){let vid=false;
     try{v.currentTime=0}catch(_){}v.play().catch(()=>{v.classList.remove('on');document.querySelector(`img.bg[data-s="${k}"]`).classList.add('on')})}
   document.querySelectorAll('.bg').forEach(b=>{const on=b.dataset.s===k&&(b.tagName==='VIDEO')===vid;b.classList.toggle('on',on);if(b.tagName==='VIDEO'&&!on)b.pause()})}
 function draw(){
-  const av=si<0,s=av?null:S[si],bk=av?'offline':s.k;   // AVERAGE order = the offline grid's order
+  const av=si<0,s=av?null:S[si],bk=av?'offline':s.k,es=esel(),N=ntasks(es);   // AVERAGE order = the offline grid's order
   if(bk!==curK){curK=bk;showBg(bk)}
   document.querySelectorAll('.ses').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===si));
-  $('hname').textContent=av?'AVERAGE':s.n;$('hsub').textContent=av?`${NT} tasks · 4 timing modes`:`${NT} tasks`;
-  const L=M.map((m,i)=>({m,i,x:agg(m,av?[0,1,2,3]:[si])})).filter(o=>done(o.x)).sort((a,b)=>b.x[1]-a.x[1]||a.i-b.i);
+  document.querySelectorAll('.emb').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===ei));
+  st.classList.toggle('part',ei>=0);   // the starting grid shows the all-73 order, so dim it on an embodiment board
+  $('hname').textContent=av?'AVERAGE':s.n;
+  $('hsub').textContent=(ei<0?`${N} tasks`:`${N} tasks · ${E[ei].s.toLowerCase()}`)+(av?(ei<0?' · 4 timing modes':' · 4 modes'):'');
+  const L=M.map((m,i)=>({m,i,x:agg(m,av?[0,1,2,3]:[si],es)})).filter(o=>done(o.x)).sort((a,b)=>b.x[1]-a.x[1]||a.i-b.i);
   let p=0;
   $('rows').classList.toggle('still',drawn);drawn=true;
   $('rows').innerHTML=L.map(({m,i,x},j)=>{const ok=done(x);if(ok)p++;return `<div class="row${ok?'':' nr'}" role="button" tabindex="0" data-m="${i}" style="--i:${j};--c:${m.c}"><div class="pos">${ok?p:'–'}</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt="" onload="lw(this)"><img class="car" src="cars/${m.id}.webp?v=1215a" alt=""></div><div class="name">${m.n}</div>${ok?`<div class="v sr">${x[0].toFixed(1)}</div><div class="v">${x[1].toFixed(1)}</div>`:stat(x)}</div>`}).join('');
 }
 function open_(mi){const m=M[mi];$('gimg').style.visibility=m.g===false?'hidden':'';if(m.g!==false)$('gimg').src='garage/'+m.id+'.jpg?v=1213b';$('garage').style.setProperty('--c',m.c);
-  $('cname').textContent=m.n;$('cfam').textContent=m.f;$('cemb').textContent=`All ${NT} tasks · by timing mode`;
-  $('cstrip').innerHTML=S.map((s,i)=>{const x=agg(m,[i]);return `<div class="${i===si?'cur':''}">${s.n.replace('ONLINE-','')}<b>${done(x)?x[1].toFixed(1):'—'}</b><i>${done(x)?'SR '+x[0].toFixed(1)+'%':!x?'not yet run':x[0]==='part'?x[1]+'/'+NT+' tasks':x[1]?'running '+x[1]+'%':'running'}</i></div>`}).join('');
+  $('cname').textContent=m.n;$('cfam').textContent=m.f;$('cemb').textContent=ei<0?`All ${NT} tasks · by timing mode`:`${ntasks(esel())} ${E[ei].n.toLowerCase()} tasks · by timing mode`;
+  $('cstrip').innerHTML=S.map((s,i)=>{const x=agg(m,[i]);return `<div class="${i===si?'cur':''}">${s.n.replace('ONLINE-','')}<b>${done(x)?x[1].toFixed(1):'—'}</b><i>${done(x)?'SR '+x[0].toFixed(1)+'%':!x?'not yet run':x[0]==='part'?x[1]+'/'+ntasks(esel())+' tasks':x[1]?'running '+x[1]+'%':'running'}</i></div>`}).join('');
   st.classList.add('det');$('garage').setAttribute('aria-hidden','false');$('back').focus()}
 const close_=()=>{st.classList.remove('det');$('garage').setAttribute('aria-hidden','true')};
 $('ses').onclick=ev=>{const b=ev.target.closest('.ses');if(b){si=+b.dataset.i;draw()}};
+$('embs').onclick=ev=>{const b=ev.target.closest('.emb');if(b){ei=+b.dataset.i;drawn=false;draw()}};
 $('rows').onclick=ev=>{const r=ev.target.closest('.row');if(r)open_(+r.dataset.m)};
 $('rows').onkeydown=ev=>{const r=ev.target.closest('.row');if(r&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();open_(+r.dataset.m)}};
 $('back').onclick=close_;addEventListener('keydown',ev=>{if(ev.key==='Escape')close_()});
 M.forEach(m=>{if(m.g===false)return;const p=new Image();p.src='garage/'+m.id+'.jpg?v=1213b'});
-const q=new URLSearchParams(location.search);if(q.has('s'))si=+q.get('s');draw();if(q.has('m'))open_(+q.get('m'));
+const q=new URLSearchParams(location.search);if(q.has('s'))si=+q.get('s');if(q.has('e'))ei=+q.get('e');draw();if(q.has('m'))open_(+q.get('m'));
 </script></body></html>
