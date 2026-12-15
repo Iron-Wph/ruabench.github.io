@@ -112,6 +112,14 @@
 .project-paper .author-group + .author-group { margin-top: .55rem; }
 .project-paper .author-role { margin: 0 0 .1rem; color: var(--dim); font: 700 .74rem var(--race); letter-spacing: .04em; text-transform: uppercase; }
 .project-paper .author-roles { margin: .45rem 0 0; font-size: .85rem; color: var(--dim); }
+.project-paper .author-list a { color: inherit; text-decoration: none; }
+.project-paper .author-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.project-paper .author-list a.author-mail { margin-left: .5em; font-weight: 400; color: var(--dim); }
+.project-paper .affiliation-key { margin: 0 0 .6rem; font-size: .78rem; font-weight: 600; line-height: 1.65; }
+.project-paper .affiliation-key p { margin: 0; display: flex; flex-wrap: wrap; column-gap: 1.1em; }
+.project-paper .affiliation-key span { white-space: nowrap; }
+.project-paper .affiliation-key sup { margin-right: 2px; color: var(--time); font-size: .8em; }
+.project-paper .affiliation-logos li.lead img { height: 36px; margin: -2.5px 0; }
 .project-paper .affiliation-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; padding: .8rem; margin: 0; list-style: none; background: #fff; }
 .project-paper .affiliation-logos li { flex: 0 0 max(74px, calc((100% - 3rem) / 6)); min-width: 0; margin: 0; }
 .project-paper .affiliation-logos img { display: block; width: 100%; height: 31px; object-fit: contain; }
