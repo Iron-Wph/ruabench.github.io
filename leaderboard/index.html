@@ -135,7 +135,7 @@ const M=[   // 12-15: listed in the paper's Figure 1 order (only breaks ties / o
    sd:[null,null,null,null],
    bd:[null,null,null,null]}},   // 12-13 added (released 2026-12-11). 12-14: numbers removed -- they were GPT-6.2 Astra (xhigh), not 6.3; 6.3 runs not finished yet
 ];
-let si=0,ei=0,ov=true;   // 12-15: opens on OVERALL = the paper's leaderboard (Average over the four timing modes)
+let si=0,ei=0,ov=true;   // 12-15: opens on OVERALL = the paper's leaderboard (Average over the four timing modes); it lists only systems with every cell finished (user 12-15: no unranked rows on the main board)
 //   // 12-11: opens on 1x GRIPPER / OFFLINE, the board where every listed system has a result   // 12-09: ov = OVERALL board (default); otherwise the per-session x per-embodiment board
 /* OVERALL = mean over all 73 tasks x 4 timing regimes, i.e. each (embodiment, session) cell weighted by its task count.
    12-13: only systems with every cell finished are listed here; the others (no 2x-hand runs yet) appear on the per-session boards only. */
@@ -165,7 +165,7 @@ function draw(){
   document.querySelectorAll('.emb button').forEach((b,i)=>b.setAttribute('aria-pressed',i===ei));
   $('hname').textContent=ov?'OVERALL':s.n;$('hsub').textContent=ov?`${NT} tasks · 4 regimes`:'';
   const cov=x=>!x?0:x[0]==='part'?x[1]:x[0]==='run'?.5:0;
-  const L=M.map((m,i)=>({m,i,x:ov?agg(m,[0,1,2,3]):m.r[e.k][si]})).filter(o=>!ov||o.x).sort((a,b)=>(done(b.x)-done(a.x))||(done(a.x)?b.x[1]-a.x[1]:(cov(b.x)-cov(a.x))||a.i-b.i));
+  const L=M.map((m,i)=>({m,i,x:ov?agg(m,[0,1,2,3]):m.r[e.k][si]})).filter(o=>!ov||done(o.x)).sort((a,b)=>(done(b.x)-done(a.x))||(done(a.x)?b.x[1]-a.x[1]:(cov(b.x)-cov(a.x))||a.i-b.i));
   let p=0;
   $('rows').classList.toggle('still',drawn);drawn=true;
   $('rows').innerHTML=L.map(({m,i,x},j)=>{const ok=done(x);if(ok)p++;return `<div class="row${ok?'':' nr'}" role="button" tabindex="0" data-m="${i}" style="--i:${j};--c:${m.c}"><div class="pos">${ok?p:'–'}</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt="" onload="lw(this)"><img class="car" src="cars/${m.id}.webp?v=1215a" alt=""></div><div class="name">${m.n}</div>${ok?`<div class="v sr">${x[0].toFixed(1)}</div><div class="v">${x[1].toFixed(1)}</div>`:stat(x)}</div>`}).join('');
