@@ -854,6 +854,8 @@ a.bl-btn:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,2
 .au sup { margin-right: 1px; font: 500 9.5px/0 var(--mono); color: var(--bl-accent); vertical-align: .75em; }
 .au sup { margin: 0 0 0 1px; }
 /* byline: role groups as in the paper's team roster */
+.au-mail { margin-left: .2em; font: 400 14.5px/1 var(--body); color: color-mix(in srgb, var(--ink) 70%, transparent); text-decoration: none; white-space: nowrap; }
+a.au-mail:hover { color: var(--bl-accent); text-decoration: underline; }
 .authors--grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 18px; }
 .authors--grid .au { margin-right: 0; }
 .authors--core { grid-template-columns: repeat(4, minmax(0, 1fr)); }   /* the paper's core contributors: two pairs per row */
