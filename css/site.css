@@ -864,7 +864,7 @@ a.au-mail:hover { color: var(--bl-accent); text-decoration: underline; }
 @media (max-width: 760px) { .authors--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .byline-note { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 5px 0 0; font: 400 11.5px/1.4 var(--mono); color: var(--ink-faint); }
 /* a full-bleed white band, logos side by side in the paper's three rows and per-logo scales */
-/* 12-15: affiliations as in the paper's cover -- numbered key (lines 1-7, 8-15, 16-22), then logos in rows of 7, 7 and 8 */
+/* 12-15: affiliations as in the paper's cover -- numbered key (lines 1-7 and 8-22), then logos in rows of 7, 7 and 8 */
 .aff-key { margin: 0 0 8px; font: 600 11px/1.6 var(--body); color: var(--ink); }
 .aff-key p { margin: 0; display: flex; flex-wrap: wrap; column-gap: 1.35em; }
 .ak { white-space: nowrap; }
@@ -872,6 +872,7 @@ a.au-mail:hover { color: var(--bl-accent); text-decoration: underline; }
 .aff-logos { display: flex; flex-direction: column; gap: 6px; margin: 2px 0 0; }
 .aff-row { display: grid; grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr)); gap: 6px; }
 .aff-row img { display: block; box-sizing: border-box; width: 100%; height: clamp(23px, 2.05vw, 29px); padding: 3px 6px; object-fit: contain; background: #fff; border-radius: 6px; }
+.aff-row img.aff-lead { padding: 1px 5px; }   /* the two lead institutions read a touch larger inside the same tile */
 @media (max-width: 900px) { .byline-title { font-size: clamp(26px, 6.6vw, 40px); } .byline-title span { display: inline; white-space: normal; }
   .aff-row { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); } }
 @media (max-width: 640px) { .bl-btn { padding: 10px 13px; font-size: 14px; } .bl-chs { gap: 8px 18px; } .bl-ch + .bl-ch::before { display: none; } .byline-row { grid-template-columns: 1fr; gap: 2px; padding: 6px 0; } .byline-team + .byline-row { padding-top: 18px; } .authors { font-size: 14px; } .aff-logos { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; } }
