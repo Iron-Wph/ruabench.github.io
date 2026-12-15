@@ -83,7 +83,7 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 // Results as reported 2026-12-15 (Feishu; = paper Figure 1 / Table 2). [SR %, Score] = finished; ['run', pct] = running; null = not started / no number yet.
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const S=[{k:'offline',n:'OFFLINE',d:'Sim pauses while the policy thinks'},{k:'slow',n:'ONLINE-SLOW',d:'World moves at 1/8 speed while it thinks'},{k:'medium',n:'ONLINE-MEDIUM',d:'World moves at 1/4 speed while it thinks'},{k:'rt',n:'REAL-TIME',d:'World never waits'}];
-const E=[{k:'sg',n:'Single-arm gripper',s:'1× GRIPPER'},{k:'bg',n:'Bimanual gripper',s:'2× GRIPPER'},{k:'sd',n:'Single-arm hand',s:'1× HAND'},{k:'bd',n:'Bimanual hand',s:'2× HAND'}];
+const E=[{k:'sg',n:'Single-arm gripper',s:'1× GRIPPER'},{k:'bg',n:'Bimanual gripper',s:'2× GRIPPER'},{k:'sd',n:'Single-arm dexterous hand',s:'1× DEXTEROUS HAND'},{k:'bd',n:'Bimanual dexterous hand',s:'2× DEXTEROUS HAND'}];
 // one optical size for every logo: widths tuned by eye per file (ink weight and padding differ); anything new falls back to h ∝ aspect^-0.25
 // 12-15: the paper's square model marks; widths by eye for equal optical size (wide marks a little wider)
 const LW={'rua-openai.svg':2.5,'rua-claude.svg':2.6,'rua-qwen.svg':2.5,'rua-zhipu.png':2.5,'rua-deepseek.svg':3.1,'rua-pi.png':2.4,'rua-minimax.png':2.8,'rua-nvidia.svg':3.1,'rua-tsinghua.png':2.6};
