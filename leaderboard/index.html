@@ -16,7 +16,7 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 .ses[aria-selected=true]{background:#e10600;color:#fff}
 .ses:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* tower */
-.tower{position:absolute;left:1.2cqw;top:50%;translate:0 -46%;width:33cqw;transition:opacity .3s}
+.tower{position:absolute;left:1.2cqw;top:50%;translate:0 -46%;width:37.5cqw;transition:opacity .3s}
 .head{background:#e10600;height:4.2cqw;display:flex;align-items:center;justify-content:space-between;padding:0 1.2cqw;font-weight:900;font-style:italic;font-size:1.9cqw;border-top-right-radius:.6cqw}
 .head small{font-size:1.35cqw;font-weight:700;font-style:normal}
 .emb{display:flex;background:#0d0d14}.ov .emb{display:none}
@@ -31,8 +31,10 @@ body{background:#000;color:#fff;font-family:TW,Arial,sans-serif;min-height:100vh
 .row>*{flex-shrink:0}.pos{width:2.8cqw;display:grid;place-items:center;font-weight:900;font-size:1.9cqw;background:#fff;color:#15151e}
 .row.nr .pos{background:#3a3a44;color:#c9c9d2;font-size:1.2cqw}
 .bar{width:.45cqw;background:var(--c)}
-.logo{width:6.8cqw;background:#fff;display:grid;place-items:center}
-.logo img{display:block;width:var(--lw,4cqw);height:auto}
+/* 12-15: logo + car side by side, like the paper's Figure 1 leaderboard */
+.logo{width:11.8cqw;background:#fff;display:flex;align-items:center;justify-content:center;gap:.25cqw;padding:0 .35cqw}
+.logo img{display:block;width:calc(var(--lw,2.5cqw)*.8);height:auto;flex-shrink:0}
+.logo img.car{width:auto;height:2.45cqw;margin-right:-.1cqw}
 .name{flex:1 1 0;min-width:0;display:flex;align-items:center;padding-left:.8cqw;font-weight:700;font-size:1.12cqw;white-space:nowrap;overflow:hidden}
 .v{width:5.2cqw;display:flex;align-items:center;justify-content:flex-end;padding-right:.9cqw;font-weight:700;font-size:1.45cqw;font-variant-numeric:tabular-nums}
 .v.sr{font-size:1.1cqw;color:#c9c9d2;font-weight:600}
@@ -165,7 +167,7 @@ function draw(){
   const L=M.map((m,i)=>({m,i,x:ov?agg(m,[0,1,2,3]):m.r[e.k][si]})).filter(o=>!ov||o.x).sort((a,b)=>(done(b.x)-done(a.x))||(done(a.x)?b.x[1]-a.x[1]:(cov(b.x)-cov(a.x))||a.i-b.i));
   let p=0;
   $('rows').classList.toggle('still',drawn);drawn=true;
-  $('rows').innerHTML=L.map(({m,i,x},j)=>{const ok=done(x);if(ok)p++;return `<div class="row${ok?'':' nr'}" role="button" tabindex="0" data-m="${i}" style="--i:${j};--c:${m.c}"><div class="pos">${ok?p:'–'}</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt="" onload="lw(this)"></div><div class="name">${m.n}</div>${ok?`<div class="v sr">${x[0].toFixed(1)}</div><div class="v">${x[1].toFixed(1)}</div>`:stat(x)}</div>`}).join('');
+  $('rows').innerHTML=L.map(({m,i,x},j)=>{const ok=done(x);if(ok)p++;return `<div class="row${ok?'':' nr'}" role="button" tabindex="0" data-m="${i}" style="--i:${j};--c:${m.c}"><div class="pos">${ok?p:'–'}</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt="" onload="lw(this)"><img class="car" src="cars/${m.id}.webp?v=1215a" alt=""></div><div class="name">${m.n}</div>${ok?`<div class="v sr">${x[0].toFixed(1)}</div><div class="v">${x[1].toFixed(1)}</div>`:stat(x)}</div>`}).join('');
 }
 function open_(mi){const m=M[mi],e=E[ei];$('gimg').style.visibility=m.g===false?'hidden':'';if(m.g!==false)$('gimg').src='garage/'+m.id+'.jpg?v=1213b';$('garage').style.setProperty('--c',m.c);
   $('cname').textContent=m.n;$('cfam').textContent=m.f;$('cemb').textContent=ov?`All ${NT} tasks · by session`:e.n+' · all four sessions';
