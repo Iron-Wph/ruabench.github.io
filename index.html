@@ -208,37 +208,6 @@
     <span class="lb-go">Open the leaderboard <b>→</b></span>
   </a>
 
-  <div class="pareto" id="euler">
-    <div class="pareto-text reveal">
-      <div class="chapter-no">Experiment II · intuition</div>
-      <h3>How long should it think?</h3>
-      <p>Think of reasoning as integrating a plan. More steps follow the true path more closely, like an ODE solver taking more Euler steps. But every step costs wall-clock time, and on an online clock the goal keeps moving while the plan is computed. Experiment II measures where this trade-off lands for a real agent (five reasoning-effort levels, one slowed online clock, decision latency vs. subtask score).</p>
-    </div>
-    <div class="euler-card reveal">
-      <div class="euler-bar">
-        <div class="eu-ctl"><span class="eu-k">Clock</span><div class="seg" id="eu-regime"></div></div>
-        <div class="eu-ctl"><span class="eu-k">Reasoning effort</span><div class="seg" id="eu-effort"></div></div>
-      </div>
-      <div class="euler-panels">
-        <figure class="eu-fig">
-          <svg id="eu-traj" viewBox="0 0 480 400" aria-label="Euler steps along a curved plan while the goal moves"></svg>
-          <figcaption><b>Plan</b></figcaption>
-        </figure>
-        <figure class="eu-fig">
-          <svg id="eu-pareto" viewBox="0 0 480 400" aria-label="Latency versus score for five effort levels"></svg>
-          <figcaption><b>Trade-off</b></figcaption>
-        </figure>
-      </div>
-      <div class="eu-readout">
-        <div><span>Euler steps</span><b id="eu-steps">–</b></div>
-        <div><span>Latency</span><b id="eu-lat">–</b></div>
-        <div><span>Goal moved</span><b id="eu-drift">–</b></div>
-        <div><span>Miss</span><b id="eu-miss">–</b></div>
-        <div><span>Score</span><b id="eu-score">–</b></div>
-        <p id="eu-note"></p>
-      </div>
-    </div>
-  </div>
 </section>
 
 <!-- ============ CITE ============ -->
@@ -280,7 +249,6 @@ window.texAll = root => (root || document).querySelectorAll('[data-tex]').forEac
 <script src="js/sections.js?v=1214a"></script>
 <script src="js/gallery.js?v=1214f"></script>
 <script src="js/dots.js?v=1207d"></script>
-<script src="js/euler.js?v=1214a"></script>
 <script src="js/strip.js?v=1214a"></script>
 <script src="js/macwin.js?v=1215a"></script>
 <script>texAll();</script>
