@@ -870,6 +870,10 @@ a.au-mail:hover { color: var(--bl-accent); text-decoration: underline; }
 .aff-key { margin: 0 0 8px; font: 600 11px/1.6 var(--body); color: var(--ink); }
 .aff-key p { margin: 0; display: flex; flex-wrap: wrap; column-gap: 1.35em; }
 .ak { white-space: nowrap; }
+/* Each line of the key spans the logo grid: the type scales with the column and the names spread edge to edge.
+   Below 640px of column the names wrap left-aligned as before. */
+.aff-key { container-type: inline-size; }
+@container (min-width: 640px) { .aff-key p { flex-wrap: nowrap; justify-content: space-between; column-gap: .9em; font-size: clamp(9.5px, calc(100cqi / 67.5), 13px); } }
 .ak sup { margin-right: 2px; font: 500 9.5px/0 var(--mono); color: var(--bl-accent); vertical-align: .7em; }
 .aff-logos { display: flex; flex-direction: column; gap: 6px; margin: 2px 0 0; }
 .aff-row { display: grid; grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr)); gap: 6px; }

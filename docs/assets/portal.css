@@ -208,6 +208,9 @@ html[data-theme="dark"] #qq .channel-icon { filter: invert(1); }
 .project-paper .author-list a.author-mail { margin-left: .5em; font-weight: 400; color: var(--dim); }
 .project-paper .affiliation-key { margin: 0 0 .6rem; font-size: .78rem; font-weight: 600; line-height: 1.65; }
 .project-paper .affiliation-key p { margin: 0; display: flex; flex-wrap: wrap; column-gap: 1.1em; }
+/* Each line spans the logo panel when the column is wide enough; narrower columns wrap as before. */
+.project-paper .affiliation-key { display: block; container-type: inline-size; }
+@container (min-width: 640px) { .project-paper .affiliation-key p { flex-wrap: nowrap; justify-content: space-between; column-gap: .9em; font-size: clamp(9.5px, calc(100cqi / 67.5), 13px); } }
 .project-paper .affiliation-key span { white-space: nowrap; }
 .project-paper .affiliation-key sup { margin-right: 2px; color: var(--time); font-size: .8em; }
 .project-paper .affiliation-logos li.lead img { height: 36px; margin: -2.5px 0; }
