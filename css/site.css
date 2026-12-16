@@ -325,6 +325,9 @@ html.static *, html.static *::before { transition: none !important; }
 .stats > .dots-canvas { top: auto; bottom: 0; height: 170px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 55%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 55%, transparent); }
 .foot > .dots-canvas { -webkit-mask-image: linear-gradient(to right, transparent 18%, #000 42%, #000 58%, transparent 82%); mask-image: linear-gradient(to right, transparent 18%, #000 42%, #000 58%, transparent 82%); }
 .foot > :not(.dots-canvas) { position: relative; z-index: 1; }
+/* visit counter (busuanzi, 12-16): the numbers stay hidden until the counter service answers */
+.foot .views b { font-weight: 600; color: var(--ink-soft, var(--ink)); }
+@media (max-width: 600px) { .foot { flex-wrap: wrap; gap: 14px 24px; } }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1000px) {

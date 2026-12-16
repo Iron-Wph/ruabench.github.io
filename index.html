@@ -15,7 +15,7 @@
 <style>html.jump body { opacity: 0; } html.jumped body { transition: opacity .25s ease; }</style>
 <link href="fonts/fonts.css?v=1214b" rel="stylesheet">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="css/site.css?v=1216e">
+<link rel="stylesheet" href="css/site.css?v=1216f">
 <script>(function(){try{var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
 <body>
@@ -226,8 +226,11 @@
 
 <footer class="foot" data-dots data-dots-k=".5" data-dots-pitch="11" data-dots-origin="center">
   <span class="wordmark"><img src="media/brand/RUABench_logo_dark.svg" alt="RUABench" width="2181" height="592"></span>
+  <span class="views" aria-label="Site visits"><span id="busuanzi_container_site_pv" style="display:none"><b id="busuanzi_value_site_pv"></b> views</span><span id="busuanzi_container_site_uv" style="display:none"> · <b id="busuanzi_value_site_uv"></b> visitors</span></span>
   <span>The world doesn't wait · 2026</span>
 </footer>
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>/* visit counter: thousands separators once the numbers arrive */(function(){var o=new MutationObserver(function(){document.querySelectorAll('.foot .views b').forEach(function(e){if(/^\d{4,}$/.test(e.textContent))e.textContent=(+e.textContent).toLocaleString('en-US');});});document.querySelectorAll('.foot .views b').forEach(function(e){o.observe(e,{childList:true,characterData:true,subtree:true});});})();</script>
 
 <script src="vendor/katex/katex.min.js"></script>
 <script>
