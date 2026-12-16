@@ -1,419 +1,189 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Protocol &amp; metrics | RUABench Wiki</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/portal.css">
-<link rel="stylesheet" href="assets/guide-extra.css">  <link rel="alternate" hreflang="en" href="evaluation-protocol.html">
-  <link rel="alternate" hreflang="zh-Hans" href="zh/evaluation-protocol.html">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Evaluation guide | RUABench Wiki</title>
+<meta content="Compare policies on matched initial layouts. Report task completion, partial credit and the time at which the policy earned that credit." name="description"/>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/style.css?v=5" rel="stylesheet"/>
+<link href="assets/portal.css?v=9" rel="stylesheet"/><link href="assets/guide-extra.css?v=3" rel="stylesheet"/><link href="evaluation-protocol.html" hreflang="en" rel="alternate"/><link href="zh/evaluation-protocol.html" hreflang="zh-Hans" rel="alternate"/><link rel="stylesheet" href="assets/readability.css?v=2">
+<script src="assets/theme.js?v=2"></script>
+<link rel="stylesheet" href="assets/white.css?v=13"/>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="header">
-  <button aria-expanded="false" aria-label="Toggle navigation" class="menu-btn">☰</button>
-  <a aria-label="RUABench Wiki home" class="brand" href="index.html">
-    <img alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181"><span class="brand-sub">Wiki</span>
-  </a>
-  <button class="search-btn" type="button">
-    <svg aria-hidden="true" height="15" width="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg>
-    <span>Search docs &amp; tasks</span><kbd>Ctrl K</kbd>
-  </button>
-  <a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="RLinf/RUABench on GitHub (opens in a new tab)">GitHub ↗</a>
-  <a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
-  <a class="doc-locale" href="zh/evaluation-protocol.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
-</header>
+<button aria-expanded="false" aria-label="Toggle navigation" class="menu-btn">☰</button>
+<a aria-label="RUABench Wiki home" class="brand" href="index.html"><img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181"/><img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181"/><span class="brand-sub">Wiki</span></a>
+<button aria-label="Search guides and tasks" class="search-btn" type="button"><svg height="15" viewBox="0 0 24 24" width="15"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7 7 7 0 0 1-7 7Z" fill="currentColor"></path></svg><span>Search docs &amp; tasks</span><kbd>Ctrl K</kbd></button>
+<button class="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle light or dark theme"><span aria-hidden="true"></span></button><a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="RLinf/RUABench on GitHub (opens in a new tab)">GitHub ↗</a><a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
+<a aria-label="切换至简体中文" class="doc-locale" href="zh/evaluation-protocol.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></header>
 <div class="layout">
-  <aside class="sidebar">
-    <nav aria-label="Main navigation" class="tower">
-      <details class="tw-group doc-group">
-        <summary>
-          <span class="tw-cap">Home</span>
-        </summary>
-        <ul class="tw-guides">
-          <li>
-            <a href="index.html" >RUABench</a>
-          </li>
-        </ul>
-      </details>
-      <details class="tw-group doc-group">
-        <summary>
-          <span class="tw-cap">Usage</span>
-        </summary>
-        <ul class="tw-guides">
-          <li>
-            <a href="index.html#documentation" >Overview</a>
-          </li>
-          <li>
-            <a href="installation.html" >Install &amp; Download</a>
-          </li>
-          <li>
-            <a href="policy-integration.html" >Policy Integration</a>
-          </li>
-          <li>
-            <a href="configuration.html" >Configuration</a>
-          </li>
-          <li>
-            <a href="quick-evaluation.html" >Quick Evaluation</a>
-          </li>
-        </ul>
-      </details>
-      <details class="tw-group doc-group" open>
-        <summary>
-          <span class="tw-cap">Evaluation</span>
-        </summary>
-        <ul class="tw-guides">
-          <li>
-            <a href="evaluation-overview.html" >Overview</a>
-          </li>
-          <li>
-            <a href="evaluation-protocol.html" aria-current="page">Protocol &amp; Timing</a>
-          </li>
-          <li>
-            <a href="evaluation-protocol.html#evaluation-protocol-read-the-scores" >Metrics (SR, Score, AT-Score)</a>
-          </li>
-          <li>
-            <a href="evaluation-protocol.html#evaluation-protocol-interpret-invalid-trials" >Trial Validity</a>
-          </li>
-          <li>
-            <a href="leaderboard.html#leaderboard-evaluate-a-pinned-suite" >Suite Evaluation</a>
-          </li>
-          <li>
-            <a href="leaderboard.html#leaderboard-read-the-leaderboard" >RUABench Submission</a>
-          </li>
-        </ul>
-      </details>
-      <details class="tw-group doc-group">
-        <summary>
-          <span class="tw-cap">Common Issues</span>
-        </summary>
-        <ul class="tw-guides">
-          <li>
-            <a href="common-issues.html" >Overview</a>
-          </li>
-          <li>
-            <a href="installation-issues.html" >Installation Issues</a>
-          </li>
-          <li>
-            <a href="evaluation-issues.html" >Evaluation Issues</a>
-          </li>
-        </ul>
-      </details>
-      <details class="tw-group simulation-group">
-        <summary class="tw-head">
-          <span class="tw-cap">Simulation Tasks</span>
-<span class="tw-n">5 groups</span>        </summary>
-        <ul class="tw-guides">
-          <li>
-            <a href="simulation.html" >Overview</a>
-          </li>
-          <li>
-            <a href="embodiments.html" >Embodiments &amp; Splits</a>
-          </li>
-          <li>
-            <a href="timing-modes.html" >Timing Modes</a>
-          </li>
-          <li>
-            <a href="domain-randomization.html" >Domain Randomization</a>
-          </li>
-          <li>
-            <a href="parallel-environments.html" >Parallel Environments</a>
-          </li>
-        </ul>
-        <div class="tw-legend">
-<span><i class="mk sg" title="Single-arm gripper">1G</i>Single-arm gripper</span><span><i class="mk sd" title="Single-arm dexterous hand">1D</i>Single-arm dexterous hand</span><span><i class="mk dg" title="Dual-arm gripper">2G</i>Dual-arm gripper</span><span><i class="mk dd" title="Dual-arm dexterous hands">2D</i>Dual-arm dexterous hands</span>        </div>
-        <div class="simulation-branches">
-          <details class="tw-group ts" >
-            <summary><span class="tw-cap">Target Selection</span><span class="tw-n" title="Task pages">15</span></summary>
-            <ul>
-              <li><a class="tw-row" href="pick-parcel.html" >
-                <span class="no">01</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pick Parcel</span>
-              </a></li>
-              <li><a class="tw-row" href="sort-parcels.html" >
-                <span class="no">02</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Sort Parcels</span>
-              </a></li>
-              <li><a class="tw-row" href="build-largest-number.html" >
-                <span class="no">03</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Build Largest Number</span>
-              </a></li>
-              <li><a class="tw-row" href="probe-buttons.html" >
-                <span class="no">05</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Probe Buttons</span>
-              </a></li>
-              <li><a class="tw-row" href="reload-order.html" >
-                <span class="no">14</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Reload Order</span>
-              </a></li>
-              <li><a class="tw-row" href="spell-rondo.html" >
-                <span class="no">22</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Spell RONDO</span>
-              </a></li>
-              <li><a class="tw-row" href="find-ball.html" >
-                <span class="no">26</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Find Ball</span>
-              </a></li>
-              <li><a class="tw-row" href="pack-order.html" >
-                <span class="no">35</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pack Order</span>
-              </a></li>
-              <li><a class="tw-row" href="dispatch-parcels.html" >
-                <span class="no">39</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Dispatch Parcels</span>
-              </a></li>
-              <li><a class="tw-row" href="flip-parcel.html" >
-                <span class="no">44</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Flip Parcel</span>
-              </a></li>
-              <li><a class="tw-row" href="complete-kit.html" >
-                <span class="no">47</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Complete Kit</span>
-              </a></li>
-              <li><a class="tw-row" href="assemble-kit.html" >
-                <span class="no">48</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Assemble Kit</span>
-              </a></li>
-              <li><a class="tw-row" href="build-largest-number-dual-arm.html" >
-                <span class="no">54</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Build Largest Number</span>
-              </a></li>
-              <li><a class="tw-row" href="spell-rondo-dual-arm.html" >
-                <span class="no">56</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Spell RONDO</span>
-              </a></li>
-              <li><a class="tw-row" href="find-ball-dual-arm.html" >
-                <span class="no">57</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Find Ball</span>
-              </a></li>
-            </ul>
-          </details>
-          <details class="tw-group pe" >
-            <summary><span class="tw-cap">Precise Execution</span><span class="tw-n" title="Task pages">13</span></summary>
-            <ul>
-              <li><a class="tw-row" href="match-rod-and-groove.html" >
-                <span class="no">04</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Match Rod and Groove</span>
-              </a></li>
-              <li><a class="tw-row" href="slice-banana.html" >
-                <span class="no">09</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Slice Banana</span>
-              </a></li>
-              <li><a class="tw-row" href="stack-bowls.html" >
-                <span class="no">10</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stack Bowls</span>
-              </a></li>
-              <li><a class="tw-row" href="slot-tools.html" >
-                <span class="no">11</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Slot Tools</span>
-              </a></li>
-              <li><a class="tw-row" href="pull-yellow-book.html" >
-                <span class="no">17</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Pull Yellow Book</span>
-              </a></li>
-              <li><a class="tw-row" href="fetch-wrench.html" >
-                <span class="no">21</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fetch Wrench</span>
-              </a></li>
-              <li><a class="tw-row" href="block-wind.html" >
-                <span class="no">23</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Block Wind</span>
-              </a></li>
-              <li><a class="tw-row" href="nest-bowl-sets.html" >
-                <span class="no">36</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Nest Bowl Sets</span>
-              </a></li>
-              <li><a class="tw-row" href="rack-two-mugs.html" >
-                <span class="no">40</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Rack Two Mugs</span>
-              </a></li>
-              <li><a class="tw-row" href="build-pyramid.html" >
-                <span class="no">50</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Build Pyramid</span>
-              </a></li>
-              <li><a class="tw-row" href="stack-bowls-dual-arm.html" >
-                <span class="no">53</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stack Bowls</span>
-              </a></li>
-              <li><a class="tw-row" href="pull-yellow-book-dual-arm.html" >
-                <span class="no">55</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Pull Yellow Book</span>
-              </a></li>
-              <li><a class="tw-row" href="harvest-tomato.html" >
-                <span class="no">58</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Harvest Tomato</span>
-              </a></li>
-            </ul>
-          </details>
-          <details class="tw-group mp" >
-            <summary><span class="tw-cap">Motion Prediction</span><span class="tw-n" title="Task pages">10</span></summary>
-            <ul>
-              <li><a class="tw-row" href="hang-mug.html" >
-                <span class="no">12</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Hang Mug</span>
-              </a></li>
-              <li><a class="tw-row" href="stamp-sheets.html" >
-                <span class="no">13</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stamp Sheets</span>
-              </a></li>
-              <li><a class="tw-row" href="catch-balls.html" >
-                <span class="no">18</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Catch Balls</span>
-              </a></li>
-              <li><a class="tw-row" href="bank-ball.html" >
-                <span class="no">24</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Bank Ball</span>
-              </a></li>
-              <li><a class="tw-row" href="clear-track.html" >
-                <span class="no">25</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Clear Track</span>
-              </a></li>
-              <li><a class="tw-row" href="bank-hidden-ball.html" >
-                <span class="no">34</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Bank Hidden Ball</span>
-              </a></li>
-              <li><a class="tw-row" href="fetch-tool-from-box.html" >
-                <span class="no">43</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Fetch Tool from Box</span>
-              </a></li>
-              <li><a class="tw-row" href="insert-pins.html" >
-                <span class="no">49</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Insert Pins</span>
-              </a></li>
-              <li><a class="tw-row" href="stamp-sheets-dual-arm.html" >
-                <span class="no">59</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stamp Sheets</span>
-              </a></li>
-              <li><a class="tw-row" href="load-eggs.html" >
-                <span class="no">61</span><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Load Eggs</span>
-              </a></li>
-            </ul>
-          </details>
-          <details class="tw-group rc" >
-            <summary><span class="tw-cap">Reactive Control</span><span class="tw-n" title="Task pages">19</span></summary>
-            <ul>
-              <li><a class="tw-row" href="fill-cup.html" >
-                <span class="no">06</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fill Cup</span>
-              </a></li>
-              <li><a class="tw-row" href="stop-leak.html" >
-                <span class="no">07</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stop Leak</span>
-              </a></li>
-              <li><a class="tw-row" href="collect-distillate.html" >
-                <span class="no">08</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Collect Distillate</span>
-              </a></li>
-              <li><a class="tw-row" href="titrate-solution.html" >
-                <span class="no">15</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Titrate Solution</span>
-              </a></li>
-              <li><a class="tw-row" href="separate-layers.html" >
-                <span class="no">16</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Separate Layers</span>
-              </a></li>
-              <li><a class="tw-row" href="fetch-iced-drink.html" >
-                <span class="no">19</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Fetch Iced Drink</span>
-              </a></li>
-              <li><a class="tw-row" href="sear-steak.html" >
-                <span class="no">27</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Sear Steak</span>
-              </a></li>
-              <li><a class="tw-row" href="dose-antifoam.html" >
-                <span class="no">28</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Dose Antifoam</span>
-              </a></li>
-              <li><a class="tw-row" href="derust-plate.html" >
-                <span class="no">29</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Derust Plate</span>
-              </a></li>
-              <li><a class="tw-row" href="plate-copper.html" >
-                <span class="no">30</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Plate Copper</span>
-              </a></li>
-              <li><a class="tw-row" href="carbonate-limewater.html" >
-                <span class="no">32</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Carbonate Limewater</span>
-              </a></li>
-              <li><a class="tw-row" href="brew-coffee.html" >
-                <span class="no">45</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Brew Coffee</span>
-              </a></li>
-              <li><a class="tw-row" href="fetch-iced-drink-dual-arm.html" >
-                <span class="no">51</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Fetch Iced Drink</span>
-              </a></li>
-              <li><a class="tw-row" href="stop-leak-dual-arm.html" >
-                <span class="no">52</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stop Leak</span>
-              </a></li>
-              <li><a class="tw-row" href="tilt-tray.html" >
-                <span class="no">60</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Tilt Tray</span>
-              </a></li>
-              <li><a class="tw-row" href="catch-jet.html" >
-                <span class="no">62</span><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Catch Jet</span>
-              </a></li>
-              <li><a class="tw-row" href="pour-agar.html" >
-                <span class="no">63</span><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Agar</span>
-              </a></li>
-              <li><a class="tw-row" href="swirl-flask.html" >
-                <span class="no">64</span><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Swirl Flask</span>
-              </a></li>
-              <li><a class="tw-row" href="pour-tea.html" >
-                <span class="no">65</span><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Tea</span>
-              </a></li>
-            </ul>
-          </details>
-          <details class="tw-group lh" >
-            <summary><span class="tw-cap">Long-Horizon Planning</span><span class="tw-n" title="Task pages">8</span></summary>
-            <ul>
-              <li><a class="tw-row" href="pack-and-ship-carton.html" >
-                <span class="no">20</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pack and Ship Carton</span>
-              </a></li>
-              <li><a class="tw-row" href="burn-iron.html" >
-                <span class="no">31</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Burn Iron</span>
-              </a></li>
-              <li><a class="tw-row" href="clear-and-pack-obstacles.html" >
-                <span class="no">33</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Clear and Pack Obstacles</span>
-              </a></li>
-              <li><a class="tw-row" href="separate-and-assay-sample.html" >
-                <span class="no">37</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Separate and Assay Sample</span>
-              </a></li>
-              <li><a class="tw-row" href="process-iron-wire.html" >
-                <span class="no">38</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Process Iron Wire</span>
-              </a></li>
-              <li><a class="tw-row" href="fetch-and-serve-steak.html" >
-                <span class="no">41</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fetch and Serve Steak</span>
-              </a></li>
-              <li><a class="tw-row" href="prop-and-sort-tools.html" >
-                <span class="no">42</span><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Prop and Sort Tools</span>
-              </a></li>
-              <li><a class="tw-row" href="light-lamp-and-recycle-match.html" >
-                <span class="no">46</span><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Light Lamp and Recycle Match</span>
-              </a></li>
-            </ul>
-          </details>
-        </div>
-      </details>
-      <details class="tw-group doc-group">
-        <summary>
-          <span class="tw-cap">Community</span>
-        </summary>
-        <ul class="tw-guides">
-          <li>
-            <a href="https://github.com/RLinf/RUABench/issues" target="_blank" rel="noopener noreferrer" aria-label="GitHub Issues (opens in a new tab)">GitHub Issues<span class="external-arrow" aria-hidden="true">↗</span></a>
-          </li>
-        </ul>
-      </details>
-      <details class="tw-group doc-group">
-        <summary>
-          <span class="tw-cap">Leaderboard</span>
-        </summary>
-        <ul class="tw-guides">
-          <li>
-            <a href="leaderboard.html" >Leaderboard</a>
-          </li>
-        </ul>
-      </details>
-    </nav>
-  </aside>
-  <div class="main-frame">
-    <aside class="toc"><div class="toc-inner"><h2>On this page</h2>
-      <ul><li class="lvl1"><a href="#content">Overview</a></li><li class="lvl2"><a href="#evaluation-protocol-match-the-trial-conditions">Match the trial conditions</a></li><li class="lvl2"><a href="#evaluation-protocol-read-the-scores">Read the scores</a></li><li class="lvl2"><a href="#evaluation-protocol-interpret-invalid-trials">Interpret invalid trials</a></li></ul>
-    </div></aside>
-    <main id="content" class="guide-page">
-      <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">Docs · Evaluation</span></div><article class="markdown guide-body"><h1>Protocol &amp; metrics</h1>
+<aside class="sidebar"><nav aria-label="Main" class="tower"><details class="tw-group doc-group" open=""><summary><span class="tw-cap">Home</span></summary>
+<ul class="tw-guides"><li><a href="index.html">RUABench</a></li></ul></details>
+<details class="tw-group doc-group" open=""><summary><span class="tw-cap">Usage</span></summary>
+<ul class="tw-guides"><li><a href="usage.html">Overview</a></li>
+<li><a href="installation.html">Install &amp; Download</a></li>
+<li><a href="policy-integration.html">Policy Integration</a></li>
+<li><a href="configuration.html">Configuration</a></li>
+<li><a href="quick-evaluation.html">Quick Evaluation</a></li></ul></details>
+<details class="tw-group doc-group" open=""><summary><span class="tw-cap">Evaluation</span></summary>
+<ul class="tw-guides"><li><a href="evaluation-overview.html">Overview</a></li>
+<li><a href="evaluation-protocol.html" aria-current="page">Protocol &amp; Timing</a></li>
+<li><a href="evaluation-protocol.html#evaluation-protocol-read-the-scores">Metrics (SR, Score, AT-Score)</a></li>
+<li><a href="evaluation-protocol.html#evaluation-protocol-verify-a-replay">Physics Replay Verification (200 Hz)</a></li>
+<li><a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">Suite Evaluation</a></li>
+<li><a href="evaluation-protocol.html#leaderboard-read-the-leaderboard">RUABench Submission</a></li></ul></details>
+<details class="tw-group doc-group" open=""><summary><span class="tw-cap">Common Issues</span></summary>
+<ul class="tw-guides"><li><a href="common-issues.html">Overview</a></li>
+<li><a href="installation-issues.html">Installation Issues</a></li>
+<li><a href="evaluation-issues.html">Evaluation Issues</a></li></ul></details>
+<details class="tw-group simulation-group"><summary class="tw-head"><span class="tw-cap">Simulation Tasks</span></summary>
+<ul class="tw-guides">
+<li><a href="simulation.html">Overview</a></li>
+
+<li><a href="domain-randomization.html">Domain Randomization</a></li>
+<li><a href="parallel-environments.html">Parallel Environments</a></li>
+<li><a href="embodiments.html">Embodiments &amp; Splits</a></li>
+</ul><div class="simulation-branches"><details class="tw-group ts"><summary><span class="tw-cap">Target Selection</span><span class="tw-n" title="Task pages">15</span></summary>
+<ul>
+<li><a class="tw-row" href="pick-parcel.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pick Parcel</span></a></li>
+<li><a class="tw-row" href="sort-parcels.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Sort Parcels</span></a></li>
+<li><a class="tw-row" href="build-largest-number.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Build Largest Number</span></a></li>
+<li><a class="tw-row" href="build-largest-number-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Build Largest Number</span></a></li>
+<li><a class="tw-row" href="probe-buttons.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Probe Buttons</span></a></li>
+<li><a class="tw-row" href="reload-order.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Reload Order</span></a></li>
+<li><a class="tw-row" href="spell-rondo.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Spell RONDO</span></a></li>
+<li><a class="tw-row" href="spell-rondo-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Spell RONDO</span></a></li>
+<li><a class="tw-row" href="find-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Find Ball</span></a></li>
+<li><a class="tw-row" href="find-ball-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Find Ball</span></a></li>
+<li><a class="tw-row" href="pack-order.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pack Order</span></a></li>
+<li><a class="tw-row" href="dispatch-parcels.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Dispatch Parcels</span></a></li>
+<li><a class="tw-row" href="flip-parcel.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Flip Parcel</span></a></li>
+<li><a class="tw-row" href="complete-kit.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Complete Kit</span></a></li>
+<li><a class="tw-row" href="assemble-kit.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Assemble Kit</span></a></li>
+</ul></details>
+<details class="tw-group pe"><summary><span class="tw-cap">Precise Execution</span><span class="tw-n" title="Task pages">13</span></summary>
+<ul>
+<li><a class="tw-row" href="match-rod-and-groove.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Match Rod and Groove</span></a></li>
+<li><a class="tw-row" href="slice-banana.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Slice Banana</span></a></li>
+<li><a class="tw-row" href="stack-bowls.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stack Bowls</span></a></li>
+<li><a class="tw-row" href="stack-bowls-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stack Bowls</span></a></li>
+<li><a class="tw-row" href="slot-tools.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Slot Tools</span></a></li>
+<li><a class="tw-row" href="pull-yellow-book.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Pull Yellow Book</span></a></li>
+<li><a class="tw-row" href="pull-yellow-book-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Pull Yellow Book</span></a></li>
+<li><a class="tw-row" href="fetch-wrench.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fetch Wrench</span></a></li>
+<li><a class="tw-row" href="block-wind.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Block Wind</span></a></li>
+<li><a class="tw-row" href="nest-bowl-sets.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Nest Bowl Sets</span></a></li>
+<li><a class="tw-row" href="rack-two-mugs.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Rack Two Mugs</span></a></li>
+<li><a class="tw-row" href="harvest-tomato.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Harvest Tomato</span></a></li>
+<li><a class="tw-row" href="build-pyramid.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Build Pyramid</span></a></li>
+</ul></details>
+<details class="tw-group mp"><summary><span class="tw-cap">Motion Prediction</span><span class="tw-n" title="Task pages">10</span></summary>
+<ul>
+<li><a class="tw-row" href="hang-mug.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Hang Mug</span></a></li>
+<li><a class="tw-row" href="stamp-sheets.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stamp Sheets</span></a></li>
+<li><a class="tw-row" href="stamp-sheets-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stamp Sheets</span></a></li>
+<li><a class="tw-row" href="catch-balls.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Catch Balls</span></a></li>
+<li><a class="tw-row" href="bank-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Bank Ball</span></a></li>
+<li><a class="tw-row" href="clear-track.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Clear Track</span></a></li>
+<li><a class="tw-row" href="bank-hidden-ball.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Bank Hidden Ball</span></a></li>
+<li><a class="tw-row" href="fetch-tool-from-box.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Fetch Tool from Box</span></a></li>
+<li><a class="tw-row" href="insert-pins.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Insert Pins</span></a></li>
+<li><a class="tw-row" href="load-eggs.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Load Eggs</span></a></li>
+</ul></details>
+<details class="tw-group rc"><summary><span class="tw-cap">Reactive Control</span><span class="tw-n" title="Task pages">19</span></summary>
+<ul>
+<li><a class="tw-row" href="fill-cup.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fill Cup</span></a></li>
+<li><a class="tw-row" href="stop-leak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Stop Leak</span></a></li>
+<li><a class="tw-row" href="stop-leak-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Stop Leak</span></a></li>
+<li><a class="tw-row" href="collect-distillate.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Collect Distillate</span></a></li>
+<li><a class="tw-row" href="titrate-solution.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Titrate Solution</span></a></li>
+<li><a class="tw-row" href="separate-layers.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Separate Layers</span></a></li>
+<li><a class="tw-row" href="fetch-iced-drink.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i><i class="mk sd" title="Single-arm dexterous hand">1D</i></span><span class="nm">Fetch Iced Drink</span></a></li>
+<li><a class="tw-row" href="fetch-iced-drink-dual-arm.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Fetch Iced Drink</span></a></li>
+<li><a class="tw-row" href="sear-steak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Sear Steak</span></a></li>
+<li><a class="tw-row" href="dose-antifoam.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Dose Antifoam</span></a></li>
+<li><a class="tw-row" href="derust-plate.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Derust Plate</span></a></li>
+<li><a class="tw-row" href="plate-copper.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Plate Copper</span></a></li>
+<li><a class="tw-row" href="carbonate-limewater.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Carbonate Limewater</span></a></li>
+<li><a class="tw-row" href="brew-coffee.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Brew Coffee</span></a></li>
+<li><a class="tw-row" href="tilt-tray.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Tilt Tray</span></a></li>
+<li><a class="tw-row" href="catch-jet.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Catch Jet</span></a></li>
+<li><a class="tw-row" href="pour-agar.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Agar</span></a></li>
+<li><a class="tw-row" href="swirl-flask.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Swirl Flask</span></a></li>
+<li><a class="tw-row" href="pour-tea.html"><span class="marks"><i class="mk dd" title="Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Tea</span></a></li>
+</ul></details>
+<details class="tw-group lh"><summary><span class="tw-cap">Long-Horizon Planning</span><span class="tw-n" title="Task pages">8</span></summary>
+<ul>
+<li><a class="tw-row" href="pack-and-ship-carton.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Pack and Ship Carton</span></a></li>
+<li><a class="tw-row" href="burn-iron.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Burn Iron</span></a></li>
+<li><a class="tw-row" href="clear-and-pack-obstacles.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Clear and Pack Obstacles</span></a></li>
+<li><a class="tw-row" href="separate-and-assay-sample.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Separate and Assay Sample</span></a></li>
+<li><a class="tw-row" href="process-iron-wire.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Process Iron Wire</span></a></li>
+<li><a class="tw-row" href="fetch-and-serve-steak.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Fetch and Serve Steak</span></a></li>
+<li><a class="tw-row" href="prop-and-sort-tools.html"><span class="marks"><i class="mk sg" title="Single-arm gripper">1G</i></span><span class="nm">Prop and Sort Tools</span></a></li>
+<li><a class="tw-row" href="light-lamp-and-recycle-match.html"><span class="marks"><i class="mk dg" title="Dual-arm gripper">2G</i></span><span class="nm">Light Lamp and Recycle Match</span></a></li>
+</ul></details></div></details>
+<a class="community-link" href="community.html">Community</a>
+<details class="tw-group doc-group" open=""><summary><span class="tw-cap">Leaderboard</span></summary>
+<ul class="tw-guides"><li><a href="leaderboard.html">Leaderboard</a></li></ul></details>
+
+
+
+
+
+
+
+</nav></aside>
+<div class="main-frame">
+<aside class="toc"><div class="toc-inner"><h2>On this page</h2><ul><li class="lvl1"><a href="#content">Evaluation guide</a></li><li class="lvl2"><a href="#evaluation-protocol-match-the-trial-conditions">Match the trial conditions</a></li><li class="lvl2"><a href="#evaluation-protocol-read-the-scores">Read the scores</a></li><li class="lvl2"><a href="#evaluation-protocol-interpret-invalid-trials">Interpret invalid trials</a></li><li class="lvl2"><a href="#evaluation-protocol-verify-a-replay">Verify a replay</a></li><li class="lvl2"><a href="#leaderboard-evaluate-a-pinned-suite">Evaluate a pinned Panda suite</a></li><li class="lvl2"><a href="#leaderboard-verify-the-result-package">Verify coverage</a></li><li class="lvl2"><a href="#leaderboard-read-the-leaderboard">Submission requirements</a></li></ul></div></aside>
+<main class="guide-page" id="content"><div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">Docs · Evaluation</span></div><article class="markdown guide-body"><h1>Evaluation guide</h1>
 <p class="lead">Compare policies on matched initial layouts. Report task completion, partial credit and the time at which the policy earned that credit.</p>
-<h2 id="evaluation-protocol-match-the-trial-conditions"><a aria-hidden="true" class="anchor" href="#evaluation-protocol-match-the-trial-conditions">#</a>Match the trial conditions</h2><p>The paper uses 15 frozen layouts per task configuration, five in each of three visual backgrounds. Across all 73 configurations this yields 1,095 layout instances before timing modes and methods are applied. The paper reports a reduced one-layout evaluation for Claude Opus 5.5.</p>
-<p>Keep the layout revision, embodiment, checkpoint and clock fixed when comparing methods. For a comparison across clocks, reuse the layout and checkpoint. The physics loop runs at 200 Hz and the control loop at 20 Hz.</p>
-<div class="table-wrap"><table aria-label="The four benchmark clocks" class="data"><thead>
-<tr><th scope="col">Timing mode</th><th scope="col">During a four-second inference call</th></tr></thead><tbody>
-<tr><th scope="row">Offline</th><td>Physics pauses during inference. No simulated time elapses during the call.</td></tr>
-<tr><th scope="row">Online-Slow · ⅛×</th><td>The world advances 0.5 simulated seconds.</td></tr>
-<tr><th scope="row">Online-Medium · ¼×</th><td>The world advances 1 simulated second.</td></tr>
-<tr><th scope="row">Online-Real-Time · 1×</th><td>The world advances 4 simulated seconds.</td></tr></tbody></table></div>
-<h2 id="evaluation-protocol-read-the-scores"><a aria-hidden="true" class="anchor" href="#evaluation-protocol-read-the-scores">#</a>Read the scores</h2><div class="table-wrap"><table class="data"><thead>
-<tr><th scope="col">Metric</th><th scope="col">Definition</th><th scope="col">Episode field</th><th scope="col">Suite summary field</th></tr></thead><tbody>
-<tr><td>Success rate</td><td>An episode succeeds when it meets the task’s physical and timing requirements. The suite computes the success rate over valid attempts for each task and scene, averages scenes within each task, then averages across tasks.</td><td><code>status</code>, <code>native_verdict</code></td><td><code>performance.native_sr_macro</code></td></tr>
-<tr><td>Subtask score</td><td>The final 0–100 score comes from the task’s native rubric. Some milestones retain credit for an earlier event. Others depend on a condition, such as correct placement, that must still hold at the end.</td><td><code>task_score.total</code></td><td><code>performance.mean_score</code></td></tr>
-<tr><td>AT-Score</td><td>Average normalized progress over the online wall-clock budget, on a 0–1 scale. The progress curve retains earlier gains, so reaching a milestone sooner contributes more area.</td><td><code>anytime_progress.at_score</code></td><td><code>anytime_progress.mean_at_score</code></td></tr></tbody></table></div><p>The <a href="https://ruabench.github.io/leaderboard/">public leaderboard</a> displays SR and Score. A tier’s <code>summary.json</code> stores macro SR as a fraction. Multiply it by 100 to compare with the <a href="leaderboard.html#agent-results">reported percentages</a>. Read <code>performance.scored</code> and <code>anytime_progress.scored</code> alongside their means to check how many trials contributed.</p>
-<p>For AT-Score, compare <code>anytime_progress.mean_at_score</code> in the three online summaries. An Offline agent’s <code>null</code> value means there was no wall-clock score. Exclude it when averaging online performance.</p>
-<p>For example, take two online runs with a 100-second wall-clock budget. Each jumps from 0 to 50 points once and holds there. Reaching 50 at 20 seconds gives an AT-Score of 0.40. Reaching it at 80 seconds gives 0.10. Both runs finish with a subtask score of 50.</p>
-<h2 id="evaluation-protocol-interpret-invalid-trials"><a aria-hidden="true" class="anchor" href="#evaluation-protocol-interpret-invalid-trials">#</a>Interpret invalid trials</h2><p>A rejected policy action can count as a method failure. A simulator clock overrun can invalidate the infrastructure trial. Check the recorded reason and coverage before averaging scores. Count valid method failures as attempts, exclude infrastructure-invalid attempts and report missing trials separately.</p>
-<p>During online evaluation the runner monitors simulation clock lag and the age of camera frames at each step. If several environments share a GPU, check both guards before admitting their trials. The <a href="https://github.com/RLinf/RUABench/blob/main/docs/source-en/protocol/integrity.rst" rel="noopener noreferrer" target="_blank">timing and integrity reference (source)</a> gives the thresholds and retry rules.</p>
-<div class="sources"><b>Sources</b> <a href="https://github.com/RLinf/RUABench/blob/main/docs/source-en/protocol/metrics.rst" rel="noopener noreferrer" target="_blank">Metric definitions (source)</a> · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/runner/evaluation/report/summary.py" rel="noopener noreferrer" target="_blank">Suite aggregation</a> · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/task/shared/scoring/settlement_adapter.py" rel="noopener noreferrer" target="_blank">Native milestone rules</a> · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/runner/evaluation/metrics/anytime.py" rel="noopener noreferrer" target="_blank">AT-Score calculation</a></div></article>
-      <nav class="pagination">
-<a href="evaluation-overview.html" rel="prev"><span>‹ Prev</span><strong>Evaluation overview</strong></a><a href="common-issues.html" rel="next"><span>Next ›</span><strong>Common issues overview</strong></a>      </nav>
-    </main>
-  </div>
+<h2 id="evaluation-protocol-match-the-trial-conditions"><a aria-hidden="true" class="anchor" href="#evaluation-protocol-match-the-trial-conditions">#</a>Match the trial conditions</h2><p>The paper uses 15 frozen layouts per task configuration, five in each of three visual backgrounds. Across all 73 configurations this yields 1,095 layout instances before timing modes and methods are applied. The paper reports a reduced one-layout evaluation for Claude Opus 5.5.</p><p>Keep the layout revision, embodiment, checkpoint and clock fixed when comparing methods. For a comparison across clocks, reuse the layout and checkpoint. The physics loop runs at 200 Hz and the control loop at 20 Hz.</p><div class="table-wrap"><table aria-label="The four benchmark clocks" class="data"><thead><tr><th scope="col">Timing mode</th><th scope="col">During a four-second inference call</th></tr></thead><tbody><tr><th scope="row">Offline</th><td>Physics pauses during inference. No simulated time elapses during the call.</td></tr><tr><th scope="row">Online-Slow · ⅛×</th><td>The world advances 0.5 simulated seconds.</td></tr><tr><th scope="row">Online-Medium · ¼×</th><td>The world advances 1 simulated second.</td></tr><tr><th scope="row">Online-Real-Time · 1×</th><td>The world advances 4 simulated seconds.</td></tr></tbody></table></div><h2 id="evaluation-protocol-read-the-scores"><a aria-hidden="true" class="anchor" href="#evaluation-protocol-read-the-scores">#</a>Read the scores</h2><div class="table-wrap"><table class="data"><thead><tr><th scope="col">Metric</th><th scope="col">Definition</th><th scope="col">Episode field</th><th scope="col">Suite summary field</th></tr></thead><tbody><tr><td>Success rate</td><td>An episode succeeds when it meets the task’s physical and timing requirements. The suite computes the success rate over valid attempts for each task and scene, averages scenes within each task, then averages across tasks.</td><td><code>status</code>, <code>native_verdict</code></td><td><code>performance.native_sr_macro</code></td></tr><tr><td>Subtask score</td><td>The final 0–100 score comes from the task’s native rubric. Some milestones retain credit for an earlier event. Others depend on a condition, such as correct placement, that must still hold at the end.</td><td><code>task_score.total</code></td><td><code>performance.mean_score</code></td></tr><tr><td>AT-Score</td><td>Average normalized progress over the online wall-clock budget, on a 0–1 scale. The progress curve retains earlier gains, so reaching a milestone sooner contributes more area.</td><td><code>anytime_progress.at_score</code></td><td><code>anytime_progress.mean_at_score</code></td></tr></tbody></table></div><p>The <a href="https://ruabench.github.io/leaderboard/">public leaderboard</a> displays SR and Score. A tier’s <code>summary.json</code> stores macro SR as a fraction. Multiply it by 100 to compare with the <a href="leaderboard.html#agent-results">reported percentages</a>. Read <code>performance.scored</code> and <code>anytime_progress.scored</code> alongside their means to check how many trials contributed.</p><p>For AT-Score, compare <code>anytime_progress.mean_at_score</code> in the three online summaries. An Offline agent’s <code>null</code> value means there was no wall-clock score. Exclude it when averaging online performance.</p><p>For an online run with simulation budget B and real-time factor ρ, the wall-clock budget is H = B / ρ. P(t) is cumulative progress normalized to the range 0–1. If the episode ends early, its progress is held until H.</p>
+<math display="block" aria-label="AT-Score = (1/H) ∫₀ᴴ P(t) dt"><mtext>AT-Score</mtext><mo>=</mo><mfrac><mn>1</mn><mi>H</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>H</mi></msubsup><mi>P</mi><mo>(</mo><mi>t</mi><mo>)</mo><mspace width="0.2em"/><mi mathvariant="normal">d</mi><mi>t</mi></math>
+<p>For example, take two online runs with a 100-second wall-clock budget. Each jumps from 0 to 50 points once and holds there. Reaching 50 at 20 seconds gives an AT-Score of 0.40. Reaching it at 80 seconds gives 0.10. Both runs finish with a subtask score of 50.</p><h2 id="evaluation-protocol-interpret-invalid-trials"><a aria-hidden="true" class="anchor" href="#evaluation-protocol-interpret-invalid-trials">#</a>Interpret invalid trials</h2><p>A rejected policy action can count as a method failure. A simulator clock overrun can invalidate the infrastructure trial. Check the recorded reason and coverage before averaging scores. Count valid method failures as attempts, exclude infrastructure-invalid attempts and report missing trials separately.</p><p>During online evaluation the runner monitors simulation clock lag and the age of camera frames at each step. If several environments share a GPU, check both guards before admitting their trials. The <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/docs/source-en/protocol/integrity.rst" rel="noopener noreferrer" target="_blank">timing and integrity reference (source)</a> gives the thresholds and retry rules.</p><h2 id="evaluation-protocol-verify-a-replay"><a aria-hidden="true" class="anchor" href="#evaluation-protocol-verify-a-replay">#</a>Physics Replay Verification (200 Hz)</h2><p>The simulator replays the recorded control inputs at 200 Hz. At each 5 ms physics step, it compares joint positions and object poses with the recorded trajectory.</p><p>In the simulator environment, pass the directory containing both <code>eval_layout.json</code> and the completed <code>replay_trace.hdf5</code>. Use a new or empty output directory. The verifier returns <code>0</code> for a match and <code>3</code> for a state mismatch. For missing or incomplete traces, see <a href="evaluation-issues.html#evaluation-issues-replay-cannot-find-the-trace">Replay diagnostics</a>. See <a href="configuration.html#cli-replay">replay tolerances</a> for the default thresholds.</p><div class="codebox"><div class="codebar"><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>python -m ruabench replay runs/pick-parcel-offline \
+  --output runs/pick-parcel-replay</code></pre></div><h2 id="leaderboard-evaluate-a-pinned-suite"><a aria-hidden="true" class="anchor" href="#leaderboard-evaluate-a-pinned-suite">#</a>Evaluate a pinned Panda suite</h2>
+<p>Use a Linux simulator workstation and a <a href="policy-integration.html#policy-integration-start-a-0-5-endpoint">trained Panda π0.5 server</a>. The suite rejects mock endpoints. First <a href="installation.html#installation-download-the-assets">sign in to Hugging Face</a> and confirm access to <code>EDuoLong/RBench-Layouts</code> and <code>EDuoLong/Rondo</code>. If either repository appears missing, see <a href="installation-issues.html#installation-issues-access">suite access and local snapshots</a>. Check <a href="configuration.html#cli-suite">suite arguments</a> if you use another adapter.</p><p>With <code>--cache</code>, the <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/runner/evaluation/run/layouts.py" rel="noopener noreferrer" target="_blank">suite loader</a> resolves the asset revision recorded in <code>version.json</code>. Access to the standalone scene assets alone does not cover a frozen suite.</p>
+<p>Keep the same Bash shell and checkpoint identifier for the configuration check, run and summary. Replace the example identifier if your server uses different weights. By default the suite records the three online tiers. Include <code>--save-replay</code> to retain the Offline trace as well.</p>
+<div class="codebox"><div class="codebar"><span>Bash · identify the run</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code>suite=d9ed6eda22fa03d72015412a097f29c2bc08e1e0
+checkpoint='Nuoya/sft-ckpt@56cbbe9831769e4b00c6fbea1a813612094a15b2:pi05_rbench_jax_60000'
+args=(--suite "$suite" --cache "$HOME/.cache/ruabench"
+      --embodiment panda_gripper --speeds offline,low,medium,realtime
+      --checkpoint "$checkpoint" --endpoint http://127.0.0.1:8780
+      --save-replay --output runs/pi05-panda)</code></pre></div>
+<div class="codebox"><div class="codebar"><span>Bash · validate, evaluate and summarize</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code>python -m ruabench eval vla pi05 "${args[@]}" --gpu 0 --check-config
+python -m ruabench eval vla pi05 "${args[@]}" --gpu 0 --run
+python -m ruabench eval vla pi05 "${args[@]}" --summary</code></pre></div>
+<h2 id="leaderboard-verify-the-result-package"><a aria-hidden="true" class="anchor" href="#leaderboard-verify-the-result-package">#</a>Verify coverage</h2>
+<p>Open <code>runs/pi05-panda/&lt;tier&gt;/summary.json</code> for each of the four tiers. A complete tier has zero <code>scope.missing</code> and <code>scope.incomplete</code>, equal <code>scope.admitted</code> and <code>scope.completed</code>, and <code>methods[0].complete</code> set to <code>true</code>.</p>
+<p>Rerun <code>--summary</code> with the same arguments after any retries. The runner checks each trial’s <code>completed.json</code> against the expected identity. Keep records of infrastructure failures and replacements. Repeated clock or camera failures call for a rerun on an uncontended host.</p>
+<h2 id="leaderboard-read-the-leaderboard"><a aria-hidden="true" class="anchor" href="#leaderboard-read-the-leaderboard">#</a>Submission requirements</h2>
+<p>Use the same embodiment and timing tier when comparing your results with the <a href="https://ruabench.github.io/leaderboard/">official leaderboard</a>. Save the following files so a reviewer can reproduce the comparison.</p>
+<ul>
+<li><strong>Run identity.</strong> Record <code>scope.controller_commit</code>, the checkpoint, the policy contract and the layout and asset revisions.</li>
+<li><strong>Coverage and scores.</strong> Keep each tier’s <code>summary.json</code> and <code>coverage-*.json</code>. Report SR and Score for Offline, 0.125×, 0.25× and 1×. Include <a href="evaluation-protocol.html#evaluation-protocol-read-the-scores">AT-Score</a> for the three online tiers. Leave an unavailable Offline value as <code>null</code>.</li>
+<li><strong>Trial records.</strong> Keep <code>completed.json</code>, <code>environment/env_0/result.json</code> and <code>environment/env_0/episodes/&lt;episode-id&gt;/episode_metrics.json</code> for each trial.</li>
+<li><strong>Replay.</strong> Retain <code>eval_layout.json</code> and <code>replay_trace.hdf5</code> together in the trial’s <code>environment/</code> directory. A <a href="evaluation-protocol.html#evaluation-protocol-verify-a-replay">200 Hz physics replay spot check</a> must return exit code <code>0</code>.</li>
+</ul>
+<p>See the <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/docs/source-en/reference/leaderboard.rst" rel="noopener noreferrer" target="_blank">submission protocol (source)</a> for the validation criteria. For questions about where to send results, contact the maintainers through <a href="https://github.com/RLinf/RUABench/issues" rel="noopener noreferrer" target="_blank">GitHub Issues</a>.</p>
+<div class="sources"><b>Sources</b> <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/docs/source-en/protocol/metrics.rst" rel="noopener noreferrer" target="_blank">Metric definitions (source)</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/runner/evaluation/report/summary.py" rel="noopener noreferrer" target="_blank">Suite aggregation</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/runner/replay/cli.py" rel="noopener noreferrer" target="_blank">Replay verifier</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/task/shared/scoring/settlement_adapter.py" rel="noopener noreferrer" target="_blank">Native milestone rules</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/runner/evaluation/metrics/anytime.py" rel="noopener noreferrer" target="_blank">AT-Score calculation</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/runner/evaluation/run/batch.py" rel="noopener noreferrer" target="_blank">Suite runner</a> · <a href="https://github.com/RLinf/RUABench/blob/4defb6d2d73bb902bf30eced3d0bfa5df0ecc8fc/ruabench/runner/evaluation/run/layouts.py" rel="noopener noreferrer" target="_blank">Layout and asset resolution</a></div></article><nav aria-label="Adjacent pages" class="pagination"><a rel="prev" href="evaluation-overview.html"><span>‹ Prev</span><strong>Evaluation overview</strong></a><a rel="next" href="common-issues.html"><span>Next ›</span><strong>Common issues overview</strong></a></nav></main>
 </div>
-<footer class="foot">
-  <div aria-hidden="true" class="flag"></div>
-  <div class="foot-in"><img alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181">
-    <span>The world doesn&#39;t wait · RUABench Wiki</span>
-  </div>
-</footer>
-<div class="search-modal" hidden>
-  <div aria-label="Search" class="search-dialog" role="dialog">
-    <div class="search-head"><input aria-label="Search query" placeholder="Search guides, tasks and embodiments…" type="search"><button class="search-close" type="button">Esc</button></div>
-    <ul class="search-results"></ul>
-  </div>
 </div>
-<div class="lightbox" hidden><img alt=""><p></p></div>
-<script src="search-index.js"></script>
-<script src="assets/site.js"></script>
-<script src="assets/portal.js"></script>
+<footer class="foot"><div aria-hidden="true" class="flag"></div><div class="foot-in"><img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181"/><img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181"/><span>The world doesn't wait · RUABench Wiki</span></div></footer>
+<div class="search-modal" hidden="">
+<div aria-label="Search" class="search-dialog" role="dialog">
+<div class="search-head"><input aria-label="Search query" placeholder="Search guides, tasks and embodiments…" type="search"/><button class="search-close" type="button">Esc</button></div>
+<ul class="search-results"></ul>
+</div>
+</div>
+<div class="lightbox" hidden=""><img alt=""/><p></p></div>
+<script src="assets/portal.js?v=6"></script>
+<script src="assets/search-index.js?v=5"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>

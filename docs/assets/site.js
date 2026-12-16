@@ -10,34 +10,55 @@
     menuBtn.setAttribute('aria-expanded', 'false');
   });
 
-  // keep the current page visible in the sidebar
-  var cur = document.querySelector('.sidebar a[aria-current="page"]');
-  if (cur) {
-    var sb = document.querySelector('.sidebar');
-    var r = cur.getBoundingClientRect();
-    if (r.top > window.innerHeight - 80) sb.scrollTop = cur.offsetTop - window.innerHeight / 2;
-  }
+  // The first entry is the page title. Track sections in the right-hand contents only.
+  var toc = document.querySelector('.toc-inner');
+  if (toc) {
+    var tocLinks = Array.from(toc.querySelectorAll('a'));
+    var heads = tocLinks.map(function (link) { return document.getElementById(link.hash.slice(1)); });
+    var header = document.querySelector('.header');
+    var activeLink;
 
-  // ---- TOC highlight ----
-  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
-  var heads = tocLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-  var guide = document.querySelector('main.guide-page');
-  function onScroll() {
-    var idx = 0;
-    for (var i = 0; i < heads.length; i++) {
-      if (heads[i] && heads[i].getBoundingClientRect().top < 120) idx = i;
+    function currentSection() {
+      var root = document.documentElement;
+      // Near the end, multiple links can scroll to exactly the same position.
+      if (window.scrollY + root.clientHeight >= root.scrollHeight - 1) {
+        var target = heads.indexOf(document.getElementById(location.hash.slice(1)));
+        if (target > 0 && heads[target].getBoundingClientRect().top >= header.offsetHeight - 1) return target;
+        if (window.scrollY > 1) return heads.length - 1;
+      }
+      // Use the same offsets as native fragment navigation, including at other font sizes.
+      var inset = parseFloat(getComputedStyle(root).scrollPaddingTop);
+      for (var i = heads.length - 1; i > 0; i--) {
+        var margin = parseFloat(getComputedStyle(heads[i]).scrollMarginTop);
+        if (heads[i].getBoundingClientRect().top <= inset + margin + 1) return i;
+      }
+      return 0;
     }
-    // The final guide headings may be too close to the footer to reach the header.
-    if (guide && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
-      var target = heads.indexOf(document.querySelector('main.guide-page :target'));
-      var headerHeight = document.querySelector('.header').offsetHeight;
-      idx = target >= 0 && heads[target].getBoundingClientRect().top >= headerHeight ? target : heads.length - 1;
+
+    function syncToc() {
+      var next = tocLinks[currentSection()];
+      if (next !== activeLink) {
+        if (activeLink) {
+          activeLink.classList.remove('active');
+          activeLink.removeAttribute('aria-current');
+        }
+        next.classList.add('active');
+        next.setAttribute('aria-current', 'location');
+        activeLink = next;
+      }
+      // Keep the current entry visible without moving the document.
+      if (toc.scrollHeight > toc.clientHeight) {
+        var bottom = next.offsetTop + next.offsetHeight;
+        if (next.offsetTop < toc.scrollTop) toc.scrollTop = next.offsetTop;
+        else if (bottom > toc.scrollTop + toc.clientHeight) toc.scrollTop = bottom - toc.clientHeight;
+      }
     }
-    tocLinks.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+    window.addEventListener('scroll', syncToc, { passive: true });
+    window.addEventListener('hashchange', syncToc);
+    window.addEventListener('resize', syncToc);
+    window.addEventListener('load', syncToc);
+    syncToc();
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  if (guide) window.addEventListener('hashchange', onScroll);
-  onScroll();
 
   // ---- lightbox ----
   var lb = document.querySelector('.lightbox');
@@ -60,17 +81,12 @@
 
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function mark(text, terms) {
-    // Match raw text once. Later terms must never match markup or entities.
-    if (!terms.length) return esc(text);
-    var alternatives = terms.slice().sort((a, b) => b.length - a.length)
-      .map(term => term.replace(/[.*+?^$()|[\]{}\\]/g, '\\$&'));
-    var regex = new RegExp(alternatives.join('|'), 'gi');
-    var offset = 0, out = '';
-    for (const match of text.matchAll(regex)) {
-      out += esc(text.slice(offset, match.index)) + '<mark>' + esc(match[0]) + '</mark>';
-      offset = match.index + match[0].length;
-    }
-    return out + esc(text.slice(offset));
+    var out = esc(text);
+    terms.forEach(function (t) {
+      if (!t) return;
+      out = out.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>');
+    });
+    return out;
   }
   function snippet(text, term) {
     var i = text.toLowerCase().indexOf(term);
@@ -101,7 +117,7 @@
       var d = r.d;
       var meta = d.g + (d.e.length ? ' · ' + d.e.join(' ') : '');
       var snip = terms.length && d.x ? '<span class="sr-snip">' + mark(snippet(d.x, terms[terms.length - 1]), terms) + '</span>' : '';
-      var no = d.n ? '<span class="sr-no">' + esc(d.n) + '</span>' : '';
+      var no = '';
       return '<li><a href="' + d.u + '"' + (i === 0 ? ' class="sel"' : '') + '>' + no + '<strong>' + mark(d.t, terms) + '</strong> <span class="sr-meta">' + esc(meta) + '</span>' + snip + '</a></li>';
     }).join('');
   }

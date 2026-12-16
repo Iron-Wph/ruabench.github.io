@@ -1,3 +1,51 @@
+.paper-record dd:has(> .record-sep) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3em .6em;
+  container-type: inline-size;
+}
+@container (max-width: 31rem) {
+  .paper-record .record-sep { display: none; }
+  .paper-record a[data-icon="video"], .paper-record a[data-icon="huggingface"] { margin-inline-end: .35em; }
+}
+.paper-record a[data-icon] {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: .42em;
+  max-width: 100%;
+  vertical-align: top;
+}
+.paper-record a[data-icon]::before {
+  content: "";
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  margin-block-start: .225em;
+  background: var(--brand-icon, currentColor) center / contain no-repeat;
+  mask: var(--line-icon, none) center / contain no-repeat;
+}
+.paper-record [data-icon="project"] { --brand-icon: url("../../assets/favicon.svg"); }
+html[data-theme="light"] .paper-record [data-icon="project"]::before { color-scheme: light; }
+html[data-theme="dark"] .paper-record [data-icon="project"]::before { color-scheme: dark; }
+.paper-record [data-icon="github"] { --brand-icon: url("../../assets/brand/github.svg"); }
+.paper-record [data-icon="huggingface"] { --brand-icon: url("../../assets/brand/huggingface.svg"); }
+html[data-theme="dark"] .paper-record [data-icon="github"]::before { filter: brightness(0) invert(1); }
+.paper-record [data-icon="huggingface"]::before { transform: scale(1.28); }
+.paper-record [data-icon="pdf"] {
+  --line-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linejoin='round' stroke-linecap='round'><path d='M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h5'/></svg>");
+}
+.paper-record [data-icon="trophy"] {
+  --line-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 6 5 6M18 5h4q0 6-5 6M12 15v3l-4 3h8l-4-3'/></svg>");
+}
+.paper-record [data-icon="video"] {
+  --line-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9.75' fill='none' stroke='black' stroke-width='1.85'/><path d='M9.5 7.3v9.4L17 12z'/></svg>");
+}
+.paper-record [data-icon="layout"] {
+  --line-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linejoin='round'><path d='M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'/></svg>");
+}
+.paper-record [data-icon="issues"] {
+  --line-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'><path d='M5 3.5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-9l-6 4v-4a3 3 0 0 1-2-3v-8a3 3 0 0 1 3-3ZM8 10.5h.1M12 10.5h.1M16 10.5h.1'/></svg>");
+}
 .project-paper .release-rollouts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

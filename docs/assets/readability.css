@@ -1,0 +1,9 @@
+/* Deep-red pass: only the red colour changes; layout, sizes and fonts are the original ones.
+   Delete this file and its <link> to revert. */
+:root {
+  --red: #a3120b;   /* was #e10600 */
+  --cap: #a3120b;   /* capability tags, table headers, sidebar sections, banners */
+}
+/* task number block and the line under the task title used hard-coded reds */
+.th-num-in { background: linear-gradient(160deg, #c21d12 0%, var(--red) 55%, #6e0b06 100%); }
+.task-hero::after { background: linear-gradient(90deg, var(--red) 0%, rgba(163, 18, 11, .35) 45%, transparent 80%); }

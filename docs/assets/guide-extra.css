@@ -48,7 +48,7 @@ html[lang="zh-Hans"] {
 :lang(zh-Hans) .guide-body .data th { font-style: normal; letter-spacing: 0; }
 :lang(zh-Hans) .guide-body .data :is(th,td) { line-height: 1.55; }
 :lang(zh-Hans) .toc a { line-height: 1.55; }
-:lang(zh-Hans) .tower > .tw-group > summary { font-style: normal; font-weight: 800; }
+:lang(zh-Hans) :is(.tower > .tw-group > summary, .tower > .community-link) { font-style: normal; font-weight: 800; }
 :lang(zh-Hans) .guide-body .home-guides a { font-style: normal; }
 @media (max-width: 60rem) {
   .header { gap: .82rem; padding-inline: .85rem; }
@@ -85,8 +85,8 @@ html[lang="zh-Hans"] {
 /* Keep all seven sections visible on a laptop when the guide links are open. */
 @media (min-width: 52.01rem) and (max-height: 61rem) {
   .sidebar { padding-block: .5rem; }
-  .tower > .tw-group { margin-bottom: .375rem; }
-  .tower > .tw-group > summary { padding-block: .4rem; }
+  .tower > :is(.tw-group, .community-link) { margin-bottom: .375rem; }
+  :is(.tower > .tw-group > summary, .tower > .community-link) { padding-block: .4rem; }
   .doc-group > .tw-guides a { padding-block: clamp(.14rem, 3vh - 1.3rem, .42rem); }
 }
 

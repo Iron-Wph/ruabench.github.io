@@ -1,0 +1,99 @@
+/* White theme; the original styles remain available in dark mode. */
+html[data-theme="light"] {
+  --night: #fff;
+  --deep: #fff;
+  --panel: #fff;
+  --panel2: #f8f8f8;
+  --panel3: #f1f2f3;
+  --edge: #e5e5e5;
+  --edge2: #d2d4d7;
+  --ink: #202124;
+  --dim: #555b62;
+  --faint: #747980;
+  --line: #e5e5e5;
+  --line2: #d2d4d7;
+  --time: #b32b25;
+  color-scheme: light;
+}
+html[data-theme="light"],
+html[data-theme="light"] body { background: #fff; }
+html[data-theme="light"] .header { background: rgba(255, 255, 255, .97); box-shadow: 0 2px 12px rgba(20, 20, 20, .05); }
+html[data-theme="light"] .sidebar { background: #f7f8fa; }
+html[data-theme="light"] :is(.tower > .tw-group > summary, .tower > .community-link) {
+  background: #e5e8ec;
+  color: #20242c;
+  border-left: 3px solid var(--red);
+}
+html[data-theme="light"] :is(.tower > .tw-group > summary, .tower > .community-link):hover { background: #d4dae2; }
+html[data-theme="light"] .tower > .tw-group > summary .tw-n { background: #f7f8fa; }
+html[data-theme="light"] .tower > .tw-group > .tw-guides {
+  background: #fff;
+  border-radius: 0 0 .35rem .35rem;
+}
+html[data-theme="light"] .tower > .tw-group > .tw-guides a {
+  padding-left: 1.15rem;
+  border-top-color: #eef0f3;
+}
+html[data-theme="light"] .tower > .tw-group > .tw-guides a[aria-current] {
+  background: #f9e9e7;
+  color: #8e1914;
+  box-shadow: inset 3px 0 var(--red);
+}
+html[data-theme="light"] .search-dialog { background: #fff; }
+html[data-theme="light"] .hdr-link:hover,
+html[data-theme="light"] .toc a:hover { color: var(--ink); }
+html[data-theme="light"] .simulation-branches .tw-group > summary { background: #e5e8ec; }
+html[data-theme="light"] .simulation-branches .tw-n { background: #fff; color: var(--ink); }
+html[data-theme="light"] .tw-guides a,
+html[data-theme="light"] .tw-row,
+html[data-theme="light"] .ses { color: var(--ink); }
+html[data-theme="light"] .tw-guides a:hover,
+html[data-theme="light"] .tw-row:hover,
+html[data-theme="light"] .tw-row[aria-current="page"],
+html[data-theme="light"] .tw-guides a[aria-current="page"],
+html[data-theme="light"] .doc-group > .tw-guides a[aria-current="page"] {
+  background: #f4e9e7;
+  color: var(--ink);
+}
+html[data-theme="light"] .tw-row .no,
+html[data-theme="light"] .search-results .sr-no { background: #fff; }
+html[data-theme="light"] .simulation-branches .tw-group > summary { color: var(--ink); }
+html[data-theme="light"] h1,
+html[data-theme="light"] .markdown h2,
+html[data-theme="light"] .markdown h3,
+html[data-theme="light"] .stats b,
+html[data-theme="light"] .tc-body strong,
+html[data-theme="light"] .ses:not(.live) b,
+html[data-theme="light"] .scene b,
+html[data-theme="light"] .search-results strong { color: var(--ink); }
+html[data-theme="light"] .markdown h3.banner {
+  background: var(--panel3);
+  border-left: 4px solid var(--red);
+  border-radius: 0 .35rem .35rem 0;
+  gap: .5rem 1rem;
+}
+html[data-theme="light"] h3.banner .b-meta {
+  color: var(--dim);
+  opacity: 1;
+  letter-spacing: .02em;
+}
+html[data-theme="light"] .lead { color: var(--dim); }
+html[data-theme="light"] .tag:not(.red):not(.cap):not(.sp-cross):not(.sp-ded):not(.sp-comp),
+html[data-theme="light"] .tag.cap.sec { color: var(--ink); background: var(--panel3); }
+html[data-theme="light"] .sessions { background: #e7e8ed; }
+html[data-theme="light"] .task-hero { background: linear-gradient(115deg, #fff 0%, #f9f9f9 60%, #f1f2f3 100%); box-shadow: 0 8px 24px rgba(20, 20, 30, .06); }
+html[data-theme="light"] .pagination a { color: var(--ink); }
+html[data-theme="light"] .home-guides a { background: #fff; color: var(--ink); border-color: var(--edge2); }
+html[data-theme="light"] .search-modal { background: rgba(20, 20, 30, .32); }
+html[data-theme="light"] .search-dialog { box-shadow: 0 20px 50px rgba(20, 20, 30, .18); }
+html[data-theme="light"] .simulation-branches .tw-group[open] > summary,
+html[data-theme="light"] .simulation-branches .tw-group > summary:hover { background: #b90000; color: #fff; }
+html[data-theme="light"] .guide-body .codebox,
+html[data-theme="light"] .guide-body .setup-notes,
+html[data-theme="light"] pre,
+html[data-theme="light"] code { color: var(--ink); }
+html[data-theme="light"] .home-guides a:first-child { background: var(--red); color: #fff; border-color: var(--red); }
+html[data-theme="light"] .win,
+html[data-theme="light"] .task-card,
+html[data-theme="light"] .scene { box-shadow: 0 6px 18px rgba(20, 20, 30, .06); }
+html[data-theme="light"] .tower > .community-link[aria-current] { background: #f9e9e7; color: #8e1914; }
