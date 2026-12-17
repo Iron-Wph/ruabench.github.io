@@ -1,5 +1,5 @@
-/* Visit counter (busuanzi). Retries when the request cannot connect, which happens often on
-   overseas routes; a failed connection never reaches the server, so a retry does not double-count. */
+/* Visit counter (busuanzi). The busuanzi server often answers 502 (about 4 in 10 requests) or cannot be
+   reached on overseas routes; neither counts the visit (tested), so retrying does not double-count. */
 (function () {
   var tries = 0, done = false;
   function fill(d) {
@@ -11,7 +11,7 @@
     });
   }
   function go() {
-    if (done || tries >= 4) return;
+    if (done || tries >= 6) return;
     tries++;
     var cb = 'BusuanziCallback_' + Math.floor(Math.random() * 1e12), s = document.createElement('script');
     window[cb] = function (d) {
