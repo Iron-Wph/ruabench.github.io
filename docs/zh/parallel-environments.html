@@ -146,7 +146,7 @@
     <main id="content">
       <h1>并行环境</h1>
       <div class="markdown">
-<p>RUABench 可以在<strong>一块 RTX 4090 上并行运行最多 4 个在线实时环境</strong>。开启全光线追踪时，大多数任务可并行 3 个，最重的任务可并行 2 个。每个环境都是独立的 Isaac Sim 进程，有各自的时钟和输出。</p>
+<p>RUABench 可以在<strong>一块 RTX 4090 上并行运行最多 4 个在线实时环境</strong>。开启全光线追踪时，73 项配置中有 62 项可并行 4 个；5 项双臂夹爪任务和全部 5 项双臂灵巧手任务受显存限制，可并行 2 个。每个环境都是独立的 Isaac Sim 进程，有各自的时钟和输出。</p>
 <p>并行环境由套件运行器启动（<code>python -m ruabench eval ... --run</code>），每个进程运行试验的一个分片：</p>
 <div class="table-wrap"><table class="data "><thead><tr><th>参数</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td><code>--shard</code> / <code>--shards</code></td><td><code>0</code> / <code>1</code></td><td>当前进程的编号和进程总数；试验按确定的方式划分</td></tr><tr><td><code>--gpu</code></td><td>必填</td><td>用于渲染的物理 GPU 编号；多个进程可以共用一块 GPU</td></tr><tr><td><code>--kit-cache</code></td><td>共享</td><td>每个进程的 Kit 着色器缓存；多个进程共用一块 GPU 时，给每个进程单独指定</td></tr><tr><td><code>--cpu-threads</code></td><td><code>4</code></td><td>每个进程的 PhysX、渲染和 OpenMP 线程上限</td></tr><tr><td><code>RUABENCH_TEXTURE_CACHE</code></td><td></td><td>纹理缓存路径；建议指向本地高速 SSD 或 <code>/dev/shm</code></td></tr><tr><td><code>RUABENCH_BUFFER_DIR</code></td><td></td><td>帧环形缓冲目录；<code>/dev/shm</code> 可用空间不足 8 GiB 时设置</td></tr></tbody></table></div>
 <p>示例：在 GPU 0 上运行三个实时环境，每个绑定到各自的 4 个 CPU 核。</p>
