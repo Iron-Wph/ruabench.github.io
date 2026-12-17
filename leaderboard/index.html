@@ -159,7 +159,19 @@ let si=-1,ei=-1;   /* 12-15e (user): the embodiment axis is back -- on ALL 73 ta
 const W={sg:42,bg:18,sd:8,bd:5},NT=73;
 const esel=()=>ei<0?E.map(e=>e.k):[E[ei].k];           // the embodiments the current board covers
 const ntasks=es=>es.reduce((a,k)=>a+W[k],0);
-function agg(m,ss,es){es=es||esel();const N=ntasks(es);let w=0,a=0,b=0,any=false;
+/* 12-17 (user): two decimals, as in the paper. Re-weighting the rounded per-embodiment cells can land 0.01 off the paper,
+   so the paper's own totals are used where it gives them: all 73 tasks (each mode + average) and the single-arm gripper average.
+   [SR %, Score]; order = AVERAGE, OFFLINE, 0.125x, 0.25x, 1.0x */
+const PAPER={
+ 'sg,bg,sd,bd':{OPENAI:[[5.48,15.82],[9.77,23.45],[5.30,16.23],[5.39,15.56],[1.46,8.03]],
+                ANTHROPIC:[[5.14,14.84],[10.96,22.32],[2.74,13.85],[4.11,14.70],[2.74,8.49]],
+                MINIMAX:[[0.75,5.05],[1.55,8.70],[0.82,5.26],[0.27,3.90],[0.37,2.36]],
+                QWEN:[[0.91,5.04],[1.83,8.11],[1.19,5.66],[0.55,3.90],[0.09,2.49]],
+                GLM:[[0.46,3.25],[1.00,5.15],[0.46,3.09],[0.18,2.50],[0.18,2.25]],
+                DEEPSEEK:[[0.37,2.87],[0.73,3.75],[0.46,3.59],[0.27,2.59],[0,1.54]]},
+ 'sg':{OPENAI:[[8.41,21.89]],ANTHROPIC:[[8.33,19.25]],MINIMAX:[[1.19,6.12]],QWEN:[[1.47,6.44]],GLM:[[0.75,3.63]],DEEPSEEK:[[0.63,3.31]]}};
+const paperv=(m,ss,es)=>{const t=PAPER[es.join()],r=t&&t[m.id];if(!r)return null;const j=ss.length===4?0:ss.length===1?ss[0]+1:-1;return r[j]||null};
+function agg(m,ss,es){es=es||esel();{const v=paperv(m,ss,es);if(v)return v.slice()}const N=ntasks(es);let w=0,a=0,b=0,any=false;
   for(const k of es)for(const s of ss){const x=m.r[k][s];if(x)any=true;if(done(x)){w+=W[k];a+=W[k]*x[0];b+=W[k]*x[1]}}
   if(w===N*ss.length)return[a/w,b/w];if(!w)return any?['run',0]:null;return['part',Math.round(w/ss.length)]}const $=id=>document.getElementById(id),st=$('stage');
 const done=x=>!!x&&typeof x[0]==='number';
@@ -184,21 +196,21 @@ function draw(){
   st.classList.toggle('part',ei>=0);   // the starting grid shows the all-73 order, so dim it on an embodiment board
   $('hname').textContent=av?'AVERAGE':s.n;
   $('hsub').textContent=(ei<0?`${N} tasks`:`${N} tasks · ${E[ei].s.toLowerCase()}`)+(av?(ei<0?' · 4 timing modes':' · 4 modes'):'');
-  const L=M.map((m,i)=>({m,i,x:agg(m,av?[0,1,2,3]:[si],es)})).filter(o=>done(o.x)).sort((a,b)=>b.x[1]-a.x[1]||a.i-b.i);
+  const L=M.map((m,i)=>({m,i,x:agg(m,av?[0,1,2,3]:[si],es)})).filter(o=>done(o.x)).sort((a,b)=>b.x[1]-a.x[1]||b.x[0]-a.x[0]||a.i-b.i);
   let p=0;
   $('rows').classList.toggle('still',drawn);drawn=true;
   const CU=M.map((m,i)=>({m,i,n:m.cua?m.cua.filter(t=>es.includes(t.k)).length:0})).filter(o=>o.n);
-  $('rows').innerHTML=L.map(({m,i,x},j)=>{const ok=done(x);if(ok)p++;return `<div class="row${ok?'':' nr'}" role="button" tabindex="0" data-m="${i}" style="--i:${j};--c:${m.c}"><div class="pos">${ok?p:'–'}</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt="" onload="lw(this)"><img class="car" src="cars/${m.id}.webp?v=1215a" alt=""></div><div class="name">${m.n}</div><div class="ty"><i class="${TY(m)}">${TY(m)}</i></div>${ok?`<div class="v sr">${x[0].toFixed(1)}</div><div class="v">${x[1].toFixed(1)}</div>`:stat(x)}</div>`}).join('')
+  $('rows').innerHTML=L.map(({m,i,x},j)=>{const ok=done(x);if(ok)p++;return `<div class="row${ok?'':' nr'}" role="button" tabindex="0" data-m="${i}" style="--i:${j};--c:${m.c}"><div class="pos">${ok?p:'–'}</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt="" onload="lw(this)"><img class="car" src="cars/${m.id}.webp?v=1215a" alt=""></div><div class="name">${m.n}</div><div class="ty"><i class="${TY(m)}">${TY(m)}</i></div>${ok?`<div class="v sr">${x[0].toFixed(2)}</div><div class="v">${x[1].toFixed(2)}</div>`:stat(x)}</div>`}).join('')
     +CU.map(({m,i,n},j)=>`<div class="row nr" role="button" tabindex="0" data-m="${i}" style="--i:${L.length+j};--c:${m.c}"><div class="pos">–</div><div class="bar"></div><div class="logo"><img src="logos/${m.l}" alt="" onload="lw(this)"><img class="car" src="cars/${m.id}.webp?v=1217b" alt=""></div><div class="name">${m.n}</div><div class="ty"><i class="${TY(m)}">${TY(m)}</i></div><div class="st" style="width:10.4cqw">${n}/${N} TASKS</div></div>`).join('');
 }
 function open_(mi){const m=M[mi];$('gimg').style.visibility=m.g===false?'hidden':'';if(m.g!==false)$('gimg').src='garage/'+m.id+'.jpg?v=1213b';$('garage').style.setProperty('--c',m.c);
   if(m.cua){const T=m.cua.filter(t=>esel().includes(t.k)),mean=(i,j)=>T.reduce((a,t)=>a+t.r[i][j],0)/T.length;
     $('cname').textContent=m.n;$('cfam').textContent=m.f;
     $('cemb').textContent=`${T.map(t=>t.n).join(' + ')} · ${T.length} of ${ntasks(esel())} tasks · preliminary, 6–7 episodes per mode`;
-    $('cstrip').innerHTML=S.map((s,i)=>`<div class="${i===si?'cur':''}">${s.n.replace('ONLINE-','')}<b>${mean(i,1).toFixed(1)}</b><i>SR ${mean(i,0).toFixed(1)}%</i></div>`).join('');
+    $('cstrip').innerHTML=S.map((s,i)=>`<div class="${i===si?'cur':''}">${s.n.replace('ONLINE-','')}<b>${mean(i,1).toFixed(2)}</b><i>SR ${mean(i,0).toFixed(2)}%</i></div>`).join('');
     st.classList.add('det');$('garage').setAttribute('aria-hidden','false');$('back').focus();return}
   $('cname').textContent=m.n;$('cfam').textContent=m.f;$('cemb').textContent=ei<0?`All ${NT} tasks · by timing mode`:`${ntasks(esel())} ${E[ei].n.toLowerCase()} tasks · by timing mode`;
-  $('cstrip').innerHTML=S.map((s,i)=>{const x=agg(m,[i]);return `<div class="${i===si?'cur':''}">${s.n.replace('ONLINE-','')}<b>${done(x)?x[1].toFixed(1):'—'}</b><i>${done(x)?'SR '+x[0].toFixed(1)+'%':!x?'not yet run':x[0]==='part'?x[1]+'/'+ntasks(esel())+' tasks':x[1]?'running '+x[1]+'%':'running'}</i></div>`}).join('');
+  $('cstrip').innerHTML=S.map((s,i)=>{const x=agg(m,[i]);return `<div class="${i===si?'cur':''}">${s.n.replace('ONLINE-','')}<b>${done(x)?x[1].toFixed(2):'—'}</b><i>${done(x)?'SR '+x[0].toFixed(2)+'%':!x?'not yet run':x[0]==='part'?x[1]+'/'+ntasks(esel())+' tasks':x[1]?'running '+x[1]+'%':'running'}</i></div>`}).join('');
   st.classList.add('det');$('garage').setAttribute('aria-hidden','false');$('back').focus()}
 const close_=()=>{st.classList.remove('det');$('garage').setAttribute('aria-hidden','true')};
 $('ses').onclick=ev=>{const b=ev.target.closest('.ses');if(b){si=+b.dataset.i;draw()}};
