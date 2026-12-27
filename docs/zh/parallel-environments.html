@@ -362,17 +362,20 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>本页目录</h2>
-      <ul><li class="lvl1"><a href="#content">并行环境</a></li><li class="lvl2"><a href="#parallel-launch">启动多路并发</a></li><li class="lvl2"><a href="#parallel-prewarm">首次运行与并发前的预热（Prewarm）</a></li><li class="lvl2"><a href="#parallel-environment-count">并发数量与硬件配置建议</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">并行环境</a></li><li class="lvl2"><a href="#parallel-launch">按任务和场景批量评测</a></li><li class="lvl2"><a href="#parallel-prewarm">首次运行与并发前的预热（Prewarm）</a></li><li class="lvl2"><a href="#parallel-environment-count">并发数量与硬件配置建议</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers >
       <h1>并行环境</h1>
 <div class="markdown guide-body">
 <p>在同一张 GPU 上并行测试时，每个终端运行一个独立的仿真进程。各进程使用相同的时间档位和不同的输出目录。正式评测默认每张 GPU 运行一个环境。</p>
-<h2 id="parallel-launch"><a aria-hidden="true" class="anchor" href="#parallel-launch">#</a>启动多路并发</h2>
-<p><a href="installation.html#download-reference-layouts">下载参考布局</a>并启动本机的 π₀.₅ 服务后，在仓库根目录运行以下命令。</p>
-<div class="codebox"><div class="codebar"><span>Bash · 实时评测</span><button class="copy" type="button">复制</button></div>
-<pre style="white-space: pre-wrap; overflow-wrap: anywhere" tabindex="0"><code style="overflow-wrap: anywhere">ruabench eval vla pi05 <span class="tok-option">--layout</span> ./layouts/panda_gripper/layouts/C-TR-<span class="tok-number">01</span>/warehouse/<span class="tok-number">0</span>.json <span class="tok-option">--mode</span> realtime <span class="tok-option">--output</span> runs/ct01-<span class="tok-number">0</span></code></pre></div>
-<p>在另一个终端运行同一条命令，将 <code>0.json</code> 换成 <code>1.json</code>，将 <code>runs/ct01-0</code> 换成 <code>runs/ct01-1</code>。</p>
+<h2 id="parallel-launch"><a aria-hidden="true" class="anchor" href="#parallel-launch">#</a>按任务和场景批量评测</h2>
+<p><a href="installation.html#download-reference-layouts">下载参考布局</a>并启动本机的 π₀.₅ 服务。将 <code>PI05_CHECKPOINT_ID</code> 设为服务当前加载的权重标识，然后在仓库根目录运行以下命令。</p>
+<div class="codebox"><div class="codebar"><span>Bash · 实时批量评测</span><button class="copy" type="button">复制</button></div>
+<pre style="white-space: pre-wrap; overflow-wrap: anywhere" tabindex="0"><code style="overflow-wrap: anywhere">ruabench eval vla pi05 <span class="tok-option">--suite</span> ./layouts \
+  <span class="tok-option">--tasks</span> C-TR-<span class="tok-number">01</span> <span class="tok-option">--scene</span> warehouse \
+  <span class="tok-option">--speeds</span> realtime <span class="tok-option">--checkpoint</span> <span class="tok-string">"$PI05_CHECKPOINT_ID"</span> \
+  <span class="tok-option">--output</span> runs/ct01</code></pre></div>
+<p>这条命令会依次评测 <code>C-TR-01</code> 在 <code>warehouse</code> 场景下的 5 个参考布局，结果保存在 <code>runs/ct01</code>。</p>
 <h2 id="parallel-prewarm"><a aria-hidden="true" class="anchor" href="#parallel-prewarm">#</a>首次运行与并发前的预热（Prewarm）</h2>
 <p>首次运行时，建议先单独运行一个回合，让 Isaac Sim 完成着色器编译。</p>
 <details class="setup-notes"><summary>预热与独立缓存设置</summary>
@@ -391,8 +394,8 @@ cp <span class="tok-option">-a</span> ~/.cache/ruabench/kit_seed/. ~/.cache/ruab
 cp <span class="tok-option">-a</span> ~/.cache/ruabench/kit_seed/. ~/.cache/ruabench/kit_1</code></pre></div>
 <p><strong>可选只读快照方式</strong>：如果不想手动复制目录，且未设置 <code>RUABENCH_KIT_CACHE</code>，也可以在自定义渲染 YAML 中填写 <code>cache_snapshot: /path/to/warmed_renderer_cache</code>（例如预热输出的 <code>renderer/runtime/cache</code> 或 <code>kit_seed/renderer</code>），并通过 <code>--rendering-config</code> 传入。每次启动会自动拷贝快照到当次运行目录，不会改动源快照。</p>
 </details>
-<details class="setup-notes"><summary>可选参数与环境变量</summary>
-<div class="table-wrap"><table class="data"><thead><tr><th>参数 / 环境变量</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td><code>--layout</code></td><td>手动指定</td><td>每次测试使用一个布局文件。</td></tr><tr><td><code>--gpu-id</code></td><td><code>0</code></td><td>两个进程可指定同一张 GPU。</td></tr><tr><td><code>RUABENCH_KIT_CACHE</code></td><td>未设置</td><td>为每个进程指定独立的 Kit 缓存目录。</td></tr><tr><td><code>--planner-cache</code></td><td>每集新建</td><td>cuRobo 规划器内核缓存目录（纯 ASCII 路径）；预热后可复用避免重复编译</td></tr><tr><td><code>--parallel-physics-threads</code></td><td>CPU 物理 8，GPU 物理 2</td><td>每个进程的 PhysX 工作线程数。</td></tr><tr><td><code>RUABENCH_TEXTURE_CACHE</code></td><td>临时目录</td><td>纹理缓存路径（不可含空格）；建议指向本地高速 SSD 或 <code>/dev/shm</code></td></tr><tr><td><code>RUABENCH_BUFFER_DIR</code></td><td><code>/dev/shm</code></td><td>帧环形缓冲目录；<code>/dev/shm</code> 可用空间不足 8 GiB 时重定向到本地高速盘</td></tr></tbody></table></div>
+<details class="setup-notes"><summary>批量评测参数与环境变量</summary>
+<div class="table-wrap"><table class="data"><thead><tr><th>参数 / 环境变量</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td><code>--suite</code></td><td>必填</td><td>包含 <code>version.json</code> 的布局目录。</td></tr><tr><td><code>--gpu</code></td><td><code>0</code></td><td>指定渲染使用的 GPU。</td></tr><tr><td><code>RUABENCH_KIT_CACHE</code></td><td>未设置</td><td>为每个进程指定独立的 Kit 缓存目录。</td></tr><tr><td><code>--planner-cache</code></td><td>每集新建</td><td>cuRobo 规划器内核缓存目录（纯 ASCII 路径）；预热后可复用避免重复编译</td></tr><tr><td><code>--cpu-threads</code></td><td><code>4</code></td><td>每个进程的 CPU 线程上限。</td></tr><tr><td><code>RUABENCH_TEXTURE_CACHE</code></td><td>临时目录</td><td>纹理缓存路径（不可含空格）；建议指向本地高速 SSD 或 <code>/dev/shm</code></td></tr><tr><td><code>RUABENCH_BUFFER_DIR</code></td><td><code>/dev/shm</code></td><td>帧环形缓冲目录；<code>/dev/shm</code> 可用空间不足 8 GiB 时重定向到本地高速盘</td></tr></tbody></table></div>
 </details>
 <h2 id="parallel-environment-count"><a aria-hidden="true" class="anchor" href="#parallel-environment-count">#</a>并发数量与硬件配置建议</h2>
 <div class="table-wrap"><table class="data"><thead><tr><th>硬件 / 负载场景</th><th>推荐并发数</th><th>配置要点</th></tr></thead><tbody><tr><td>RTX 4090（24 GB）</td><td>1–2 路 / 卡</td><td>单臂与双臂重物理任务建议从 2 路或单路起步，避免显存与渲染帧超时。</td></tr><tr><td>RTX 4090（48 GB）</td><td>最多 4 路 / 卡</td><td>单臂与多数双臂任务可稳定 4 并发；需配足每路独立缓存与物理 CPU 核。</td></tr><tr><td>双臂灵巧手 + cuRobo 规划器</td><td>降并发或拆卡</td><td>cuRobo 会与相机渲染争抢同卡算力，建议用 <code>--device-config</code> 将 <code>model</code> 拆到另一张 GPU（见<a href="configuration.html#offline-and-realtime-settings">设备拆分配置</a>）。</td></tr></tbody></table></div>
