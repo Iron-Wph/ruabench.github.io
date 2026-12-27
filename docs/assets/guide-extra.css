@@ -96,10 +96,3 @@ html[lang="zh-Hans"] {
 .guide-body table.data.centered th,
 .guide-body table.data.centered td { text-align: center; vertical-align: middle; }
 .guide-body table.data.centered tbody th { white-space: nowrap; }
-
-.guide-body .prompt-text pre {
-  max-height: 23rem;
-  white-space: pre-wrap;
-  font: .96rem/1.65 var(--body);
-}
-.guide-body .prompt-text pre code { overflow-wrap: anywhere; }
