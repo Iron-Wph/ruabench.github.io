@@ -59,6 +59,9 @@
             <a href="policy-integration.html" >Policy Integration</a>
           </li>
           <li>
+            <a href="interactive-console.html" >Simulation Console</a>
+          </li>
+          <li>
             <a href="configuration.html" aria-current="page">Configurations</a>
           </li>
           <li>
@@ -359,12 +362,12 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>On this page</h2>
-      <ul><li class="lvl1"><a href="#content">Configurations</a></li><li class="lvl2"><a href="#configuration-how-settings-combine">How Settings Combine</a></li><li class="lvl2"><a href="#configuration-inspect-a-resolved-configuration">Inspect a Resolved Configuration</a></li><li class="lvl2"><a href="#offline-and-realtime-settings">Rendering, Physics, and Device Settings</a></li><li class="lvl2"><a href="#configuration-choose-the-embodiment">Choose the Embodiment</a></li><li class="lvl2"><a href="#configuration-use-a-frozen-layout">Use a Frozen Layout</a></li><li class="lvl2"><a href="#cli-reference">CLI Reference</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">Configurations</a></li><li class="lvl2"><a href="#configuration-how-settings-combine">How Settings Combine</a></li><li class="lvl2"><a href="#configuration-inspect-a-resolved-configuration">Inspect a Resolved Configuration</a></li><li class="lvl2"><a href="#camera-yaml">Camera views and depth</a></li><li class="lvl2"><a href="#robot-yaml">Robot layout, model and joints</a></li><li class="lvl2"><a href="#render-yaml">Rendering and contact shadows</a></li><li class="lvl2"><a href="#save-settings">Save settings for reproduction</a></li><li class="lvl2"><a href="#offline-and-realtime-settings">Rendering, Physics, and Device Settings</a></li><li class="lvl2"><a href="#configuration-choose-the-embodiment">Choose the Embodiment</a></li><li class="lvl2"><a href="#configuration-use-a-frozen-layout">Use a Frozen Layout</a></li><li class="lvl2"><a href="#cli-reference">CLI Reference</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers class="guide-page">
       <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">Docs · Usage</span></div><article class="markdown guide-body"><h1>Configurations</h1>
 <p class="lead">Inspect how YAML layers merge, configure rendering and GPU placement, and look up CLI flags for single episodes and full suites.</p>
-<nav aria-label="Quick links" class="guide-jump"><a href="#offline-and-realtime-settings">Rendering &amp; devices ↓</a><a href="#cli-reference">CLI reference ↓</a><a href="policy-integration.html#embodiment-contracts">Embodiment contracts →</a></nav>
+<nav aria-label="Quick links" class="guide-jump"><a href="#camera-yaml">Camera ↓</a><a href="#robot-yaml">Robot ↓</a><a href="#render-yaml">Rendering ↓</a><a href="#offline-and-realtime-settings">Rendering &amp; devices ↓</a><a href="#cli-reference">CLI reference ↓</a><a href="policy-integration.html#embodiment-contracts">Embodiment contracts →</a></nav>
 <h2 id="configuration-how-settings-combine"><a aria-hidden="true" class="anchor" href="#configuration-how-settings-combine">#</a>How Settings Combine</h2>
 <p>RUABench loads base YAML files, merges task defaults and overrides, applies any named variant, and finally applies explicit CLI flags. Later layers override earlier values; mappings merge recursively and lists are replaced.</p>
 <div class="table-wrap"><table class="data"><thead><tr><th scope="col">Layer</th><th scope="col">Location or selector</th></tr></thead><tbody>
@@ -374,14 +377,64 @@
 <tr><td>Runtime flags</td><td>For example, <code>--robot-config</code> or <code>--difficulty</code></td></tr>
 </tbody></table></div>
 <h2 id="configuration-inspect-a-resolved-configuration"><a aria-hidden="true" class="anchor" href="#configuration-inspect-a-resolved-configuration">#</a>Inspect a Resolved Configuration</h2>
-<p>From the repository root, with <a href="installation.html#installation-download-the-assets">scene assets available</a>, inspect the merged configuration for <code>W-U08-DEX</code> (FR3 + Sharpa). The command prints JSON without starting Isaac Sim.</p>
-<div class="codebox"><div class="codebar"><span>Bash · inspect resolved JSON</span><button class="copy" type="button">Copy</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--check-config</span></code></pre></div>
+<p>After <a href="installation.html#installation-download-the-assets">installing the scene assets</a>, run these commands from the repository root. The first prints the default configuration for <code>W-U08-DEX</code> and the second prints it with depth images enabled, both as JSON without starting the simulator.</p>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button">Copy</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--check-config</span>
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--camera</span> <span class="tok-option">--depth</span> <span class="tok-option">--check-config</span></code></pre></div>
+<h2 id="camera-yaml"><a aria-hidden="true" class="anchor" href="#camera-yaml">#</a>Camera views and depth</h2>
+<p>The table lists the camera defaults in <code>ruabench/configs/cameras/standard.yaml</code>.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Parameter</th><th scope="col">What to check</th></tr></thead><tbody>
+<tr><th scope="row"><code>enabled</code>, <code>depth</code></th><td data-label="What to check">Cameras default to on and depth to off. Depth measures distance along the optical axis in metres.</td></tr>
+<tr><th scope="row"><code>width</code>, <code>height</code>, <code>frequency_hz</code></th><td data-label="What to check">Default size is 640 × 480 pixels at a target of 20 Hz. Check the input size your policy accepts before resizing.</td></tr>
+<tr><th scope="row"><code>position_m</code>, <code>target_m</code>, <code>up_vector</code></th><td data-label="What to check">Main camera position and look-at point use metres. The up vector controls image roll.</td></tr>
+<tr><th scope="row"><code>vertical_fov_degrees</code></th><td data-label="What to check">Defaults are 42° for the main view and 110° for the wrist. A wider view shows more table and makes the stamp look smaller.</td></tr>
+<tr><th scope="row"><code>wrist.parent_frame</code>, <code>wrist.position_m</code>, <code>wrist.orientation_wxyz</code></th><td data-label="What to check">These fields specify the mounting link, the camera position in that link’s coordinate frame (x, y, z in metres) and its orientation as a quaternion in w, x, y, z order.</td></tr></tbody></table></div>
+<p>When <code>--camera-config</code> specifies a camera configuration file, RUABench skips the automatic loading of the robot-specific wrist camera settings. The <code>wrist</code> section below preserves the position and orientation of the FR3 wrist camera.</p>
+<div class="codebox"><div class="codebar"><span>camera.yaml</span><button class="copy" type="button">Copy</button></div><pre tabindex="0"><code>vertical_fov_degrees: <span class="tok-number">55.0</span>
+wrist:
+  parent_frame: fr3_link7
+  position_m: [<span class="tok-option">-0</span>.<span class="tok-number">04914392010181657</span>, <span class="tok-number">0.04914392010181658</span>, <span class="tok-number">0.182</span>]
+  orientation_wxyz: [<span class="tok-number">0.7687142369587255</span>, <span class="tok-number">0.5124761579724839</span>, <span class="tok-number">0.2122745750250593</span>, <span class="tok-number">0.31841186253758946</span>]</code></pre></div>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button">Copy</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--camera-config</span> camera.yaml <span class="tok-option">--check-config</span></code></pre></div>
+<p>For another robot, open its model YAML and follow the <code>wrist_camera</code> path. Copy the <code>wrist</code> settings from that file. This example uses <code>ruabench/configs/cameras/fr3_sharpa_wrist.yaml</code>.</p>
+<h2 id="robot-yaml"><a aria-hidden="true" class="anchor" href="#robot-yaml">#</a>Robot layout, model and joints</h2>
+<p>Follow <code>defaults.robot</code> in the task’s <code>task.yaml</code> to the layout. The complete layout below ships with the repository.</p>
+<div class="codebox"><div class="codebar"><span>ruabench/configs/robots/fr3_sharpa.yaml</span><button class="copy" type="button">Copy</button></div><pre tabindex="0"><code>joint_control_hz: <span class="tok-number">200</span>
+motion:
+  device: <span class="tok-command">null</span>
+arms:
+  panda:
+    model: models/fr3_sharpa.yaml
+    position_m: [<span class="tok-option">-0</span>.<span class="tok-number">56</span>, <span class="tok-number">0.0</span>, <span class="tok-number">0.852</span>]
+    orientation_wxyz: [<span class="tok-number">1.0</span>, <span class="tok-number">0.0</span>, <span class="tok-number">0.0</span>, <span class="tok-number">0.0</span>]</code></pre></div>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button">Copy</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--robot-config</span> ruabench/configs/robots/fr3_sharpa.yaml <span class="tok-option">--check-config</span></code></pre></div>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Parameter</th><th scope="col">What to check</th></tr></thead><tbody>
+<tr><th scope="row"><code>joint_control_hz</code></th><td data-label="What to check">The 200 Hz joint controller runs independently of the 20 Hz camera target.</td></tr>
+<tr><th scope="row"><code>arms.panda.model</code></th><td data-label="What to check">Here <code>panda</code> identifies the arm. The model path resolves relative to the layout and selects FR3 with a Sharpa hand.</td></tr>
+<tr><th scope="row"><code>position_m</code>, <code>orientation_wxyz</code></th><td data-label="What to check">Base position in metres and rotation quaternion. In <code>robots/arx5_dual.yaml</code>, check the separate <code>left</code> and <code>right</code> poses.</td></tr></tbody></table></div>
+<p>Where replacement is allowed, supply a complete layout. Missing arms are not inherited. Check <code>tool_frame</code>, the wrist mount and joint order in <code>robots/models/fr3_sharpa.yaml</code>. This model has 7 arm joints and 22 hand joints. Check the embodiment contract for the policy action format.</p>
+<h2 id="render-yaml"><a aria-hidden="true" class="anchor" href="#render-yaml">#</a>Rendering and contact shadows</h2>
+<p>Select real-time timing with <code>--mode realtime</code>. This task selects <code>rendering/realtime_single.yaml</code> through <code>defaults.realtime_rendering</code>. Save this override as <code>render.yaml</code> to disable only ambient occlusion (AO).</p>
+<div class="codebox"><div class="codebar"><span>render.yaml</span><button class="copy" type="button">Copy</button></div><pre tabindex="0"><code>settings:
+  enable_ambient_occlusion: <span class="tok-command">false</span></code></pre></div>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button">Copy</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--mode</span> realtime <span class="tok-option">--check-config</span>
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--mode</span> realtime <span class="tok-option">--rendering-config</span> render.yaml <span class="tok-option">--check-config</span></code></pre></div>
+<p>Compare <code>settings</code> in both outputs. AO should change from <code>true</code> to <code>false</code> while DLSS stays active. During evaluation, keep seed, viewpoint and resolution fixed to compare shadows between fingers and the real-time factor.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Parameter</th><th scope="col">What to check</th></tr></thead><tbody>
+<tr><th scope="row"><code>antialiasing_mode</code></th><td data-label="What to check">Compare fine edges under offline DLAA and real-time DLSS.</td></tr>
+<tr><th scope="row"><code>samples_per_pixel</code>, <code>enable_dl_denoiser</code></th><td data-label="What to check">Real-time presets use one sample per pixel with denoising enabled. Check for noise and lost detail.</td></tr>
+<tr><th scope="row"><code>enable_ambient_occlusion</code></th><td data-label="What to check">Controls shading in crevices and near contact points.</td></tr>
+<tr><th scope="row"><code>enable_reflections</code>, <code>enable_global_illumination</code></th><td data-label="What to check">Control reflections and indirect lighting respectively. Real-time presets disable both.</td></tr></tbody></table></div>
+<h2 id="save-settings"><a aria-hidden="true" class="anchor" href="#save-settings">#</a>Save settings for reproduction</h2>
+<p>Save the configuration for <code>W-U08-DEX</code> with depth enabled to a new directory.</p>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--camera</span> <span class="tok-option">--depth</span> <span class="tok-option">--resolve-only</span> <span class="tok-option">--output</span> runs/stamp-depth-config</code></pre></div>
+<p>Check camera views, resolution, depth, embodiment and rendering settings in resolved.yaml. Record the image inputs and action format your policy uses. Rendering can change shadows and details visible to the model.</p>
 <h2 id="offline-and-realtime-settings"><a aria-hidden="true" class="anchor" href="#offline-and-realtime-settings">#</a>Rendering, Physics, and Device Settings</h2>
 <p>See <a href="evaluation-protocol.html#evaluation-protocol-match-the-trial-conditions">Protocol &amp; Timing</a> for the four timing tiers and online thresholds. Online runs automatically switch from the offline quality preset to a performance rendering preset, and benefit from switching the policy endpoint from <code>http://</code> to <code>ws://127.0.0.1:&lt;port&gt;</code> on the same port to send raw binary images without PNG/base64 overhead.</p>
 <div class="table-wrap"><table aria-label="Default rendering presets" class="data"><thead><tr><th scope="col">Mode and task family</th><th scope="col">Default rendering YAML</th><th scope="col">Key settings</th></tr></thead><tbody>
-<tr><td>Offline (all tasks)</td><td><code>ruabench/configs/rendering/offline.yaml</code></td><td>Quality mode: DLAA with reflections, global illumination, and translucency enabled.</td></tr>
+<tr><td>Offline</td><td><code>ruabench/configs/rendering/offline.yaml</code></td><td>The offline preset uses DLAA and enables reflections, global illumination and translucency by default. Some tasks, including <code>W-U08-DEX</code>, disable translucency.</td></tr>
 <tr><td>Real-time · single-arm (42 gripper, 8 dexterous hand)</td><td><code>ruabench/configs/rendering/realtime_single.yaml</code></td><td>Performance mode: DLSS, 1 spp, denoiser, reflections and GI off, <strong>ambient occlusion (AO) on</strong>.</td></tr>
-<tr><td>Real-time · dual-arm gripper (18 tasks)</td><td><code>ruabench/configs/rendering/realtime_bimanual.yaml</code></td><td>Performance mode: DLSS, 1 spp, denoiser, reflections and GI off, <strong>AO off</strong> to keep three 20 Hz cameras on budget.</td></tr>
+<tr><td>Real-time · dual-arm gripper (18 tasks)</td><td><code>ruabench/configs/rendering/realtime_bimanual.yaml</code></td><td>Performance mode: DLSS, 1 spp, denoiser, reflections and GI off, <strong>AO off</strong> to reduce the rendering cost of three camera views.</td></tr>
 <tr><td>Real-time · dual-arm dexterous (5 tasks)</td><td><code>ruabench/configs/rendering/realtime_bimanual_sharpa.yaml</code></td><td>Performance mode: DLSS, 1 spp, denoiser, reflections and GI off, <strong>AO on</strong> to preserve finger-contact shadows.</td></tr>
 </tbody></table></div>
 <p>Use <code>--check-config</code> to inspect the merged real-time config, or copy a preset YAML and pass it via <code>--rendering-config</code>:</p>
@@ -464,7 +517,7 @@
 <p class="guide-links">Argument definitions · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/runner/arguments.py" rel="noopener noreferrer" target="_blank">run ↗</a> · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/runner/evaluation/launcher.py" rel="noopener noreferrer" target="_blank">eval ↗</a> · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/runner/evaluation/run/batch.py" rel="noopener noreferrer" target="_blank">suite ↗</a> · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/runner/evaluation/report/summary.py" rel="noopener noreferrer" target="_blank">metrics ↗</a></p>
 </article>
       <nav class="pagination">
-<a href="policy-integration.html" rel="prev"><span>‹ Prev</span><strong>Policy Integration</strong></a><a href="evaluation-protocol.html" rel="next"><span>Next ›</span><strong>Evaluation</strong></a>      </nav>
+<a href="interactive-console.html" rel="prev"><span>‹ Prev</span><strong>Simulation Console</strong></a><a href="evaluation-protocol.html" rel="next"><span>Next ›</span><strong>Evaluation</strong></a>      </nav>
     </main>
   </div>
 </div>

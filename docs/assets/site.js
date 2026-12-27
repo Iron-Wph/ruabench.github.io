@@ -69,7 +69,7 @@
   var lb = document.querySelector('.lightbox');
   var zoom = lb.querySelector('.lightbox-zoom');
   document.addEventListener('click', function (ev) {
-    var trigger = ev.target.closest('a[aria-haspopup="dialog"][href$=".png"], figure.wide img');
+    var trigger = ev.target.closest('a[aria-haspopup="dialog"][href$=".png"], a[aria-haspopup="dialog"][href*=".png?"], figure.wide img');
     if (!trigger || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
     ev.preventDefault();
     var figure = trigger.closest('figure');

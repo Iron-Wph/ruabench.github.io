@@ -59,6 +59,9 @@
             <a href="policy-integration.html" >Policy Integration</a>
           </li>
           <li>
+            <a href="interactive-console.html" >Simulation Console</a>
+          </li>
+          <li>
             <a href="configuration.html" >Configurations</a>
           </li>
           <li>
@@ -397,7 +400,7 @@
 LAYOUT=runs/capture/eval_layout.json
 <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--steps</span> <span class="tok-number">5</span> <span class="tok-option">--output</span> runs/replay</code></pre></div>
 <p>Check that <code>runs/capture/result.json</code> reports <code>outcome</code> as <code>layout_captured</code>, that <code>runs/replay/result.json</code> has <code>valid</code> set to <code>true</code> and that both reports have the same <code>layout_id</code>. For an initial state mismatch, inspect <code>runs/replay/differences.json</code>. This check runs only five physics steps. An unfinished task can report <code>outcome</code> as <code>failure</code> even when the layout checks pass. Use <code>--suite DIR</code> for a local suite directory with an existing manifest.</p>
-<p>To compare timing tiers from the exact same initial state, pass a saved <code>eval_layout.json</code> with <code>--layout</code> and use <code>ws://</code> for online tiers:</p>
+<p>If using a saved layout or a public reference layout, participating teams can pass <code>eval_layout.json</code> with <code>--layout</code> for single-episode checks so every tier starts from the same initial state. Use <code>ws://</code> for online tiers:</p>
 <div class="codebox"><div class="codebar"><span>Bash · Optional offline vs. online comparison on one layout</span><button class="copy" type="button">Copy</button></div>
 <pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
   <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--difficulty</span> offline \
@@ -441,7 +444,6 @@ LAYOUT=runs/capture/eval_layout.json
                 ├── result.json
                 └── episodes/&lt;episode-id&gt;/
                     └── episode_metrics.json</code></pre></div>
-<p>Once your suite finishes, see <a href="submission.html">RUABench Submission</a> for the coverage checklist and leaderboard submission package.</p>
 </article>
       <nav class="pagination">
 <a href="configuration.html" rel="prev"><span>‹ Prev</span><strong>Configurations</strong></a><a href="submission.html" rel="next"><span>Next ›</span><strong>RUABench Submission</strong></a>      </nav>

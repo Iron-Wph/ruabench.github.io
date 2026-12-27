@@ -59,6 +59,9 @@
             <a href="policy-integration.html" >策略接入</a>
           </li>
           <li>
+            <a href="interactive-console.html" >仿真操控台</a>
+          </li>
+          <li>
             <a href="configuration.html" >配置</a>
           </li>
           <li>
@@ -362,19 +365,20 @@
       <ul><li class="lvl1"><a href="#content">使用指南概览</a></li><li class="lvl2"><a href="#start">开始使用</a></li><li class="lvl2"><a href="#guides">指南目录</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers class="guide-page">
-      <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">文档 · 使用指南</span></div><article class="markdown guide-body"><h1>使用指南概览</h1><p class="lead">按顺序完成环境安装、策略接入与套件评测，最后整理核验材料提交榜单。</p>
+      <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">文档 · 使用指南</span></div><article class="markdown guide-body"><h1>使用指南概览</h1><p class="lead">按顺序完成环境安装、策略接入与模型评测，最后整理自测结果并申请官方评测。</p>
 <section id="documentation"><h2 id="start"><a aria-hidden="true" class="anchor" href="#start">#</a>开始使用</h2>
 <ol>
 <li><strong>安装与下载。</strong> <a href="installation.html#installation-simulator">一键安装 Isaac Sim 和 Isaac Lab</a>，确认 C++ 扩展可用并<a href="installation.html#installation-download-the-assets">下载场景资产</a>。</li>
 <li><strong>策略接入。</strong> 选择内置适配器（或按 <code>--spec</code> 注册自定义策略），核对<a href="policy-integration.html#embodiment-contracts">本体接口规范</a>并完成<a href="policy-integration.html#policy-mock">策略服务连接检查</a>。</li>
-<li><strong>模型评测与榜单提交。</strong> 先运行<a href="evaluation-protocol.html#quick-evaluation">单集快速验证</a>，再用<a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">完整套件评测</a>比较四种时间模式，核对覆盖率后按<a href="submission.html">榜单提交</a>清单递交结果。</li>
+<li><strong>模型评测与榜单提交。</strong> 先运行<a href="evaluation-protocol.html#quick-evaluation">单次轨迹快速验证</a>，再使用<a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">完整套件评测</a>（或参考布局）完成自测，最后由参评团队按<a href="submission.html#submission-checklist">榜单提交</a>清单整理自测结果和复现步骤，<a href="https://ruabench.github.io/eval/">申请官方评测</a>。</li>
 </ol>
 <h2 id="guides"><a aria-hidden="true" class="anchor" href="#guides">#</a>指南目录</h2><div class="table-wrap"><table aria-label="指南 主要内容" class="data"><thead><tr><th scope="col">指南</th><th scope="col">主要内容</th></tr></thead><tbody>
 <tr><th scope="row"><a href="installation.html">安装与下载</a></th><td>一键安装仿真环境，检查 C++ 扩展并下载场景资产。</td></tr>
 <tr><th scope="row"><a href="policy-integration.html">策略接入</a></th><td>启动基线策略服务、注册自定义策略，并核对<a href="policy-integration.html#embodiment-contracts">动作维数与相机视角</a>。</td></tr>
+<tr><th scope="row"><a href="interactive-console.html">仿真操控台</a></th><td>为 Skydive 这类 CUA 模型配置测试，或亲自用键鼠体验单臂与双臂操控。</td></tr>
 <tr><th scope="row"><a href="configuration.html">配置</a></th><td>查看配置覆盖规则、实时渲染与设备参数及<a href="configuration.html#cli-reference">命令行参数速查</a>。</td></tr>
 <tr><th scope="row"><a href="evaluation-protocol.html">模型评测</a></th><td>了解四档计时协议与评分指标，执行单集快速验证和完整套件评测。</td></tr>
-<tr><th scope="row"><a href="submission.html">榜单提交</a></th><td>核对试验覆盖率，按清单整理材料并提交至公开榜单。</td></tr>
+<tr><th scope="row"><a href="submission.html">榜单提交</a></th><td>核对提交材料，了解官方评测申请流程和隐私保护措施。</td></tr>
 <tr><th scope="row"><a href="common-issues.html">常见问题</a></th><td>排查<a href="installation-issues.html">安装与资产问题</a>或<a href="evaluation-issues.html">策略与时序问题</a>。</td></tr>
 <tr><th scope="row"><a href="simulation.html">任务目录</a></th><td>查看 73 项动态任务配置及演示录像。</td></tr>
 <tr><th scope="row"><a href="https://ruabench.github.io/leaderboard/" rel="noopener noreferrer" target="_blank">榜单 ↗</a></th><td>按本体赛道和时间档位对比各策略结果。</td></tr>

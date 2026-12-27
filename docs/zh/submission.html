@@ -59,6 +59,9 @@
             <a href="policy-integration.html" >策略接入</a>
           </li>
           <li>
+            <a href="interactive-console.html" >仿真操控台</a>
+          </li>
+          <li>
             <a href="configuration.html" >配置</a>
           </li>
           <li>
@@ -359,25 +362,33 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>本页目录</h2>
-      <ul><li class="lvl1"><a href="#content">榜单提交</a></li><li class="lvl2"><a href="#submission-checklist">提交前核对</a></li><li class="lvl2"><a href="#submission-materials">提交材料清单</a></li><li class="lvl2"><a href="#submission-process">提交流程</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">榜单提交</a></li><li class="lvl2"><a href="#submission-checklist">提交自测结果和复现步骤</a></li><li class="lvl2"><a href="#submission-materials">提交材料清单</a></li><li class="lvl2"><a href="#submission-process">在网站填写评测申请表</a></li><li class="lvl2"><a href="#submission-privacy">代码、权重与隐私保护</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers class="guide-page">
       <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">文档 · 使用指南</span></div><article class="markdown guide-body"><h1>榜单提交</h1>
-<p class="lead">完成固定套件评测并核对试验覆盖率后，按以下清单整理材料并提交至公开榜单。</p>
-<h2 id="submission-checklist"><a aria-hidden="true" class="anchor" href="#submission-checklist">#</a>提交前核对</h2>
-<ul>
-<li><strong>同赛道、同档位评测。</strong> 确认评测本体赛道（<code>panda_gripper</code>、<code>fr3_sharpa</code>、<code>dual_arx5_gripper</code> 或 <code>dual_arx5_sharpa</code>）与时间档位（<code>offline</code>、<code>low</code>、<code>medium</code>、<code>realtime</code>）清晰标注，横向对比限定在同一赛道与档位内。</li>
-<li><strong>覆盖率完整无缺失。</strong> 检查各已测档位 <code>&lt;tier&gt;/summary.json</code> 中的统计字段，确保有效试验数（<code>Valid</code>）与计划总数一致，且 <code>scope.missing == 0</code>、<code>scope.incomplete == 0</code>。</li>
-<li><strong>使用真实训练权重。</strong> 确认评测连接的是真实模型权重服务，而非 <code>--backend mock</code> 模拟服务。</li>
-</ul>
+<p class="lead"><strong>参考布局即将开放</strong>，RUABench 会陆续公开更多参考布局。最终排行榜成绩由<strong>非公开布局上的官方评测</strong>决定。</p>
+<h2 id="submission-checklist"><a aria-hidden="true" class="anchor" href="#submission-checklist">#</a>提交自测结果和复现步骤</h2>
+<p>参评团队请按<a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">模型评测</a>中的步骤完成自测，并附上依赖安装步骤、模型启动命令和评测命令。RUABench 团队会按这些步骤运行模型，并将正式成绩发布到<a href="https://ruabench.github.io/leaderboard/">排行榜</a>。</p>
 <h2 id="submission-materials"><a aria-hidden="true" class="anchor" href="#submission-materials">#</a>提交材料清单</h2>
 <ol>
-<li><strong>模型与运行信息。</strong> 说明模型或策略名称、适配器类型、权重标识（<code>checkpoint</code>）、本体赛道以及参与评测的时间档位。</li>
-<li><strong>汇总表格与统计文件。</strong> 提供套件根目录生成的 <code>summary_table.md</code>、<code>summary_table.csv</code>，以及每个已测时间档完整的 <code>&lt;tier&gt;/summary.json</code>。</li>
-<li><strong>单试验核验记录。</strong> 保留各试验的 <code>completed.json</code>、<code>result.json</code>、<code>episode_metrics.json</code>，以及 <code>review.mp4</code> 和 <code>wrist.mp4</code> 录像文件供复核。</li>
+<li><strong>模型与运行信息。</strong> 参评团队可按本体赛道申请评测，所选本体赛道必须完整评测全部 4 个时间模式<strong>（<code>offline</code>、<code>low</code>、<code>medium</code>、<code>realtime</code>）</strong>。材料中需说明模型或策略名称、适配器类型、权重标识（<code>checkpoint</code>）及所选本体赛道。
+<p>每次提交中，<strong>同一机器人本体的所有任务和四种时间模式必须使用同一套策略系统</strong>：模型权重、智能体框架（harness）、提示词生成规则、记忆库（memory）、工具和技能库须在正式评测前固定，不得按任务或时间模式切换。</p>
+<p><strong>单臂夹爪赛道的 10 项组合任务</strong>仅用于评测，<strong>智能体（Agent）</strong>与<strong>端到端策略（VLA、WAM、RL 等）</strong>均须遵守以下要求：仅可使用其余 32 项单臂原子任务来训练模型，或积累通用记忆与原子技能；<strong>不得</strong>使用这 10 项组合任务的数据或交互记录训练、微调模型权重，也<strong>不得</strong>针对这 10 项任务单独编写任务说明、提示词、记忆条目、专用技能（task-specific skill）或硬编码流程（模型仅可读取环境公开返回的任务指令与描述，并在评测过程中自行推理和拆解步骤）。</p>
+</li>
+<li><strong>复现步骤与命令。</strong> 参评团队需提供依赖安装步骤、模型服务启动命令和评测命令（含所用套件或布局来源）。</li>
+<li><strong>自测结果与核验记录。</strong> 参评团队需保留套件根目录生成的 <code>summary_table.md</code>、<code>summary_table.csv</code>、各档 <code>&lt;tier&gt;/summary.json</code> 与 <code>completed.json</code>，以及各实验的 <code>result.json</code>、<code>episode_metrics.json</code> 和 <code>review.mp4</code>、<code>wrist.mp4</code> 录像文件供复核（若仅在单个布局上自测，可提供单次实验的结果与录像）。</li>
 </ol>
-<h2 id="submission-process"><a aria-hidden="true" class="anchor" href="#submission-process">#</a>提交流程</h2>
-<p>请在 <a href="https://github.com/RLinf/RUABench/issues" rel="noopener noreferrer" target="_blank">GitHub Issues</a> 新建提交申请，附上评测汇总表与核验材料包的访问链接。复核通过后，结果将收录至 <a href="https://ruabench.github.io/leaderboard/" rel="noopener noreferrer" target="_blank">RUABench 公开榜单</a>。</p>
+<h2 id="submission-process"><a aria-hidden="true" class="anchor" href="#submission-process">#</a>在网站填写评测申请表</h2>
+<p>参评团队可在<a href="https://ruabench.github.io/eval/">官方评测申请表</a>中填写以下信息。</p>
+<ol>
+<li>选择模型接入方式，例如模型 API、策略服务或模型权重。</li>
+<li>填写团队、机构、模型名称、邮箱、策略类型和机器人本体，并选择首选联系方式。</li>
+<li>阅读并确认评测协议后提交申请。RUABench 团队会通过参评团队选择的渠道（如邮箱）联系确认评测所需的接入方式。</li>
+</ol>
+<h2 id="submission-privacy"><a aria-hidden="true" class="anchor" href="#submission-privacy">#</a>代码、权重与隐私保护</h2>
+<p>代码和权重是否开源由参评团队决定，申请官方评测无需公开源码或权重。为保证各时间档位评测的可复现性与推理时延测量准确，参评团队需在正式评测时向 RUABench 团队提供可复现的运行代码及必要的模型权重（或在约定范围内提供私有部署环境与模型接口）。</p>
+<p>RUABench 团队会严格保护参评团队的隐私，仅在双方约定的权限和评测范围内使用私有材料。公开榜单仅展示正式成绩和双方确认可公开的模型信息；未经参评团队授权，RUABench 团队不会公开或分发任何私有代码、权重或凭证。</p>
+<p>参评团队请通过网站表单申请评测，并通过邮箱或与团队约定的渠道提供私有代码、权重和凭证。</p>
 </article>
       <nav class="pagination">
 <a href="evaluation-protocol.html" rel="prev"><span>‹ 上一页</span><strong>模型评测</strong></a><a href="common-issues.html" rel="next"><span>下一页 ›</span><strong>常见问题概览</strong></a>      </nav>
