@@ -407,8 +407,8 @@ chmod <span class="tok-number">600</span> <span class="tok-string">"$HOME/.confi
 <h2 id="prompts"><a aria-hidden="true" class="anchor" href="#prompts">#</a>Skydive 提示词</h2>
 <p>启动操控台无需提示词。以下两种方式任选其一。</p>
 <h3 id="automatic"><a aria-hidden="true" class="anchor" href="#automatic">#</a>自动测试</h3>
-<p>在回合开始前，把下面的提示词和任务 ID、布局种子、时间档位一起发给能使用终端、浏览器和 Skydive 的模型。它会启动回合，把任务交给 Skydive 并收集结果。</p>
-<div class="codebox prompt-text"><div class="codebar"><span>发给负责自动测试的模型</span><button aria-label="复制给自动测试模型的启动提示词" class="copy" type="button">复制</button></div>
+<p>在回合开始前，将下面的提示词连同任务 ID、布局种子和时间档位发给 Codex，让它启动回合、把任务交给 Skydive 并收集评测结果。</p>
+<div class="codebox prompt-text"><div class="codebar"><span>发给 Codex</span><button aria-label="复制给 Codex 的启动提示词" class="copy" type="button">复制</button></div>
 <pre tabindex="0"><code>请用 Skydive 在 RUABench 中测一轮。你负责启动、交接、观察和归档。机械臂的所有动作都交给 Skydive，不能代操或补充解题步骤。
 
 1. 在操作电脑上进入仓库的 scripts/skydive。按我的要求核对任务完整 ID、种子、档位、触觉设置和录屏要求。运行 python3 start.py --show-config 核对服务器和本机端口。缺少配置或权限时说明缺项。不得关闭 SSH 主机校验，密码和私钥不要写进提示词。

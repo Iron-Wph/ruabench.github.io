@@ -407,8 +407,8 @@ chmod <span class="tok-number">600</span> <span class="tok-string">"$HOME/.confi
 <h2 id="prompts"><a aria-hidden="true" class="anchor" href="#prompts">#</a>Skydive prompts</h2>
 <p>No prompt is needed to launch the console. Choose one of the two workflows below.</p>
 <h3 id="automatic"><a aria-hidden="true" class="anchor" href="#automatic">#</a>Automate the test</h3>
-<p>Before the episode starts, send the prompt below along with the task ID, layout seed and timing mode to a model that can use the terminal, browser and Skydive. It will start the episode, hand control to Skydive and collect the results.</p>
-<div class="codebox prompt-text"><div class="codebar"><span>Send to the model running the test</span><button aria-label="Copy the setup prompt for the model running the test" class="copy" type="button">Copy</button></div>
+<p>Before the episode starts, send Codex the prompt below along with the task ID, layout seed and timing mode. The prompt asks Codex to start the episode, hand control to Skydive and collect the results.</p>
+<div class="codebox prompt-text"><div class="codebar"><span>Send to Codex</span><button aria-label="Copy the setup prompt for Codex" class="copy" type="button">Copy</button></div>
 <pre tabindex="0"><code>Run one RUABench trial with Skydive. Handle setup, handoff, monitoring and results. Leave all robot actions to Skydive. Do not give it a solution or take over the controls.
 
 1. On the workstation, open scripts/skydive in the repository. Check my full task ID, seed, timing mode, tactile setting and recording request. Run python3 start.py --show-config to confirm the host, remote profile and local port. Report any missing settings or permissions. Keep SSH host verification enabled. Never include passwords or private keys in prompts.
