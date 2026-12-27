@@ -362,7 +362,7 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>本页目录</h2>
-      <ul><li class="lvl1"><a href="#content">仿真操控台</a></li><li class="lvl2"><a href="#install">环境安装</a></li><li class="lvl2"><a href="#connect">配置</a></li><li class="lvl3"><a href="#connect-host">仿真机</a></li><li class="lvl3"><a href="#connect-client">远程操控端</a></li><li class="lvl2"><a href="#start">启动操控台</a></li><li class="lvl2"><a href="#prompts">Skydive 提示词</a></li><li class="lvl3"><a href="#manual">自己启动回合</a></li><li class="lvl3"><a href="#automatic">自动测试</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">仿真操控台</a></li><li class="lvl2"><a href="#install">环境安装</a></li><li class="lvl2"><a href="#connect">配置</a></li><li class="lvl3"><a href="#connect-host">仿真机</a></li><li class="lvl3"><a href="#connect-client">远程操控端</a></li><li class="lvl2"><a href="#start">启动操控台</a></li><li class="lvl2"><a href="#prompts">Skydive 提示词</a></li><li class="lvl3"><a href="#automatic">自动测试</a></li><li class="lvl3"><a href="#manual">自己启动回合</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers class="guide-page">
       <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">文档 · 使用指南</span></div>
@@ -406,16 +406,6 @@ chmod <span class="tok-number">600</span> <span class="tok-string">"$HOME/.confi
 <p>启动后会自动打开浏览器，默认地址为 <code>http://127.0.0.1:8765/</code>。请保持终端运行。</p>
 <h2 id="prompts"><a aria-hidden="true" class="anchor" href="#prompts">#</a>Skydive 提示词</h2>
 <p>启动操控台无需提示词。以下两种方式任选其一。</p>
-<h3 id="manual"><a aria-hidden="true" class="anchor" href="#manual">#</a>自己启动回合</h3>
-<p>点击顶栏的时间档位，选择任务，再点击<strong>启动新回合</strong>。等全局相机和腕部相机都有画面后，在 Skydive 中选中操控台窗口，把下面的提示词发给 Skydive。</p>
-<div class="codebox prompt-text"><div class="codebar"><span>发给 Skydive</span><button aria-label="复制给 Skydive 的任务提示词" class="copy" type="button">复制</button></div>
-<pre tabindex="0"><code>请操作当前打开的 RUABench 仿真操控台，完成本回合的任务。以页面顶部的任务原文为准。若文字显示不全，点“任务信息”查看完整目标后关闭弹窗。核对任务和回合编号，如与给定信息不符就停止。
-
-观察全局和腕部画面以及实测位姿。实时模式持续计时，请立即操作，不用先复述计划。逐步模式会在指令之间停表。
-点任务标题聚焦。键控关闭时按 K 开启。需要查键位时按 /，看完后关闭键位表。每次短按一个键，等执行回执再继续。按英文逗号键查询机械臂状态。失焦后先检查键控是否开启。
-点画面可读取该点相对当前机械臂基座的坐标。按界面显示的步长和单位移动，也可使用右侧“快速移动”。双臂任务从顶栏选择左右臂，切换后核对腕部画面、重新取点并开启键控。键盘只控当前臂。需要同时操作时，在“双臂同步”中各选一个动作，点一次“同步执行”，核对两侧回执。两臂各用自己的基座坐标，避免轨迹交叉。
-如果画面过期或动作结果未知，先停止操作，核对“操作记录”和当前状态。不要重复发送未确认的动作。无法确认时报告卡点。
-只使用操控台可见控件。禁止重置、另开回合、访问后台或运行脚本。确认目标完成且回合仍在运行时，点“结束回合”并确认。回合结束或编号改变后立即停止，简短报告最后一条回执和页面结果。</code></pre></div>
 <h3 id="automatic"><a aria-hidden="true" class="anchor" href="#automatic">#</a>自动测试</h3>
 <p>在回合开始前，把下面的提示词和任务 ID、布局种子、时间档位一起发给能使用终端、浏览器和 Skydive 的模型。它会启动回合，把任务交给 Skydive 并收集结果。</p>
 <div class="codebox prompt-text"><div class="codebar"><span>发给负责自动测试的模型</span><button aria-label="复制给自动测试模型的启动提示词" class="copy" type="button">复制</button></div>
@@ -428,6 +418,16 @@ chmod <span class="tok-number">600</span> <span class="tok-string">"$HOME/.confi
 5. 双相机和状态就绪后，在同一目录运行 python3 -m app.prompt --lang zh。端口被覆盖时带上 --port 和实际端口。核对输出与当前任务和回合一致，把完整输出原样发给 Skydive 一次。不要把这段启动说明发给它。交接后保持操控台可见，不抢焦点。
 6. 观察画面时刻、仿真时间和回执。遇到慢连接提示时分别检查 Skydive 的活动和操控台的状态。结果未知时不重复发送指令，不替它结束回合、换种子或补跑。记录异常并报告。
 7. 回合结束后等待原生报告，在“操作记录”下载 JSON。核对 run.episode 和 run.report.episode_id。汇报任务、种子、档位、回合编号、操作数（actions 条数）、键盘操作数（source 为 keyboard）、valid、success、score、at_score 和异常。成绩只用本轮 run.report，缺失项留空。如果录了屏，请停止录制并核对文件和路径。保留记录和本机服务，停止操作。</code></pre></div>
+<h3 id="manual"><a aria-hidden="true" class="anchor" href="#manual">#</a>自己启动回合</h3>
+<p>点击顶栏的时间档位，选择任务，再点击<strong>启动新回合</strong>。等全局相机和腕部相机都有画面后，在 Skydive 中选中操控台窗口，把下面的提示词发给 Skydive。</p>
+<div class="codebox prompt-text"><div class="codebar"><span>发给 Skydive</span><button aria-label="复制给 Skydive 的任务提示词" class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code>请操作当前打开的 RUABench 仿真操控台，完成本回合的任务。以页面顶部的任务原文为准。若文字显示不全，点“任务信息”查看完整目标后关闭弹窗。核对任务和回合编号，如与给定信息不符就停止。
+
+观察全局和腕部画面以及实测位姿。实时模式持续计时，请立即操作，不用先复述计划。逐步模式会在指令之间停表。
+点任务标题聚焦。键控关闭时按 K 开启。需要查键位时按 /，看完后关闭键位表。每次短按一个键，等执行回执再继续。按英文逗号键查询机械臂状态。失焦后先检查键控是否开启。
+点画面可读取该点相对当前机械臂基座的坐标。按界面显示的步长和单位移动，也可使用右侧“快速移动”。双臂任务从顶栏选择左右臂，切换后核对腕部画面、重新取点并开启键控。键盘只控当前臂。需要同时操作时，在“双臂同步”中各选一个动作，点一次“同步执行”，核对两侧回执。两臂各用自己的基座坐标，避免轨迹交叉。
+如果画面过期或动作结果未知，先停止操作，核对“操作记录”和当前状态。不要重复发送未确认的动作。无法确认时报告卡点。
+只使用操控台可见控件。禁止重置、另开回合、访问后台或运行脚本。确认目标完成且回合仍在运行时，点“结束回合”并确认。回合结束或编号改变后立即停止，简短报告最后一条回执和页面结果。</code></pre></div>
 </article>
       <nav class="pagination">
 <a href="policy-integration.html" rel="prev"><span>‹ 上一页</span><strong>策略接入</strong></a><a href="configuration.html" rel="next"><span>下一页 ›</span><strong>配置</strong></a>      </nav>
