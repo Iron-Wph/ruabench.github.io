@@ -362,46 +362,48 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>On this page</h2>
-      <ul><li class="lvl1"><a href="#content">Simulation Console</a></li><li class="lvl2"><a href="#install">Install the environment</a></li><li class="lvl2"><a href="#connect">Configuration</a></li><li class="lvl2"><a href="#start">Launch the console</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">Simulation Console</a></li><li class="lvl2"><a href="#install">Install the environment</a></li><li class="lvl2"><a href="#connect">Configuration</a></li><li class="lvl3"><a href="#connect-host">Simulation host</a></li><li class="lvl3"><a href="#connect-client">Remote client</a></li><li class="lvl2"><a href="#start">Launch the console</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers class="guide-page">
       <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">Docs · Usage</span></div>
 <article class="markdown guide-body">
 <h1>Simulation Console</h1>
-<p class="lead">The simulation runs on a Linux host. You or Skydive can control the robot in a browser on that host or on a separate Linux, macOS or Windows computer.</p>
+<p class="lead">Run the simulation on a Linux host, then open the console in a browser on the same machine or on a separate Linux, macOS, or Windows computer to control the robot yourself or with Skydive.</p>
 <h2 id="install"><a aria-hidden="true" class="anchor" href="#install">#</a>Install the environment</h2>
-<p>On the Linux simulation host, use a version of <a href="https://github.com/RLinf/RUABench/tree/1dec5a91e447f012cf9772216675380ac7c92042" rel="noopener noreferrer" target="_blank">RUABench</a> that includes <code>scripts/skydive/</code>. Run these commands from the repository root. If you already <a href="installation.html#installation-simulator">installed Isaac Sim</a> and <a href="installation.html#installation-download-the-assets">downloaded the scene assets</a>, skip the first and last commands.</p>
+<p>On the Linux host, use a revision of <a href="https://github.com/RLinf/RUABench/tree/1dec5a91e447f012cf9772216675380ac7c92042" rel="noopener noreferrer" target="_blank">RUABench</a> that includes <code>scripts/skydive/</code> and run the commands below from the repository root. Skip the first and last lines if you have already <a href="installation.html#installation-simulator">installed Isaac Sim</a> and <a href="installation.html#installation-download-the-assets">downloaded the scene assets</a>.</p>
 <div class="codebox"><div class="codebar"><span>Bash · Install dependencies</span><button class="copy" type="button">Copy</button></div>
 <pre tabindex="0"><code><span class="tok-command">bash</span> scripts/install.sh isaac
 <span class="tok-command">bash</span> scripts/install.sh planner
 <span class="tok-command">export</span> PATH=<span class="tok-string">"$HOME/.local/bin:$HOME/.cargo/bin:$PATH"</span>
 <span class="tok-command">uv</span> <span class="tok-command">pip</span> install <span class="tok-option">--python</span> .venv-isaac/bin/<span class="tok-command">python</span> Pillow av==<span class="tok-number">16.1</span>.<span class="tok-number">0</span>
 <span class="tok-command">bash</span> scripts/download_assets.sh <span class="tok-option">--dir</span> ./assets</code></pre></div>
-<p>The computer running the browser needs Python 3.9 or later. For remote access, it also needs an OpenSSH client and the same version of RUABench as the simulation host.</p>
+<p>The machine opening the browser needs Python 3.9 or later. For remote access, it also needs an OpenSSH client and a matching RUABench checkout.</p>
 <h2 id="connect"><a aria-hidden="true" class="anchor" href="#connect">#</a>Configuration</h2>
-<p><strong>Simulation host.</strong> Run these commands once from the repository root to create <code>~/.config/ruabench/skydive.env</code>.</p>
-<div class="codebox"><div class="codebar"><span>Bash · Configure paths</span><button class="copy" type="button">Copy</button></div>
+<h3 id="connect-host"><a aria-hidden="true" class="anchor" href="#connect-host">#</a>Simulation host</h3>
+<p>Create <code>~/.config/ruabench/skydive.env</code> once from the repository root:</p>
+<div class="codebox"><div class="codebar"><span>Bash · Create host config</span><button class="copy" type="button">Copy</button></div>
 <pre tabindex="0"><code>mkdir <span class="tok-option">-p</span> <span class="tok-string">"$HOME/.config/ruabench"</span>
 cp <span class="tok-option">-n</span> scripts/skydive/remote-env.example.sh <span class="tok-string">"$HOME/.config/ruabench/skydive.env"</span>
 chmod <span class="tok-number">600</span> <span class="tok-string">"$HOME/.config/ruabench/skydive.env"</span></code></pre></div>
-<p>The template assumes the repository is in <code>~/RUABench</code>. If you cloned it elsewhere, set <code>RUABENCH_PROJECT_ROOT</code> to its absolute path. If you store assets separately, set <code>RUABENCH_USD_ASSETS</code> to the directory containing <code>scenes/</code> and <code>robots/</code>.</p>
-<p><strong>Browser computer (remote access only).</strong> First verify that you can log in to the simulation host over SSH. In <code>scripts/skydive/</code> on the browser computer, copy <code>settings.example.json</code> to <code>settings.json</code>. Set <code>host</code> to the SSH alias, hostname or IPv4 address of the simulation host. Keep <code>idle</code> set to <code>true</code> to choose a task before starting an episode. The following example shows the two settings you need.</p>
+<p>The template assumes the repository lives at <code>~/RUABench</code> with assets in <code>~/RUABench/assets</code>. If your checkout is elsewhere, set <code>RUABENCH_PROJECT_ROOT</code> to its absolute path. If assets are stored separately, point <code>RUABENCH_USD_ASSETS</code> to the directory containing <code>scenes/</code> and <code>robots/</code>.</p>
+<h3 id="connect-client"><a aria-hidden="true" class="anchor" href="#connect-client">#</a>Remote client</h3>
+<p>Skip this if you open the browser directly on the Linux host. Otherwise, confirm that SSH login to the host works, copy <code>settings.example.json</code> to <code>settings.json</code> inside <code>scripts/skydive/</code>, set <code>host</code> to your SSH alias, hostname, or IPv4 address, and keep <code>idle</code> as <code>true</code> to pick a task before starting an episode:</p>
 <div class="codebox"><div class="codebar"><span>settings.json</span><button class="copy" type="button">Copy</button></div>
 <pre tabindex="0"><code>{
   <span class="tok-string">"host"</span>: <span class="tok-string">"simulation-host"</span>,
   <span class="tok-string">"idle"</span>: <span class="tok-command">true</span>
 }</code></pre></div>
 <h2 id="start"><a aria-hidden="true" class="anchor" href="#start">#</a>Launch the console</h2>
-<p>On the computer running your browser, open the <code>scripts/skydive/</code> directory and choose one of the following options.</p>
-<div class="codebox"><div class="codebar"><span>Local Linux · Override the saved remote host</span><button class="copy" type="button">Copy</button></div>
+<p>Go to <code>scripts/skydive/</code> on the machine running your browser. On the Linux host itself, pass <code>--local</code> to run locally and ignore any <code>host</code> saved in <code>settings.json</code>:</p>
+<div class="codebox"><div class="codebar"><span>Bash · Local Linux</span><button class="copy" type="button">Copy</button></div>
 <pre tabindex="0"><code>./start.sh <span class="tok-option">--local</span> <span class="tok-option">--idle</span></code></pre></div>
-<p><strong>Remote launch.</strong> Each launcher reads <code>settings.json</code> from the same directory.</p>
+<p>From a remote machine, run the launcher for your OS. Each reads <code>settings.json</code> from the same directory.</p>
 <div class="table-wrap"><table aria-label="Remote launch" class="data guide-table"><thead><tr><th scope="col">Operating system</th><th scope="col">How to launch</th></tr></thead><tbody>
 <tr><th scope="row">Linux</th><td data-label="How to launch">Run <code>./start.sh</code> in a terminal.</td></tr>
-<tr><th scope="row">macOS</th><td data-label="How to launch">Double-click <code>Start-Mac.command</code> or run <code>./Start-Mac.command</code> in Terminal.</td></tr>
-<tr><th scope="row">Windows</th><td data-label="How to launch">Double-click <code>Start-Windows.cmd</code> or run <code>.\Start-Windows.cmd</code> in PowerShell.</td></tr>
+<tr><th scope="row">macOS</th><td data-label="How to launch">Double-click <code>Start-Mac.command</code>, or run <code>./Start-Mac.command</code> in Terminal.</td></tr>
+<tr><th scope="row">Windows</th><td data-label="How to launch">Double-click <code>Start-Windows.cmd</code>, or run <code>.\Start-Windows.cmd</code> in PowerShell.</td></tr>
 </tbody></table></div>
-<p>The launcher opens your browser at <code>http://127.0.0.1:8765/</code> by default. Keep the terminal open, choose a task and click <strong>Start episode</strong>.</p>
+<p>Your browser opens <code>http://127.0.0.1:8765/</code> automatically. Keep the terminal running, pick a task, and click <strong>Start episode</strong>.</p>
 </article>
       <nav class="pagination">
 <a href="policy-integration.html" rel="prev"><span>‹ Prev</span><strong>Policy Integration</strong></a><a href="configuration.html" rel="next"><span>Next ›</span><strong>Configurations</strong></a>      </nav>

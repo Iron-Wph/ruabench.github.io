@@ -362,46 +362,48 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>本页目录</h2>
-      <ul><li class="lvl1"><a href="#content">仿真操控台</a></li><li class="lvl2"><a href="#install">环境安装</a></li><li class="lvl2"><a href="#connect">配置</a></li><li class="lvl2"><a href="#start">启动操控台</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">仿真操控台</a></li><li class="lvl2"><a href="#install">环境安装</a></li><li class="lvl2"><a href="#connect">配置</a></li><li class="lvl3"><a href="#connect-host">仿真机</a></li><li class="lvl3"><a href="#connect-client">远程操控端</a></li><li class="lvl2"><a href="#start">启动操控台</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers class="guide-page">
       <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">文档 · 使用指南</span></div>
 <article class="markdown guide-body">
 <h1>仿真操控台</h1>
-<p class="lead">仿真运行在 Linux 主机上。你和 Skydive 都可以通过浏览器操作机器人。浏览器可以在仿真机上运行，也可以在另一台 Linux、macOS 或 Windows 电脑上运行。</p>
+<p class="lead">仿真运行在 Linux 主机上，可以在这台主机或另一台 Linux、macOS、Windows 电脑的浏览器里打开操控台，自己操作或交给 Skydive 控制机器人。</p>
 <h2 id="install"><a aria-hidden="true" class="anchor" href="#install">#</a>环境安装</h2>
-<p>在 Linux 仿真机上，进入包含 <code>scripts/skydive/</code> 的 <a href="https://github.com/RLinf/RUABench/tree/1dec5a91e447f012cf9772216675380ac7c92042" rel="noopener noreferrer" target="_blank">RUABench</a> 仓库根目录。如果已按<a href="installation.html#installation-simulator">安装指南</a>准备好 Isaac Sim 和<a href="installation.html#installation-download-the-assets">场景资产</a>，可跳过第一条和最后一条命令。</p>
+<p>在 Linux 主机上使用包含 <code>scripts/skydive/</code> 的 <a href="https://github.com/RLinf/RUABench/tree/1dec5a91e447f012cf9772216675380ac7c92042" rel="noopener noreferrer" target="_blank">RUABench</a> 代码，在仓库根目录运行下面的命令。如果已经按<a href="installation.html#installation-simulator">安装指南</a>装好 Isaac Sim 并<a href="installation.html#installation-download-the-assets">下载了场景资产</a>，可以跳过第一行和最后一行。</p>
 <div class="codebox"><div class="codebar"><span>Bash · 安装环境与资产</span><button class="copy" type="button">复制</button></div>
 <pre tabindex="0"><code><span class="tok-command">bash</span> scripts/install.sh isaac
 <span class="tok-command">bash</span> scripts/install.sh planner
 <span class="tok-command">export</span> PATH=<span class="tok-string">"$HOME/.local/bin:$HOME/.cargo/bin:$PATH"</span>
 <span class="tok-command">uv</span> <span class="tok-command">pip</span> install <span class="tok-option">--python</span> .venv-isaac/bin/<span class="tok-command">python</span> Pillow av==<span class="tok-number">16.1</span>.<span class="tok-number">0</span>
 <span class="tok-command">bash</span> scripts/download_assets.sh <span class="tok-option">--dir</span> ./assets</code></pre></div>
-<p>打开浏览器的电脑需要 Python 3.9 或更高版本。远程连接还需要 OpenSSH 客户端和同一版本的 RUABench 源码。</p>
+<p>打开浏览器的电脑需要 Python 3.9 或更高版本；如果远程连接，还要装好 OpenSSH 客户端，并保持本地 RUABench 代码版本与仿真机一致。</p>
 <h2 id="connect"><a aria-hidden="true" class="anchor" href="#connect">#</a>配置</h2>
-<p><strong>仿真机。</strong>首次使用时，在仓库根目录运行以下命令，创建 <code>~/.config/ruabench/skydive.env</code>。</p>
+<h3 id="connect-host"><a aria-hidden="true" class="anchor" href="#connect-host">#</a>仿真机</h3>
+<p>首次使用时，在仓库根目录创建 <code>~/.config/ruabench/skydive.env</code>：</p>
 <div class="codebox"><div class="codebar"><span>Bash · 创建配置文件</span><button class="copy" type="button">复制</button></div>
 <pre tabindex="0"><code>mkdir <span class="tok-option">-p</span> <span class="tok-string">"$HOME/.config/ruabench"</span>
 cp <span class="tok-option">-n</span> scripts/skydive/remote-env.example.sh <span class="tok-string">"$HOME/.config/ruabench/skydive.env"</span>
 chmod <span class="tok-number">600</span> <span class="tok-string">"$HOME/.config/ruabench/skydive.env"</span></code></pre></div>
-<p>模板默认仓库位于 <code>~/RUABench</code>。如果路径不同，将 <code>RUABENCH_PROJECT_ROOT</code> 改为仓库的绝对路径。若资产单独存放，将 <code>RUABENCH_USD_ASSETS</code> 指向包含 <code>scenes/</code> 和 <code>robots/</code> 的目录。</p>
-<p><strong>操控端（仅远程连接）。</strong>先确认能通过 SSH 登录仿真机。在操控端的 <code>scripts/skydive/</code> 目录中，将 <code>settings.example.json</code> 复制为 <code>settings.json</code>。将 <code>host</code> 改为仿真机的 SSH 别名、主机名或 IPv4 地址。保留 <code>idle</code> 为 <code>true</code>，启动后就能先选任务。最简配置如下。</p>
+<p>模板默认仓库放在 <code>~/RUABench</code>、资产放在 <code>~/RUABench/assets</code>；路径不同就把 <code>RUABENCH_PROJECT_ROOT</code> 改成仓库的绝对路径，资产单独存放时再把 <code>RUABENCH_USD_ASSETS</code> 指向包含 <code>scenes/</code> 和 <code>robots/</code> 的目录。</p>
+<h3 id="connect-client"><a aria-hidden="true" class="anchor" href="#connect-client">#</a>远程操控端</h3>
+<p>直接在这台 Linux 仿真机上开浏览器，可以跳过这一步。远程使用时，先确认能通过 SSH 登录仿真机，再在 <code>scripts/skydive/</code> 下把 <code>settings.example.json</code> 复制为 <code>settings.json</code>，把 <code>host</code> 填成 SSH 别名、主机名或 IPv4 地址。<code>idle</code> 保持 <code>true</code>，打开页面后就能先选任务：</p>
 <div class="codebox"><div class="codebar"><span>settings.json</span><button class="copy" type="button">复制</button></div>
 <pre tabindex="0"><code>{
   <span class="tok-string">"host"</span>: <span class="tok-string">"simulation-host"</span>,
   <span class="tok-string">"idle"</span>: <span class="tok-command">true</span>
 }</code></pre></div>
 <h2 id="start"><a aria-hidden="true" class="anchor" href="#start">#</a>启动操控台</h2>
-<p>在使用浏览器的电脑上打开 <code>scripts/skydive/</code> 目录，按以下方式启动。</p>
-<div class="codebox"><div class="codebar"><span>Linux 本机启动 · 忽略已保存的远程主机</span><button class="copy" type="button">复制</button></div>
+<p>在运行浏览器的电脑上进入 <code>scripts/skydive/</code> 目录。如果就在 Linux 仿真机本机使用，加上 <code>--local</code> 启动，忽略 <code>settings.json</code> 里保存的 <code>host</code>：</p>
+<div class="codebox"><div class="codebar"><span>Bash · Linux 本机启动</span><button class="copy" type="button">复制</button></div>
 <pre tabindex="0"><code>./start.sh <span class="tok-option">--local</span> <span class="tok-option">--idle</span></code></pre></div>
-<p><strong>远程启动。</strong>以下脚本会读取同目录下的 <code>settings.json</code>。</p>
+<p>远程连接时按系统运行对应的脚本，都会读取同目录下的 <code>settings.json</code>：</p>
 <div class="table-wrap"><table aria-label="远程启动" class="data guide-table"><thead><tr><th scope="col">操控端系统</th><th scope="col">启动方式</th></tr></thead><tbody>
-<tr><th scope="row">Linux</th><td data-label="启动方式">在终端运行 <code>./start.sh</code></td></tr>
+<tr><th scope="row">Linux</th><td data-label="启动方式">终端运行 <code>./start.sh</code></td></tr>
 <tr><th scope="row">macOS</th><td data-label="启动方式">双击 <code>Start-Mac.command</code>，或在终端运行 <code>./Start-Mac.command</code></td></tr>
 <tr><th scope="row">Windows</th><td data-label="启动方式">双击 <code>Start-Windows.cmd</code>，或在 PowerShell 运行 <code>.\Start-Windows.cmd</code></td></tr>
 </tbody></table></div>
-<p>脚本会自动打开浏览器，默认地址为 <code>http://127.0.0.1:8765/</code>。保持终端运行，选择任务后点击 <strong>Start episode</strong>（中文界面为<strong>启动新回合</strong>）。</p>
+<p>启动后会自动打开浏览器，默认地址为 <code>http://127.0.0.1:8765/</code>。保持终端运行，选好任务后点击 <strong>Start episode</strong>（中文界面为<strong>启动新回合</strong>）。</p>
 </article>
       <nav class="pagination">
 <a href="policy-integration.html" rel="prev"><span>‹ 上一页</span><strong>策略接入</strong></a><a href="configuration.html" rel="next"><span>下一页 ›</span><strong>配置</strong></a>      </nav>
