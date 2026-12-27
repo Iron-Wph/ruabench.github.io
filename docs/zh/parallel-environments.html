@@ -392,9 +392,10 @@ done</code></pre></div>
 <p>多路并行通过套件运行器按分片（<code>--shard</code> / <code>--shards</code>）启动。在线并发时建议优先使用同端口 <code>ws://</code> 策略地址以降低图像传输开销：</p>
 <div class="table-wrap"><table class="data"><thead><tr><th>参数 / 环境变量</th><th>默认值</th><th>说明</th></tr></thead><tbody><tr><td><code>--shard</code> / <code>--shards</code></td><td><code>0</code> / <code>1</code></td><td>当前分片编号（从 0 开始）和总分片数；试验按确定顺序划分</td></tr><tr><td><code>--gpu</code></td><td><code>0</code></td><td>用于渲染的物理 GPU 编号；多个进程可共用一块 GPU</td></tr><tr><td><code>--kit-cache</code></td><td>共享</td><td>每路独立的 Kit 着色器缓存目录（对应 <code>RUABENCH_KIT_CACHE</code>）；并发时务必按路隔离</td></tr><tr><td><code>--planner-cache</code></td><td>每集新建</td><td>cuRobo 规划器内核缓存目录（纯 ASCII 路径）；预热后可复用避免重复编译</td></tr><tr><td><code>--cpu-threads</code></td><td><code>4</code></td><td>每路的 PhysX、渲染和 OpenMP 线程上限；重物理任务建议适当调高</td></tr><tr><td><code>RUABENCH_TEXTURE_CACHE</code></td><td>临时目录</td><td>纹理缓存路径（不可含空格）；建议指向本地高速 SSD 或 <code>/dev/shm</code></td></tr><tr><td><code>RUABENCH_BUFFER_DIR</code></td><td><code>/dev/shm</code></td><td>帧环形缓冲目录；<code>/dev/shm</code> 可用空间不足 8 GiB 时重定向到本地高速盘</td></tr></tbody></table></div>
 <p>示例：使用前面预热并复制好的缓存，在 GPU 0 上启动 2 个实时环境，各自绑定同一 NUMA 节点内互不重叠的物理 CPU 核（若为轻量任务每路 4 核即可；重物理任务可按机器核心数分配 8–12 核并同步调高 <code>--cpu-threads</code>）：</p>
+<p>启动前先<a href="installation.html#download-reference-layouts">下载参考布局</a>。两个进程共用 <code>./layouts</code>，只需下载一次。</p>
 <div class="codebox"><div class="codebar"><span>Bash · 单卡并行评测</span><button class="copy" type="button">复制</button></div>
 <pre tabindex="0"><code>speed=realtime
-layouts=./my-layouts
+layouts=./layouts
 checkpoint=<span class="tok-string">"${PI05_CHECKPOINT_ID:?请设置 PI05_CHECKPOINT_ID}"</span>
 for i in <span class="tok-number">0</span> <span class="tok-number">1</span>; do
   taskset <span class="tok-option">-c</span> $((i*<span class="tok-number">8</span>))-$((i*<span class="tok-number">8</span>+<span class="tok-number">7</span>)) \
