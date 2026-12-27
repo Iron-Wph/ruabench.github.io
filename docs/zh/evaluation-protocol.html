@@ -362,7 +362,7 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>本页目录</h2>
-      <ul><li class="lvl1"><a href="#content">模型评测</a></li><li class="lvl2"><a href="#evaluation-protocol-match-the-trial-conditions">评测协议与计时</a></li><li class="lvl2"><a href="#evaluation-protocol-read-the-scores">评分指标</a></li><li class="lvl2"><a href="#quick-evaluation">单集快速验证</a></li><li class="lvl3"><a href="#save-and-replay">保存并回放单个布局</a></li><li class="lvl2"><a href="#leaderboard-evaluate-a-pinned-suite">完整套件评测</a></li><li class="lvl3"><a href="#leaderboard-verify-the-result-package">输出文件</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">模型评测</a></li><li class="lvl2"><a href="#evaluation-protocol-match-the-trial-conditions">评测协议与计时</a></li><li class="lvl2"><a href="#evaluation-protocol-read-the-scores">评分指标</a></li><li class="lvl2"><a href="#quick-evaluation">单集快速验证</a></li><li class="lvl3"><a href="#save-and-replay">保存并回放单个布局</a></li><li class="lvl3"><a href="#reference-layouts">使用参考布局自测</a></li><li class="lvl2"><a href="#leaderboard-evaluate-a-pinned-suite">完整套件评测</a></li><li class="lvl3"><a href="#leaderboard-verify-the-result-package">输出文件</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers class="guide-page">
       <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">文档 · 使用指南</span></div><article class="markdown guide-body"><h1>模型评测</h1>
@@ -391,7 +391,9 @@
 LAYOUT=runs/capture/eval_layout.json
 <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--steps</span> <span class="tok-number">5</span> <span class="tok-option">--output</span> runs/replay</code></pre></div>
 <p>检查 <code>runs/capture/result.json</code> 中的 <code>outcome</code> 是否为 <code>layout_captured</code>，再确认 <code>runs/replay/result.json</code> 中的 <code>valid</code> 为 <code>true</code>，且两份报告的 <code>layout_id</code> 一致。若初始状态校验失败，请查看 <code>runs/replay/differences.json</code>。本例只回放 5 个物理步，任务可能尚未完成，因此即使布局校验通过，<code>outcome</code> 也可能为 <code>failure</code>。若已有包含清单的本地套件目录，可用 <code>--suite DIR</code> 批量评测。</p>
-<p>若使用自己保存的布局或公开参考布局进行单布局自测，参评团队可通过 <code>--layout</code> 传入 <code>eval_layout.json</code>，确保各档从相同初始状态开始。若需对比离线与在线档，可按如下方式分别输出到不同目录：</p>
+<h3 id="reference-layouts">使用参考布局自测</h3>
+<p>RUABench 即将在 Hugging Face 数据集 <a href="https://huggingface.co/datasets/RLinf/RUABench" rel="noopener noreferrer" target="_blank">RLinf/RUABench</a> 中发布参考布局，便于各团队从相同的初始状态测试模型。<a href="submission.html#submission-checklist">官方评测</a>使用非公开布局。</p>
+<p>下面的命令沿用上一步保存的布局。参考布局开放后，可将 <code>LAYOUT</code> 设为下载到本地的单个布局文件路径。对比离线档与在线档时，用 <code>--layout</code> 指定同一份文件，并将结果写入不同目录。</p>
 <div class="codebox"><div class="codebar"><span>Bash · 同布局对比离线与在线档</span><button class="copy" type="button">复制</button></div>
 <pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
   <span class="tok-option">--layout</span> <span class="tok-string">"$LAYOUT"</span> <span class="tok-option">--difficulty</span> offline <span class="tok-option">--port</span> <span class="tok-number">8780</span> <span class="tok-option">--output</span> runs/ct01-offline
