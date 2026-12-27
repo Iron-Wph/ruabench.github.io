@@ -383,41 +383,37 @@ RUABENCH_KIT_CACHE=~/.cache/ruabench/kit_seed \
   <span class="tok-option">--steps</span> <span class="tok-number">5</span> <span class="tok-option">--gpu-id</span> <span class="tok-number">0</span> <span class="tok-option">--output</span> /tmp/ruabench_prewarm
 
 <span class="tok-comment"># 2) Clone an isolated cache copy per worker (example for 2 workers)</span>
-for i in <span class="tok-number">0</span> <span class="tok-number">1</span>; do
-  rm <span class="tok-option">-rf</span> ~/.cache/ruabench/kit_$i
-  cp <span class="tok-option">-a</span> ~/.cache/ruabench/kit_seed ~/.cache/ruabench/kit_$i
-done</code></pre></div>
+cp <span class="tok-option">-a</span> ~/.cache/ruabench/kit_seed/. ~/.cache/ruabench/kit_0
+cp <span class="tok-option">-a</span> ~/.cache/ruabench/kit_seed/. ~/.cache/ruabench/kit_1</code></pre></div>
 <p><strong>Optional read-only snapshot</strong>: if you prefer not to copy directories manually and leave <code>RUABENCH_KIT_CACHE</code> / <code>--kit-cache</code> unset, you can set <code>cache_snapshot: /path/to/warmed_renderer_cache</code> (for example <code>renderer/runtime/cache</code> from a warmed run or <code>kit_seed/renderer</code>) in a custom rendering YAML passed via <code>--rendering-config</code>. Each run clones the snapshot into its own runtime directory without modifying the source.</p>
 <h2 id="parallel-launch"><a aria-hidden="true" class="anchor" href="#parallel-launch">#</a>Launch parallel workers</h2>
 <p>Launch parallel workers through the suite runner using <code>--shard</code> and <code>--shards</code>. For online concurrency, prefer the same-port <code>ws://</code> endpoint to cut image-encoding overhead:</p>
 <div class="table-wrap"><table class="data"><thead><tr><th>Option / Env var</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>--shard</code> / <code>--shards</code></td><td><code>0</code> / <code>1</code></td><td>Zero-based worker index and total worker count; trials are split deterministically</td></tr><tr><td><code>--gpu</code></td><td><code>0</code></td><td>Physical GPU index used for rendering; workers can share one GPU</td></tr><tr><td><code>--kit-cache</code></td><td>shared</td><td>Per-worker Kit shader cache directory (sets <code>RUABENCH_KIT_CACHE</code>); isolate per worker when sharing a GPU</td></tr><tr><td><code>--planner-cache</code></td><td>per run</td><td>ASCII directory for cuRobo/Warp kernel caches; warm once and reuse across runs</td></tr><tr><td><code>--cpu-threads</code></td><td><code>4</code></td><td>PhysX, render and OpenMP thread cap per worker; raise for heavy physics tasks</td></tr><tr><td><code>RUABENCH_TEXTURE_CACHE</code></td><td>temp dir</td><td>Texture cache path (no spaces); point it at a fast local SSD or <code>/dev/shm</code></td></tr><tr><td><code>RUABENCH_BUFFER_DIR</code></td><td><code>/dev/shm</code></td><td>Frame-ring directory; redirect to a fast local disk when <code>/dev/shm</code> has less than 8 GiB free</td></tr></tbody></table></div>
-<p>Example: launch two real-time workers on GPU 0 using the prewarmed cache copies, pinned to disjoint physical CPU cores on the same NUMA node (4 cores per worker suffice for light tasks; allocate 8–12 cores and raise <code>--cpu-threads</code> for heavy physics tasks):</p>
-<p>Both workers use the same <a href="installation.html#download-reference-layouts">reference layouts</a> in <code>./layouts</code>. Download them once before starting the workers.</p>
-<div class="codebox"><div class="codebar"><span>Bash · Parallel evaluation on one GPU</span><button class="copy" type="button">Copy</button></div>
-<pre tabindex="0"><code>speed=realtime
-layouts=./layouts
-checkpoint=<span class="tok-string">"${PI05_CHECKPOINT_ID:?Set PI05_CHECKPOINT_ID}"</span>
-for i in <span class="tok-number">0</span> <span class="tok-number">1</span>; do
-  taskset <span class="tok-option">-c</span> $((i*<span class="tok-number">8</span>))-$((i*<span class="tok-number">8</span>+<span class="tok-number">7</span>)) \
-  <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
-    <span class="tok-option">--suite</span> <span class="tok-string">"$layouts"</span> \
-    <span class="tok-option">--embodiment</span> panda_gripper \
-    <span class="tok-option">--checkpoint</span> <span class="tok-string">"$checkpoint"</span> \
-    <span class="tok-option">--speeds</span> <span class="tok-string">"$speed"</span> \
-    <span class="tok-option">--endpoint</span> ws://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span> \
-    <span class="tok-option">--gpu</span> <span class="tok-number">0</span> <span class="tok-option">--shard</span> $i <span class="tok-option">--shards</span> <span class="tok-number">2</span> \
-    <span class="tok-option">--kit-cache</span> ~/.cache/ruabench/kit_$i \
-    <span class="tok-option">--cpu-threads</span> <span class="tok-number">8</span> \
-    <span class="tok-option">--output</span> runs/pi05_eval &amp;
-done
-wait
-
-<span class="tok-comment"># Merge summaries once all shards finish</span>
-<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
-  <span class="tok-option">--suite</span> <span class="tok-string">"$layouts"</span> <span class="tok-option">--embodiment</span> panda_gripper \
-  <span class="tok-option">--checkpoint</span> <span class="tok-string">"$checkpoint"</span> <span class="tok-option">--speeds</span> <span class="tok-string">"$speed"</span> \
+<p><a href="installation.html#download-reference-layouts">Download the reference layouts</a> and start the π₀.₅ policy server. In each of two terminals, open the repository root, activate the evaluation environment and set <code>PI05_CHECKPOINT_ID</code> to the same checkpoint ID.</p>
+<p>Run one command in each terminal. Both workers run on GPU 0, each with its own shard and Kit cache. Adjust the CPU numbers in <code>taskset</code> so the two workers use separate cores on your machine.</p>
+<div class="codebox"><div class="codebar"><span>Bash · Terminal 1 · Shard 0</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code>taskset <span class="tok-option">-c</span> <span class="tok-number">0</span>-<span class="tok-number">7</span> <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
+  <span class="tok-option">--suite</span> ./layouts <span class="tok-option">--embodiment</span> panda_gripper \
+  <span class="tok-option">--checkpoint</span> <span class="tok-string">"${PI05_CHECKPOINT_ID:?Set PI05_CHECKPOINT_ID}"</span> <span class="tok-option">--speeds</span> realtime \
+  <span class="tok-option">--endpoint</span> ws://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span> \
+  <span class="tok-option">--gpu</span> <span class="tok-number">0</span> <span class="tok-option">--shard</span> <span class="tok-number">0</span> <span class="tok-option">--shards</span> <span class="tok-number">2</span> \
+  <span class="tok-option">--kit-cache</span> ~/.cache/ruabench/kit_0 <span class="tok-option">--cpu-threads</span> <span class="tok-number">8</span> \
+  <span class="tok-option">--output</span> runs/pi05_eval</code></pre></div>
+<div class="codebox"><div class="codebar"><span>Bash · Terminal 2 · Shard 1</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code>taskset <span class="tok-option">-c</span> <span class="tok-number">8</span>-<span class="tok-number">15</span> <span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
+  <span class="tok-option">--suite</span> ./layouts <span class="tok-option">--embodiment</span> panda_gripper \
+  <span class="tok-option">--checkpoint</span> <span class="tok-string">"${PI05_CHECKPOINT_ID:?Set PI05_CHECKPOINT_ID}"</span> <span class="tok-option">--speeds</span> realtime \
+  <span class="tok-option">--endpoint</span> ws://<span class="tok-number">127.0</span>.<span class="tok-number">0.1</span>:<span class="tok-number">8780</span> \
+  <span class="tok-option">--gpu</span> <span class="tok-number">0</span> <span class="tok-option">--shard</span> <span class="tok-number">1</span> <span class="tok-option">--shards</span> <span class="tok-number">2</span> \
+  <span class="tok-option">--kit-cache</span> ~/.cache/ruabench/kit_1 <span class="tok-option">--cpu-threads</span> <span class="tok-number">8</span> \
+  <span class="tok-option">--output</span> runs/pi05_eval</code></pre></div>
+<p>After both workers finish, run this command in either terminal to combine the results.</p>
+<div class="codebox"><div class="codebar"><span>Bash · Summarize both shards</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench eval vla pi05 \
+  <span class="tok-option">--suite</span> ./layouts <span class="tok-option">--embodiment</span> panda_gripper \
+  <span class="tok-option">--checkpoint</span> <span class="tok-string">"${PI05_CHECKPOINT_ID:?Set PI05_CHECKPOINT_ID}"</span> <span class="tok-option">--speeds</span> realtime \
   <span class="tok-option">--output</span> runs/pi05_eval <span class="tok-option">--summary</span></code></pre></div>
-<p>Run a separate batch for each speed. Each worker processes its <code>--speeds</code> list independently, so specify only one speed per batch and use <code>wait</code> to ensure all workers have finished before changing <code>speed</code> and rerunning the loop.</p>
+<p>Evaluate one timing tier at a time. To switch tiers, set <code>--speeds</code> to the same value in all three commands.</p>
 <h2 id="parallel-environment-count"><a aria-hidden="true" class="anchor" href="#parallel-environment-count">#</a>Concurrency and hardware guidelines</h2>
 <div class="table-wrap"><table class="data"><thead><tr><th>Hardware / workload</th><th>Suggested workers</th><th>Notes</th></tr></thead><tbody><tr><td>RTX 4090 (24 GB)</td><td>1–2 / GPU</td><td>Start at 1–2 workers for heavy single-arm or dual-arm tasks to keep VRAM and camera frames within budget.</td></tr><tr><td>RTX 4090 (48 GB)</td><td>Up to 4 / GPU</td><td>Single-arm and most dual-arm tasks sustain 4 workers when given isolated prewarmed caches and enough physical CPU cores.</td></tr><tr><td>Dual-arm dexterous + cuRobo</td><td>Fewer workers or split GPUs</td><td>cuRobo competes with camera rendering on one GPU; use <code>--device-config</code> to place <code>model</code> on a separate GPU (see <a href="configuration.html#offline-and-realtime-settings">device splitting</a>).</td></tr></tbody></table></div>
 <ul>
