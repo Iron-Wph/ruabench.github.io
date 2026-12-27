@@ -59,6 +59,9 @@
             <a href="policy-integration.html" >策略接入</a>
           </li>
           <li>
+            <a href="interactive-console.html" >仿真操控台</a>
+          </li>
+          <li>
             <a href="configuration.html" >配置</a>
           </li>
           <li>
@@ -432,6 +435,7 @@
 <h3 id="benchmark-evaluation">评测与结果</h3>
 <ul class="benchmark-points">
 <li><strong><a href="policy-integration.html#policy-integration-choose-an-adapter">策略接入指南</a></strong>介绍如何连接视觉语言动作模型（VLA）、世界动作模型（WAM）或 Robot-Use Agents，并说明各类策略如何获取观测和执行动作。</li>
+<li><strong><a href="interactive-console.html">仿真操控台指南</a></strong>介绍如何配置仿真机，并在本机或远程浏览器中启动操控台。</li>
 <li id="real-time-evaluation"><strong><a href="evaluation-protocol.html#evaluation-protocol-match-the-trial-conditions">四种时间模式</a></strong>控制模型推理时仿真推进的速度。离线模式暂停仿真，在线模式分别以 1/8 倍速、1/4 倍速和实时速度运行，便于在相同布局下比较延迟对同一策略的影响。</li>
 <li><strong><a href="evaluation-protocol.html#evaluation-protocol-read-the-scores">评分指标</a></strong>分别衡量任务是否按时完成、完成了多少子目标，以及多早取得进展。即使最终得分相同，更早完成阶段目标的策略也能获得更高的 AT-Score。</li>
 <li id="benchmark-findings"><strong><a href="https://ruabench.github.io/leaderboard/" rel="noopener noreferrer" target="_blank">离线与实时评测结果</a></strong>显示，推理延迟会改变模型排名。在相同的单臂夹爪任务上，GPT-6.2 Astra 离线平均得分更高，实时运行时则由 π₀.₅ 领先。</li>
@@ -442,7 +446,7 @@
 </a>
 </figure>
 </section>
-<section><h2 id="release-notes"><a aria-hidden="true" class="anchor" href="#release-notes">#</a>最新动态</h2><ul><li>开放全部 73 项动态任务配置与录像（<a href="simulation.html">任务目录</a>），场景资产可直接从 <a href="https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset">RLinf/RUABench</a> 下载。</li><li>支持 RPent 智能体及 π₀.₅、GR00T N1.7、FastWAM 等端到端基线（<a href="policy-integration.html#supported-baselines">适配器对照</a>），并提供<a href="https://ruabench.github.io/leaderboard/">四档在线榜单</a>。</li><li>已提供 <a href="installation.html#installation-simulator">Isaac Sim / Isaac Lab 一键安装脚本</a>与 <a href="installation.html#installation-native">C++ 加速扩展检查指南</a>。</li></ul><p>使用反馈请提交至 <a href="https://github.com/RLinf/RUABench/issues" rel="noopener noreferrer" target="_blank">GitHub Issues</a>，交流群见<a href="community.html">社区页面</a>。</p></section><section class="citation">
+<section><h2 id="release-notes"><a aria-hidden="true" class="anchor" href="#release-notes">#</a>最新动态</h2><ul><li>上线<a href="interactive-console.html">仿真操控台</a>，支持 Skydive 通过浏览器控制仿真机器人。</li><li>开放全部 73 项动态任务配置与录像（<a href="simulation.html">任务目录</a>），场景资产可直接从 <a href="https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset">RLinf/RUABench</a> 下载。</li><li>支持 RPent 智能体及 π₀.₅、GR00T N1.7、FastWAM 等端到端基线（<a href="policy-integration.html#supported-baselines">适配器对照</a>），并提供<a href="https://ruabench.github.io/leaderboard/">四档在线榜单</a>。</li><li>已提供 <a href="installation.html#installation-simulator">Isaac Sim / Isaac Lab 一键安装脚本</a>与 <a href="installation.html#installation-native">C++ 加速扩展检查指南</a>。</li></ul><p>使用反馈请提交至 <a href="https://github.com/RLinf/RUABench/issues" rel="noopener noreferrer" target="_blank">GitHub Issues</a>，交流群见<a href="community.html">社区页面</a>。</p></section><section class="citation">
 <h2 id="cite-ruabench"><a aria-hidden="true" class="anchor" href="#cite-ruabench">#</a>引用 RUABench</h2>
 <div class="codebox">
 <div class="codebar"><span>BibTeX</span><button aria-label="复制引用" class="copy" type="button">复制</button></div>

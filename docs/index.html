@@ -59,6 +59,9 @@
             <a href="policy-integration.html" >Policy Integration</a>
           </li>
           <li>
+            <a href="interactive-console.html" >Simulation Console</a>
+          </li>
+          <li>
             <a href="configuration.html" >Configurations</a>
           </li>
           <li>
@@ -436,6 +439,7 @@
 <h3 id="benchmark-evaluation">Evaluation and results</h3>
 <ul class="benchmark-points">
 <li><strong><a href="policy-integration.html#policy-integration-choose-an-adapter">Policy integration</a></strong> explains how vision-language-action models, world action models and robot-use agents receive observations and issue actions.</li>
+<li><strong><a href="interactive-console.html">Simulation console</a></strong> covers host setup, SSH configuration and launching the console in a browser locally or remotely.</li>
 <li id="real-time-evaluation"><strong><a href="evaluation-protocol.html#evaluation-protocol-match-the-trial-conditions">Four timing modes</a></strong> control how fast physics advances during inference. Offline pauses the simulation. Online runs at 1/8×, 1/4× or real-time speed, revealing how the same policy handles increasing time pressure on identical layouts.</li>
 <li><strong><a href="evaluation-protocol.html#evaluation-protocol-read-the-scores">Scoring metrics</a></strong> capture success by the deadline, partial progress and how early the robot reaches each milestone. For the same final score, earlier progress earns a higher AT-Score.</li>
 <li id="benchmark-findings"><strong><a href="https://ruabench.github.io/leaderboard/" rel="noopener noreferrer" target="_blank">Offline and real-time results</a></strong> show that rankings can reverse. On the same single-arm gripper tasks, GPT-6.2 Astra scored higher offline, while π₀.₅ led in real time.</li>
@@ -446,7 +450,7 @@
 </a>
 </figure>
 </section>
-<section><h2 id="release-notes"><a aria-hidden="true" class="anchor" href="#release-notes">#</a>What's New</h2><ul><li>All 73 dynamic task configurations and rollout recordings are live in the <a href="simulation.html">task catalog</a>; USD scene assets are available via <a href="https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset">RLinf/RUABench</a>.</li><li>Includes RPent robot-use agents and π₀.₅, GR00T N1.7, and FastWAM baselines (<a href="policy-integration.html#supported-baselines">supported adapters</a>) alongside the <a href="https://ruabench.github.io/leaderboard/">four-tier leaderboard</a>.</li><li>One-command <a href="installation.html#installation-simulator">Isaac Sim / Isaac Lab setup</a> and <a href="installation.html#installation-native">C++ extension checks</a> are available.</li></ul><p>Report issues on <a href="https://github.com/RLinf/RUABench/issues" rel="noopener noreferrer" target="_blank">GitHub Issues</a> or reach out via the <a href="community.html">community page</a>.</p></section><section class="citation">
+<section><h2 id="release-notes"><a aria-hidden="true" class="anchor" href="#release-notes">#</a>What's New</h2><ul><li>The new browser-based <a href="interactive-console.html">simulation console</a> supports Skydive.</li><li>All 73 dynamic task configurations and rollout recordings are live in the <a href="simulation.html">task catalog</a>; USD scene assets are available via <a href="https://huggingface.co/datasets/RLinf/RUABench/tree/main/asset">RLinf/RUABench</a>.</li><li>Includes RPent robot-use agents and π₀.₅, GR00T N1.7, and FastWAM baselines (<a href="policy-integration.html#supported-baselines">supported adapters</a>) alongside the <a href="https://ruabench.github.io/leaderboard/">four-tier leaderboard</a>.</li><li>One-command <a href="installation.html#installation-simulator">Isaac Sim / Isaac Lab setup</a> and <a href="installation.html#installation-native">C++ extension checks</a> are available.</li></ul><p>Report issues on <a href="https://github.com/RLinf/RUABench/issues" rel="noopener noreferrer" target="_blank">GitHub Issues</a> or reach out via the <a href="community.html">community page</a>.</p></section><section class="citation">
 <h2 id="cite-ruabench"><a aria-hidden="true" class="anchor" href="#cite-ruabench">#</a>Cite RUABench</h2>
 <div class="codebox">
 <div class="codebar"><span>BibTeX</span><button aria-label="Copy citation" class="copy" type="button">Copy</button></div>

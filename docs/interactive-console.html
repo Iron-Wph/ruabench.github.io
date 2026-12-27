@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulation Console | RUABench Wiki</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/portal.css">
+<link rel="stylesheet" href="assets/guide-extra.css">  <link rel="stylesheet" href="assets/readability.css">
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/white.css">
+  <link rel="stylesheet" href="assets/catalog.css">
+  <link rel="alternate" hreflang="en" href="interactive-console.html">
+  <link rel="alternate" hreflang="zh-Hans" href="zh/interactive-console.html">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="header">
+  <button aria-expanded="false" aria-label="Toggle navigation" class="menu-btn">☰</button>
+  <a aria-label="RUABench Wiki home" class="brand" href="index.html">
+    <img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181">
+  </a>
+  <button class="search-btn" type="button">
+    <svg aria-hidden="true" height="15" width="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg>
+    <span>Search docs &amp; tasks</span><kbd>Ctrl K</kbd>
+  </button>
+  <button class="theme-toggle" type="button" aria-label="Toggle light or dark theme" aria-pressed="false"><span aria-hidden="true"></span></button>
+  <a class="hdr-link repo-link" href="https://github.com/RLinf/RUABench" target="_blank" rel="noopener noreferrer" aria-label="RLinf/RUABench on GitHub (opens in a new tab)">GitHub ↗</a>
+  <a class="hdr-link" href="https://ruabench.github.io/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
+  <a class="doc-locale" href="zh/interactive-console.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav aria-label="Main navigation" class="tower">
+      <details class="tw-group doc-group" open>
+        <summary>
+          <span class="tw-cap">Home</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="index.html" >RUABench</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group" open>
+        <summary>
+          <span class="tw-cap">Usage</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="usage.html" >Overview</a>
+          </li>
+          <li>
+            <a href="installation.html" >Install &amp; Download</a>
+          </li>
+          <li>
+            <a href="policy-integration.html" >Policy Integration</a>
+          </li>
+          <li>
+            <a href="interactive-console.html" aria-current="page">Simulation Console</a>
+          </li>
+          <li>
+            <a href="configuration.html" >Configurations</a>
+          </li>
+          <li>
+            <a href="evaluation-protocol.html" >Evaluation</a>
+          </li>
+          <li>
+            <a href="submission.html" >RUABench Submission</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group doc-group" open>
+        <summary>
+          <span class="tw-cap">Common Issues</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="common-issues.html" >Overview</a>
+          </li>
+          <li>
+            <a href="installation-issues.html" >Installation Issues</a>
+          </li>
+          <li>
+            <a href="evaluation-issues.html" >Evaluation Issues</a>
+          </li>
+        </ul>
+      </details>
+      <details class="tw-group simulation-group">
+        <summary class="tw-head">
+          <span class="tw-cap">Simulation Tasks</span>
+        </summary>
+        <ul class="tw-guides">
+          <li>
+            <a href="simulation.html" >Overview</a>
+          </li>
+          <li>
+            <a href="task-id-map.html" >Task IDs and Names</a>
+          </li>
+          <li>
+            <a href="embodiments.html" >Embodiments &amp; Splits</a>
+          </li>
+          <li>
+            <a href="domain-randomization.html" >Domain Randomization</a>
+          </li>
+          <li>
+            <a href="parallel-environments.html" >Parallel Environments</a>
+          </li>
+        </ul>
+        <div class="simulation-branches">
+          <details class="tw-group ts" >
+            <summary><span class="tw-cap">Target Selection</span><span class="tw-n" title="Task pages">18</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="01" href="pick-parcel.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pick Parcel</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="02" href="sort-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Sort Parcels</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="03" href="build-largest-number.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="05" href="probe-buttons.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Probe Buttons</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="14" href="reload-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Reload Order</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="22" href="spell-rondo.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="26" href="find-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Find Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="35" href="pack-order.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pack Order</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="39" href="dispatch-parcels.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Dispatch Parcels</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="44" href="flip-parcel.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Flip Parcel</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="47" href="complete-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Complete Kit</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="48" href="assemble-kit.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Assemble Kit</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="54" href="build-largest-number-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="56" href="spell-rondo-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="57" href="find-ball-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Find Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="66" href="build-largest-number-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Build Largest Number</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="72" href="spell-rondo-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Spell RONDO</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="73" href="find-ball-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Find Ball</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group pe" >
+            <summary><span class="tw-cap">Precise Execution</span><span class="tw-n" title="Task pages">15</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="04" href="match-rod-and-groove.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Match Rod and Groove</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="09" href="slice-banana.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Slice Banana</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="10" href="stack-bowls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="11" href="slot-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Slot Tools</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="17" href="pull-yellow-book.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="21" href="fetch-wrench.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch Wrench</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="23" href="block-wind.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Block Wind</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="36" href="nest-bowl-sets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Nest Bowl Sets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="40" href="rack-two-mugs.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Rack Two Mugs</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="50" href="build-pyramid.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Build Pyramid</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="53" href="stack-bowls-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="55" href="pull-yellow-book-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="58" href="harvest-tomato.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Harvest Tomato</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="68" href="stack-bowls-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stack Bowls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="70" href="pull-yellow-book-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Pull Yellow Book</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group mp" >
+            <summary><span class="tw-cap">Motion Prediction</span><span class="tw-n" title="Task pages">11</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="12" href="hang-mug.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Hang Mug</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="13" href="stamp-sheets.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="18" href="catch-balls.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Catch Balls</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="24" href="bank-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Bank Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="25" href="clear-track.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Clear Track</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="34" href="bank-hidden-ball.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Bank Hidden Ball</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="43" href="fetch-tool-from-box.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Fetch Tool from Box</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="49" href="insert-pins.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Insert Pins</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="59" href="stamp-sheets-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="61" href="load-eggs.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Load Eggs</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="69" href="stamp-sheets-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stamp Sheets</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group rc" >
+            <summary><span class="tw-cap">Reactive Control</span><span class="tw-n" title="Task pages">21</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="06" href="fill-cup.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fill Cup</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="07" href="stop-leak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="08" href="collect-distillate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Collect Distillate</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="15" href="titrate-solution.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Titrate Solution</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="16" href="separate-layers.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Separate Layers</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="19" href="fetch-iced-drink.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="27" href="sear-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Sear Steak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="28" href="dose-antifoam.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Dose Antifoam</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="29" href="derust-plate.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Derust Plate</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="30" href="plate-copper.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Plate Copper</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="32" href="carbonate-limewater.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Carbonate Limewater</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="45" href="brew-coffee.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Brew Coffee</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="51" href="fetch-iced-drink-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="52" href="stop-leak-dual-arm.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="60" href="tilt-tray.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Tilt Tray</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="62" href="catch-jet.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Catch Jet</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="63" href="pour-agar.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Agar</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="64" href="swirl-flask.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Swirl Flask</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="65" href="pour-tea.html" >
+                <span class="marks"><i class="mk dd" aria-label="2D · Dual-arm dexterous hands">2D</i></span><span class="nm">Pour Tea</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="67" href="stop-leak-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Stop Leak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="71" href="fetch-iced-drink-dex.html" >
+                <span class="marks"><i class="mk sd" aria-label="1D · Single-arm dexterous hand">1D</i></span><span class="nm">Fetch Iced Drink</span>
+              </a></li>
+            </ul>
+          </details>
+          <details class="tw-group lh" >
+            <summary><span class="tw-cap">Long-Horizon Planning</span><span class="tw-n" title="Task pages">8</span></summary>
+            <ul>
+              <li><a class="tw-row" data-task-number="20" href="pack-and-ship-carton.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Pack and Ship Carton</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="31" href="burn-iron.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Burn Iron</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="33" href="clear-and-pack-obstacles.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Clear and Pack Obstacles</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="37" href="separate-and-assay-sample.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Separate and Assay Sample</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="38" href="process-iron-wire.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Process Iron Wire</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="41" href="fetch-and-serve-steak.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Fetch and Serve Steak</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="42" href="prop-and-sort-tools.html" >
+                <span class="marks"><i class="mk sg" aria-label="1G · Single-arm gripper">1G</i></span><span class="nm">Prop and Sort Tools</span>
+              </a></li>
+              <li><a class="tw-row" data-task-number="46" href="light-lamp-and-recycle-match.html" >
+                <span class="marks"><i class="mk dg" aria-label="2G · Dual-arm gripper">2G</i></span><span class="nm">Light Lamp and Recycle Match</span>
+              </a></li>
+            </ul>
+          </details>
+        </div>
+      </details>
+      <a class="community-link" href="community.html" >Community</a>
+      <a class="community-link" href="https://ruabench.github.io/leaderboard/">Leaderboard</a>
+    </nav>
+  </aside>
+  <div class="main-frame">
+    <aside class="toc"><div class="toc-inner"><h2>On this page</h2>
+      <ul><li class="lvl1"><a href="#content">Simulation Console</a></li><li class="lvl2"><a href="#install">Install the environment</a></li><li class="lvl2"><a href="#connect">Configuration</a></li><li class="lvl3"><a href="#connect-host">Simulation host</a></li><li class="lvl3"><a href="#connect-client">Remote client</a></li><li class="lvl2"><a href="#start">Launch the console</a></li><li class="lvl2"><a href="#prompts">Skydive prompts</a></li><li class="lvl3"><a href="#automatic">Automate the test</a></li><li class="lvl3"><a href="#manual">Start the episode yourself</a></li></ul>
+    </div></aside>
+    <main id="content" data-center-headers class="guide-page">
+      <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">Docs · Usage</span></div>
+<article class="markdown guide-body">
+<h1>Simulation Console</h1>
+<p class="lead">The simulation console supports Skydive. Run the simulation on a Linux host, then open the console in a browser on that host or on another Linux, macOS, or Windows computer.</p>
+<h2 id="install"><a aria-hidden="true" class="anchor" href="#install">#</a>Install the environment</h2>
+<p>On the Linux host, use a revision of <a href="https://github.com/RLinf/RUABench/tree/1dec5a91e447f012cf9772216675380ac7c92042" rel="noopener noreferrer" target="_blank">RUABench</a> that includes <code>scripts/skydive/</code> and run the commands below from the repository root. Skip the first and last lines if you have already <a href="installation.html#installation-simulator">installed Isaac Sim</a> and <a href="installation.html#installation-download-the-assets">downloaded the scene assets</a>.</p>
+<div class="codebox"><div class="codebar"><span>Bash · Install dependencies</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code><span class="tok-command">bash</span> scripts/install.sh isaac
+<span class="tok-command">bash</span> scripts/install.sh planner
+<span class="tok-command">export</span> PATH=<span class="tok-string">"$HOME/.local/bin:$HOME/.cargo/bin:$PATH"</span>
+<span class="tok-command">uv</span> <span class="tok-command">pip</span> install <span class="tok-option">--python</span> .venv-isaac/bin/<span class="tok-command">python</span> Pillow av==<span class="tok-number">16.1</span>.<span class="tok-number">0</span>
+<span class="tok-command">bash</span> scripts/download_assets.sh <span class="tok-option">--dir</span> ./assets</code></pre></div>
+<p>The machine opening the browser needs Python 3.9 or later. For remote access, it also needs an OpenSSH client and a matching RUABench checkout.</p>
+<h2 id="connect"><a aria-hidden="true" class="anchor" href="#connect">#</a>Configuration</h2>
+<h3 id="connect-host"><a aria-hidden="true" class="anchor" href="#connect-host">#</a>Simulation host</h3>
+<p>Create <code>~/.config/ruabench/skydive.env</code> once from the repository root:</p>
+<div class="codebox"><div class="codebar"><span>Bash · Create host config</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code>mkdir <span class="tok-option">-p</span> <span class="tok-string">"$HOME/.config/ruabench"</span>
+cp <span class="tok-option">-n</span> scripts/skydive/remote-env.example.sh <span class="tok-string">"$HOME/.config/ruabench/skydive.env"</span>
+chmod <span class="tok-number">600</span> <span class="tok-string">"$HOME/.config/ruabench/skydive.env"</span></code></pre></div>
+<p>The template assumes the repository lives at <code>~/RUABench</code> with assets in <code>~/RUABench/assets</code>. If your checkout is elsewhere, set <code>RUABENCH_PROJECT_ROOT</code> to its absolute path. If assets are stored separately, point <code>RUABENCH_USD_ASSETS</code> to the directory containing <code>scenes/</code> and <code>robots/</code>.</p>
+<h3 id="connect-client"><a aria-hidden="true" class="anchor" href="#connect-client">#</a>Remote client</h3>
+<p>Skip this if you open the browser directly on the Linux host. Otherwise, confirm that SSH login to the host works, copy <code>settings.example.json</code> to <code>settings.json</code> inside <code>scripts/skydive/</code>, set <code>host</code> to your SSH alias, hostname, or IPv4 address, and keep <code>idle</code> as <code>true</code> to pick a task before starting an episode:</p>
+<div class="codebox"><div class="codebar"><span>settings.json</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code>{
+  <span class="tok-string">"host"</span>: <span class="tok-string">"simulation-host"</span>,
+  <span class="tok-string">"idle"</span>: <span class="tok-command">true</span>
+}</code></pre></div>
+<h2 id="start"><a aria-hidden="true" class="anchor" href="#start">#</a>Launch the console</h2>
+<p>Go to <code>scripts/skydive/</code> on the machine running your browser. On the Linux host itself, pass <code>--local</code> to run locally and ignore any <code>host</code> saved in <code>settings.json</code>:</p>
+<div class="codebox"><div class="codebar"><span>Bash · Local Linux</span><button class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code>./start.sh <span class="tok-option">--local</span> <span class="tok-option">--idle</span></code></pre></div>
+<p>From a remote machine, run the launcher for your OS. Each reads <code>settings.json</code> from the same directory.</p>
+<div class="table-wrap"><table aria-label="Remote launch" class="data guide-table"><thead><tr><th scope="col">Operating system</th><th scope="col">How to launch</th></tr></thead><tbody>
+<tr><th scope="row">Linux</th><td data-label="How to launch">Run <code>./start.sh</code> in a terminal.</td></tr>
+<tr><th scope="row">macOS</th><td data-label="How to launch">Double-click <code>Start-Mac.command</code>, or run <code>./Start-Mac.command</code> in Terminal.</td></tr>
+<tr><th scope="row">Windows</th><td data-label="How to launch">Double-click <code>Start-Windows.cmd</code>, or run <code>.\Start-Windows.cmd</code> in PowerShell.</td></tr>
+</tbody></table></div>
+<p>Your browser opens <code>http://127.0.0.1:8765/</code> automatically. Keep the terminal running.</p>
+<h2 id="prompts"><a aria-hidden="true" class="anchor" href="#prompts">#</a>Skydive prompts</h2>
+<p>No prompt is needed to launch the console. Choose one of the two workflows below.</p>
+<h3 id="automatic"><a aria-hidden="true" class="anchor" href="#automatic">#</a>Automate the test</h3>
+<p>Before the episode starts, send Codex the prompt below along with the task ID, layout seed and timing mode. The prompt asks Codex to start the episode, hand control to Skydive and collect the results.</p>
+<div class="codebox prompt-text"><div class="codebar"><span>Send to Codex</span><button aria-label="Copy the setup prompt for Codex" class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code>Run one RUABench trial with Skydive. Handle setup, handoff, monitoring and results. Leave all robot actions to Skydive. Do not give it a solution or take over the controls.
+
+1. On the workstation, open scripts/skydive in the repository. Check my full task ID, seed, timing mode, tactile setting and recording request. Run python3 start.py --show-config to confirm the host, remote profile and local port. Report any missing settings or permissions. Keep SSH host verification enabled. Never include passwords or private keys in prompts.
+2. Check the local URL for an existing console. If an episode exists, verify its task, seed, mode and ID. Take over only an episode I explicitly selected and have not already assigned to Skydive. Resolve any mismatch, loading state or uncertainty before proceeding. Do not restart or reset.
+3. For a new episode, run python3 start.py --list-tasks and then python3 start.py --check --task TASK_ID --seed SEED --mode MODE with the requested values in place of the uppercase placeholders. Use --tactile or --no-tactile on the check and launch commands to match the requested sensing option. Stop and report a failed check or no idle GPU. If the local service is absent, run python3 start.py --idle --open in a separate terminal and keep it running. Reuse an idle service. Reuse any --config file and --remote-profile name with every start.py command. In the standalone package, run these commands next to start.py.
+4. Create a fresh Skydive session. Select the local console window and verify that Skydive can see it and use the mouse and keyboard. Start any requested screen recording. If the page is in Chinese, click EN before handing over control. In Session (the timing mode button), choose the task, mode, seed and sensing option. Click Start episode once. Skip this step for an existing episode. Online timing starts as soon as the episode loads.
+5. Once both views and the state are ready, run python3 -m app.prompt --lang en in the same directory. Pass --port with the actual port if overridden. Match the output to the task and episode. Send the full output verbatim to Skydive once. Keep these setup instructions separate. Keep the console visible and avoid stealing focus.
+6. Monitor frame timestamps, simulation time and receipts. If Skydive reports a slow connection, check its activity and the console separately. Never resend an uncertain command, end the episode on its behalf, change seeds or retry the trial. Record and report problems.
+7. After the native report arrives, download JSON from History. Match run.episode to run.report.episode_id. Report the task, seed, mode, episode ID, action count (length of actions), keyboard action count (source is keyboard), valid, success, score, at_score and any anomalies. Use only run.report for scores and leave missing values blank. Stop any requested screen recording, verify the file and report its path. Keep the records and local service available, then stop.</code></pre></div>
+<h3 id="manual"><a aria-hidden="true" class="anchor" href="#manual">#</a>Start the episode yourself</h3>
+<p>Click the timing mode in the top bar, choose a task and click <strong>Start episode</strong>. Once both the global and wrist views are ready, select the console window in Skydive and send it the prompt below.</p>
+<div class="codebox prompt-text"><div class="codebar"><span>Send to Skydive</span><button aria-label="Copy the task prompt for Skydive" class="copy" type="button">Copy</button></div>
+<pre tabindex="0"><code>Use the open RUABench console to complete the current episode. Follow the task instruction at the top of the page. If the text is truncated, open Task details, read the full goal and close the dialog. Stop if the task or episode differs from the one requested.
+
+Use the global and wrist views and the measured pose. In timed modes, act immediately without narrating a plan. Offline mode pauses between commands.
+Click the task title to focus the page. Press K if keyboard control is off. If you need the active arm's shortcuts, press / and close the help dialog after reading. Tap one key at a time and wait for each receipt. Press comma to read the measured state. Check keyboard control after switching windows.
+Click a camera view to read a point in the active arm's base frame. Check the step size and units before moving. Use Quick move when available. For two arms, select one in the header. After switching, check the wrist view, pick a fresh point and re-enable the keyboard. Keyboard input controls the active arm. To move both arms together, pick one action per side under Both arms, click Run together once and check both results. Use each arm’s own base frame and avoid crossing paths.
+If the view goes stale or the outcome is unknown, stop and check History and the current state. Never repeat an unconfirmed action. Report any unresolved issue.
+Use only visible console controls. Do not reset, start another episode, access the backend or run scripts. Once the goal is met, click Finish and confirm if the episode is still running. Stop when it ends or the episode ID changes. Briefly report the last receipt and the displayed result.</code></pre></div>
+</article>
+      <nav class="pagination">
+<a href="policy-integration.html" rel="prev"><span>‹ Prev</span><strong>Policy Integration</strong></a><a href="configuration.html" rel="next"><span>Next ›</span><strong>Configurations</strong></a>      </nav>
+    </main>
+  </div>
+</div>
+<footer class="foot">
+  <div aria-hidden="true" class="flag"></div>
+  <div class="foot-in"><img class="logo-dark" alt="RUABench" height="592" src="assets/brand/logo.svg" width="2181">
+<img class="logo-light" alt="RUABench" height="592" src="assets/brand/logo-light.svg" width="2181">
+    <span>The world doesn&#39;t wait · RUABench Wiki</span>
+  </div>
+</footer>
+<div class="search-modal" hidden>
+  <div aria-label="Search" class="search-dialog" role="dialog">
+    <div class="search-head"><input aria-label="Search query" placeholder="Search guides, tasks and embodiments…" type="search"><button class="search-close" type="button">Esc</button></div>
+    <ul class="search-results"></ul>
+  </div>
+</div>
+<dialog class="lightbox" aria-label="Image preview">
+  <button type="button" class="lightbox-close" aria-label="Close preview">×</button>
+  <div class="lightbox-view"><button type="button" class="lightbox-zoom" aria-label="Toggle original size" aria-pressed="false"><img alt=""></button></div>
+  <p></p>
+</dialog>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/portal.js"></script>
+<script async src="/js/visits.js?v=1"></script>
+</body>
+</html>

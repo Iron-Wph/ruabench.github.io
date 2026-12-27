@@ -59,6 +59,9 @@
             <a href="policy-integration.html" >策略接入</a>
           </li>
           <li>
+            <a href="interactive-console.html" >仿真操控台</a>
+          </li>
+          <li>
             <a href="configuration.html" aria-current="page">配置</a>
           </li>
           <li>
@@ -359,12 +362,12 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>本页目录</h2>
-      <ul><li class="lvl1"><a href="#content">配置</a></li><li class="lvl2"><a href="#configuration-how-settings-combine">配置覆盖顺序</a></li><li class="lvl2"><a href="#configuration-inspect-a-resolved-configuration">查看解析后的配置</a></li><li class="lvl2"><a href="#offline-and-realtime-settings">离线与实时运行配置</a></li><li class="lvl2"><a href="#configuration-choose-the-embodiment">选择本体</a></li><li class="lvl2"><a href="#configuration-use-a-frozen-layout">使用固定布局</a></li><li class="lvl2"><a href="#cli-reference">命令行参数速查</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">配置</a></li><li class="lvl2"><a href="#configuration-how-settings-combine">配置覆盖顺序</a></li><li class="lvl2"><a href="#configuration-inspect-a-resolved-configuration">查看解析后的配置</a></li><li class="lvl2"><a href="#camera-yaml">相机：开启深度或扩大视野</a></li><li class="lvl2"><a href="#robot-yaml">机器人：核对布局、模型和关节</a></li><li class="lvl2"><a href="#render-yaml">渲染：对比接触阴影</a></li><li class="lvl2"><a href="#save-settings">保存配置以便复现</a></li><li class="lvl2"><a href="#offline-and-realtime-settings">离线与实时运行配置</a></li><li class="lvl2"><a href="#configuration-choose-the-embodiment">选择本体</a></li><li class="lvl2"><a href="#configuration-use-a-frozen-layout">使用固定布局</a></li><li class="lvl2"><a href="#cli-reference">命令行参数速查</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers class="guide-page">
       <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">文档 · 使用指南</span></div><article class="markdown guide-body"><h1>配置</h1>
 <p class="lead">启动 GPU 工作进程前，先检查任务、本体、渲染与设备的最终合并配置。</p>
-<nav aria-label="快速跳转" class="guide-jump"><a href="#offline-and-realtime-settings">离线与实时运行配置 ↓</a><a href="#cli-reference">命令行参数速查 ↓</a><a href="policy-integration.html#embodiment-contracts">本体接口规范 →</a></nav>
+<nav aria-label="快速跳转" class="guide-jump"><a href="#camera-yaml">相机 ↓</a><a href="#robot-yaml">机器人 ↓</a><a href="#render-yaml">渲染 ↓</a><a href="#offline-and-realtime-settings">离线与实时运行配置 ↓</a><a href="#cli-reference">命令行参数速查 ↓</a><a href="policy-integration.html#embodiment-contracts">本体接口规范 →</a></nav>
 <h2 id="configuration-how-settings-combine"><a aria-hidden="true" class="anchor" href="#configuration-how-settings-combine">#</a>配置覆盖顺序</h2>
 <p>RUABench 先读取基础 YAML，再应用任务默认项和覆盖项，随后合并指定的变体与命令行参数。后写入的设置优先，字典逐级合并，列表整体替换。</p>
 <div class="table-wrap"><table aria-label="配置层 文件或参数" class="data"><thead><tr><th scope="col">配置层</th><th scope="col">文件或参数</th></tr></thead><tbody>
@@ -374,15 +377,65 @@
 <tr><td>运行参数</td><td>例如 <code>--robot-config</code>、<code>--rendering-config</code> 和 <code>--difficulty</code>。</td></tr>
 </tbody></table></div>
 <h2 id="configuration-inspect-a-resolved-configuration"><a aria-hidden="true" class="anchor" href="#configuration-inspect-a-resolved-configuration">#</a>查看解析后的配置</h2>
-<p><a href="installation.html#installation-download-the-assets">准备好场景资产</a>后，在仓库根目录检查 <code>W-U08-DEX</code> 的 FR3 + Sharpa 配置。以下命令只打印解析后的 JSON，不启动仿真器。</p>
-<div class="codebox"><div class="codebar"><span>Bash · 打印合并配置</span><button class="copy" type="button">复制</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--check-config</span></code></pre></div>
+<p><a href="installation.html#installation-download-the-assets">准备好场景资产</a>后，在仓库根目录运行下面两条命令，第一条打印 <code>W-U08-DEX</code> 的默认配置，第二条打印同一任务开启深度图后的配置，两条命令都只输出 JSON，不启动仿真器。</p>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button">复制</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--check-config</span>
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--camera</span> <span class="tok-option">--depth</span> <span class="tok-option">--check-config</span></code></pre></div>
+<h2 id="camera-yaml"><a aria-hidden="true" class="anchor" href="#camera-yaml">#</a>相机：开启深度或扩大视野</h2>
+<p>下表列出 <code>ruabench/configs/cameras/standard.yaml</code> 中的相机默认值。</p>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">参数</th><th scope="col">用途与调整建议</th></tr></thead><tbody>
+<tr><th scope="row"><code>enabled</code>, <code>depth</code></th><td data-label="用途与调整建议">默认开启相机，关闭深度。深度沿光轴测量，单位为米。</td></tr>
+<tr><th scope="row"><code>width</code>, <code>height</code>, <code>frequency_hz</code></th><td data-label="用途与调整建议">默认 640 × 480 像素，目标 20 Hz。改分辨率前确认策略接受的图像尺寸。</td></tr>
+<tr><th scope="row"><code>position_m</code>, <code>target_m</code>, <code>up_vector</code></th><td data-label="用途与调整建议">主相机的位置与注视点以米为单位。向上向量决定画面朝向。</td></tr>
+<tr><th scope="row"><code>vertical_fov_degrees</code></th><td data-label="用途与调整建议">主相机 42°，腕相机 110°。增大视场角可看到更多桌面，印章在图中会变小。</td></tr>
+<tr><th scope="row"><code>wrist.parent_frame</code>, <code>wrist.position_m</code>, <code>wrist.orientation_wxyz</code></th><td data-label="用途与调整建议">依次指定腕相机的安装部件、在该部件坐标系中的三维位置（x、y、z，单位为米）和朝向（四元数顺序为 w、x、y、z）。</td></tr></tbody></table></div>
+<p>使用 <code>--camera-config</code> 指定相机配置文件时，RUABench 不会自动加载该机型的腕相机配置。下例中的 <code>wrist</code> 部分保留了 FR3 腕相机的安装位置和朝向。</p>
+<div class="codebox"><div class="codebar"><span>camera.yaml</span><button class="copy" type="button">复制</button></div><pre tabindex="0"><code>vertical_fov_degrees: <span class="tok-number">55.0</span>
+wrist:
+  parent_frame: fr3_link7
+  position_m: [<span class="tok-option">-0</span>.<span class="tok-number">04914392010181657</span>, <span class="tok-number">0.04914392010181658</span>, <span class="tok-number">0.182</span>]
+  orientation_wxyz: [<span class="tok-number">0.7687142369587255</span>, <span class="tok-number">0.5124761579724839</span>, <span class="tok-number">0.2122745750250593</span>, <span class="tok-number">0.31841186253758946</span>]</code></pre></div>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button">复制</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--camera-config</span> camera.yaml <span class="tok-option">--check-config</span></code></pre></div>
+<p>换用其他机器人时，打开对应的模型 YAML，找到 <code>wrist_camera</code> 指向的文件，从中复制该机型的 <code>wrist</code> 设置。本例使用 <code>ruabench/configs/cameras/fr3_sharpa_wrist.yaml</code>。</p>
+<h2 id="robot-yaml"><a aria-hidden="true" class="anchor" href="#robot-yaml">#</a>机器人：核对布局、模型和关节</h2>
+<p>从任务 <code>task.yaml</code> 的 <code>defaults.robot</code> 找到布局文件。以下是随仓库提供的完整布局。</p>
+<div class="codebox"><div class="codebar"><span>ruabench/configs/robots/fr3_sharpa.yaml</span><button class="copy" type="button">复制</button></div><pre tabindex="0"><code>joint_control_hz: <span class="tok-number">200</span>
+motion:
+  device: <span class="tok-command">null</span>
+arms:
+  panda:
+    model: models/fr3_sharpa.yaml
+    position_m: [<span class="tok-option">-0</span>.<span class="tok-number">56</span>, <span class="tok-number">0.0</span>, <span class="tok-number">0.852</span>]
+    orientation_wxyz: [<span class="tok-number">1.0</span>, <span class="tok-number">0.0</span>, <span class="tok-number">0.0</span>, <span class="tok-number">0.0</span>]</code></pre></div>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button">复制</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--robot-config</span> ruabench/configs/robots/fr3_sharpa.yaml <span class="tok-option">--check-config</span></code></pre></div>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">参数</th><th scope="col">用途与调整建议</th></tr></thead><tbody>
+<tr><th scope="row"><code>joint_control_hz</code></th><td data-label="用途与调整建议">关节控制频率为 200 Hz，与相机的 20 Hz 分开设置。</td></tr>
+<tr><th scope="row"><code>arms.panda.model</code></th><td data-label="用途与调整建议">这里的 <code>panda</code> 是臂标识。模型路径相对布局文件解析，实际加载 FR3 和 Sharpa 灵巧手。</td></tr>
+<tr><th scope="row"><code>position_m</code>, <code>orientation_wxyz</code></th><td data-label="用途与调整建议">基座位置（米）与旋转四元数。双臂布局 <code>robots/arx5_dual.yaml</code> 分别设置 <code>left</code> 和 <code>right</code>。</td></tr></tbody></table></div>
+<p>允许替换机器人时，传入完整布局，原有的 <code>arms</code> 不会自动补齐。检查 <code>robots/models/fr3_sharpa.yaml</code> 的 <code>tool_frame</code>、腕部挂载和关节顺序。本例有 7 个臂关节和 22 个手关节，接入策略时按本体接口核对动作格式。</p>
+<h2 id="render-yaml"><a aria-hidden="true" class="anchor" href="#render-yaml">#</a>渲染：对比接触阴影</h2>
+<p>用 <code>--mode realtime</code> 选择实时计时。本任务通过 <code>defaults.realtime_rendering</code> 选用 <code>rendering/realtime_single.yaml</code>。将下列内容保存为 <code>render.yaml</code>，仅关闭环境光遮蔽（AO）。</p>
+<div class="codebox"><div class="codebar"><span>render.yaml</span><button class="copy" type="button">复制</button></div><pre tabindex="0"><code>settings:
+  enable_ambient_occlusion: <span class="tok-command">false</span></code></pre></div>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button">复制</button></div><pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--mode</span> realtime <span class="tok-option">--check-config</span>
+<span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--mode</span> realtime <span class="tok-option">--rendering-config</span> render.yaml <span class="tok-option">--check-config</span></code></pre></div>
+<p>对比两次输出中的 <code>settings</code>。AO 应从 <code>true</code> 变为 <code>false</code>，抗锯齿仍为 DLSS。实际评测时固定种子、视角与分辨率，对比指缝阴影和实时因子。</p>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">参数</th><th scope="col">用途与调整建议</th></tr></thead><tbody>
+<tr><th scope="row"><code>antialiasing_mode</code></th><td data-label="用途与调整建议">比较离线 DLAA 与实时 DLSS 下的物体边缘。</td></tr>
+<tr><th scope="row"><code>samples_per_pixel</code>, <code>enable_dl_denoiser</code></th><td data-label="用途与调整建议">每像素采样数和降噪开关。实时预设每像素采样一次并开启降噪。</td></tr>
+<tr><th scope="row"><code>enable_ambient_occlusion</code></th><td data-label="用途与调整建议">控制缝隙和接触处的暗部。</td></tr>
+<tr><th scope="row"><code>enable_reflections</code>, <code>enable_global_illumination</code></th><td data-label="用途与调整建议">分别控制反射和间接光照。实时预设均关闭。</td></tr></tbody></table></div>
+<h2 id="save-settings"><a aria-hidden="true" class="anchor" href="#save-settings">#</a>保存配置以便复现</h2>
+<p>将 <code>W-U08-DEX</code> 开启深度图后的配置保存到新目录。</p>
+<div class="codebox"><div class="codebar"><span>Bash</span><button class="copy" type="button">复制</button></div>
+<pre tabindex="0"><code><span class="tok-command">python</span> <span class="tok-option">-m</span> ruabench run <span class="tok-option">--task</span> W-U08-DEX <span class="tok-option">--camera</span> <span class="tok-option">--depth</span> <span class="tok-option">--resolve-only</span> <span class="tok-option">--output</span> runs/stamp-depth-config</code></pre></div>
+<p>在 resolved.yaml 中核对相机视图、分辨率、深度开关、机器人本体与渲染参数。记录策略使用的图像输入和动作格式。渲染参数可能改变模型看到的阴影和细节。</p>
 <h2 id="offline-and-realtime-settings"><a aria-hidden="true" class="anchor" href="#offline-and-realtime-settings">#</a>离线与实时运行配置</h2>
 <p>四种时间档位的倍率与实时阈值见<a href="evaluation-protocol.html#evaluation-protocol-match-the-trial-conditions">评测协议与计时</a>。单集评测默认离线，通过 <code>--mode realtime</code> 或 <code>--difficulty low|medium|realtime</code> 切换在线档位；套件评测通过 <code>--speeds offline,low,medium,realtime</code> 指定档位。在线评测时，建议将策略地址设为同端口 <code>--endpoint ws://127.0.0.1:&lt;port&gt;</code>，以二进制图像帧免去 PNG/base64 编解码开销。</p>
 <p><strong>默认渲染配置（按模式自动切换，无需手动修改）</strong>：</p>
 <div class="table-wrap"><table aria-label="模式与任务类型 默认渲染 YAML 核心设置" class="data"><thead><tr><th scope="col">模式与任务类型</th><th scope="col">默认渲染 YAML</th><th scope="col">核心设置</th></tr></thead><tbody>
-<tr><td>离线模式（全部任务）</td><td><code>ruabench/configs/rendering/offline.yaml</code></td><td>画质优先：DLAA，开启反射、全局光照与半透明。</td></tr>
+<tr><td>离线模式</td><td><code>ruabench/configs/rendering/offline.yaml</code></td><td>离线预设采用 DLAA，默认开启反射、全局光照和半透明。部分任务（如 <code>W-U08-DEX</code>）会关闭半透明。</td></tr>
 <tr><td>实时 · 单臂任务（42 项夹爪、8 项灵巧手）</td><td><code>ruabench/configs/rendering/realtime_single.yaml</code></td><td>性能优先：DLSS、1 spp、降噪，关闭反射与全局光照，<strong>开启环境光遮蔽（AO）</strong>。</td></tr>
-<tr><td>实时 · 双臂夹爪任务（18 项）</td><td><code>ruabench/configs/rendering/realtime_bimanual.yaml</code></td><td>性能优先：DLSS、1 spp、降噪，关闭反射与全局光照，<strong>关闭 AO</strong> 以保证三路相机 20 Hz 流畅。</td></tr>
+<tr><td>实时 · 双臂夹爪任务（18 项）</td><td><code>ruabench/configs/rendering/realtime_bimanual.yaml</code></td><td>性能优先：DLSS、1 spp、降噪，关闭反射与全局光照，<strong>关闭 AO</strong>，降低三路相机的渲染开销。</td></tr>
 <tr><td>实时 · 双臂灵巧手任务（5 项）</td><td><code>ruabench/configs/rendering/realtime_bimanual_sharpa.yaml</code></td><td>性能优先：DLSS、1 spp、降噪，关闭反射与全局光照，<strong>开启 AO</strong> 保留手指与物体接触阴影。</td></tr>
 </tbody></table></div>
 <p>可用 <code>--check-config</code> 查看实时模式下实际生效的渲染与设备参数；需要自定义画质时，复制对应 YAML 修改后通过 <code>--rendering-config</code> 传入：</p>
@@ -466,7 +519,7 @@
 <p class="guide-links">参数定义 · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/runner/arguments.py" rel="noopener noreferrer" target="_blank">run ↗</a> · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/runner/evaluation/launcher.py" rel="noopener noreferrer" target="_blank">eval ↗</a> · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/runner/evaluation/run/batch.py" rel="noopener noreferrer" target="_blank">suite ↗</a> · <a href="https://github.com/RLinf/RUABench/blob/main/ruabench/runner/evaluation/report/summary.py" rel="noopener noreferrer" target="_blank">metrics ↗</a></p>
 </article>
       <nav class="pagination">
-<a href="policy-integration.html" rel="prev"><span>‹ 上一页</span><strong>策略接入</strong></a><a href="evaluation-protocol.html" rel="next"><span>下一页 ›</span><strong>模型评测</strong></a>      </nav>
+<a href="interactive-console.html" rel="prev"><span>‹ 上一页</span><strong>仿真操控台</strong></a><a href="evaluation-protocol.html" rel="next"><span>下一页 ›</span><strong>模型评测</strong></a>      </nav>
     </main>
   </div>
 </div>

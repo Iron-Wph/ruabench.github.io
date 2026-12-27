@@ -59,6 +59,9 @@
             <a href="policy-integration.html" >Policy Integration</a>
           </li>
           <li>
+            <a href="interactive-console.html" >Simulation Console</a>
+          </li>
+          <li>
             <a href="configuration.html" >Configurations</a>
           </li>
           <li>
@@ -359,28 +362,33 @@
   </aside>
   <div class="main-frame">
     <aside class="toc"><div class="toc-inner"><h2>On this page</h2>
-      <ul><li class="lvl1"><a href="#content">RUABench Submission</a></li><li class="lvl2"><a href="#submission-checklist">Pre-Submission Checklist</a></li><li class="lvl2"><a href="#submission-materials">Submission Package</a></li><li class="lvl2"><a href="#submission-process">How to Submit</a></li></ul>
+      <ul><li class="lvl1"><a href="#content">RUABench Submission</a></li><li class="lvl2"><a href="#submission-checklist">Submit local results and reproduction steps</a></li><li class="lvl2"><a href="#submission-materials">Submission Package</a></li><li class="lvl2"><a href="#submission-process">Apply through the website</a></li><li class="lvl2"><a href="#submission-privacy">Code, weights and privacy</a></li></ul>
     </div></aside>
     <main id="content" data-center-headers class="guide-page">
       <div class="kicker"><span class="tag red">RUABench</span><span class="kicker-t">Docs · Usage</span></div><article class="markdown guide-body"><h1>RUABench Submission</h1>
-<p class="lead">Verify coverage and artifacts from your suite run, then submit your results for the public leaderboard.</p>
-
-<h2 id="submission-checklist"><a aria-hidden="true" class="anchor" href="#submission-checklist">#</a>Pre-Submission Checklist</h2>
-<ul>
-<li><strong>Matched track and tiers.</strong> Evaluate on one of the four official embodiment tracks (<code>panda_gripper</code>, <code>fr3_sharpa</code>, <code>dual_arx5_gripper</code>, or <code>dual_arx5_sharpa</code>) and compare against methods on the same track and timing tiers.</li>
-<li><strong>Complete valid coverage.</strong> Confirm that <code>Valid</code> matches the planned trial count for every submitted tier, with <code>scope.missing == 0</code> and <code>scope.incomplete == 0</code> in each <code>&lt;tier&gt;/summary.json</code>.</li>
-<li><strong>Real model weights.</strong> Use trained, non-mock checkpoints; mock servers are rejected for suite submissions.</li>
-</ul>
-
+<p class="lead"><a href="evaluation-protocol.html#reference-layouts">Reference layouts</a> are now available for local testing from <a href="https://huggingface.co/datasets/RLinf/RUABench" rel="noopener noreferrer" target="_blank">RLinf/RUABench</a> on Hugging Face. Only <strong>official evaluations on non-public layouts</strong> count toward the leaderboard.</p>
+<h2 id="submission-checklist"><a aria-hidden="true" class="anchor" href="#submission-checklist">#</a>Submit local results and reproduction steps</h2>
+<p>Participating teams should follow the <a href="evaluation-protocol.html#leaderboard-evaluate-a-pinned-suite">evaluation guide</a> to test locally and include setup instructions plus the commands to start and evaluate the model so the RUABench team can reproduce the run and publish official scores on the <a href="https://ruabench.github.io/leaderboard/">leaderboard</a>.</p>
 <h2 id="submission-materials"><a aria-hidden="true" class="anchor" href="#submission-materials">#</a>Submission Package</h2>
 <ol>
-<li><strong>Model and run metadata.</strong> Model name, policy kind and adapter, checkpoint tag, embodiment track, and evaluated timing tiers.</li>
-<li><strong>Suite summaries.</strong> <code>summary_table.md</code>, <code>summary_table.csv</code>, and per-tier <code>summary.json</code> files from the suite output directory.</li>
-<li><strong>Per-trial artifacts.</strong> <code>completed.json</code>, <code>result.json</code>, <code>episode_metrics.json</code>, and recorded videos (<code>review.mp4</code>, <code>wrist.mp4</code>) for verification.</li>
+<li><strong>Model and run metadata.</strong> Participating teams may apply per embodiment track, and each selected embodiment track must be evaluated across all four timing modes <strong>(<code>offline</code>, <code>low</code>, <code>medium</code>, <code>realtime</code>)</strong>. Specify the model name, policy kind and adapter, checkpoint tag, and selected embodiment track.
+<p>Within each submission, <strong>all tasks and all four timing modes for a given robot embodiment must use a single fixed policy system</strong>: model weights, the agent harness, prompt-generation rules, memory modules, tools, and skill library must be frozen before official evaluation and must not be switched by task or timing mode.</p>
+<p>The <strong>10 single-arm gripper compositional tasks</strong> are held out strictly for evaluation, and this restriction applies equally to <strong>robot-use agents</strong> and <strong>end-to-end policies</strong> (VLA, WAM, RL, etc.): on the single-arm gripper track, teams may train models or accumulate reusable memories and atomic skills only on the 32 atomic tasks, and <strong>must not</strong> use trajectories or rollouts from the 10 compositional tasks to train or fine-tune model weights, nor author task-specific descriptions, prompts, memory entries, <strong>task-specific skills</strong>, or hardcoded scripts for those 10 tasks (models may rely only on the public task instructions and descriptions returned by the environment and decompose steps online during evaluation).</p>
+</li>
+<li><strong>Reproduction instructions.</strong> Participating teams should provide setup steps, the model server startup command, and evaluation commands (including the suite or layout source used).</li>
+<li><strong>Local run artifacts.</strong> Participating teams should provide <code>summary_table.md</code>, <code>summary_table.csv</code>, per-tier <code>summary.json</code>, and <code>completed.json</code> from the suite output directory, along with per-trial <code>result.json</code>, <code>episode_metrics.json</code>, and recorded videos (<code>review.mp4</code>, <code>wrist.mp4</code>) for verification (or per-trial results and videos if testing on a single layout).</li>
 </ol>
-
-<h2 id="submission-process"><a aria-hidden="true" class="anchor" href="#submission-process">#</a>How to Submit</h2>
-<p>Open an issue on <a href="https://github.com/RLinf/RUABench/issues" rel="noopener noreferrer" target="_blank">GitHub Issues</a> with your summary tables and a link to the verification package. Once verified, results are added to the <a href="https://ruabench.github.io/leaderboard/" rel="noopener noreferrer" target="_blank">public leaderboard</a>.</p>
+<h2 id="submission-process"><a aria-hidden="true" class="anchor" href="#submission-process">#</a>Apply through the website</h2>
+<p>Participating teams can complete the <a href="https://ruabench.github.io/eval/">official evaluation form</a> as follows.</p>
+<ol>
+<li>Select an access method such as a model API, a policy server, or a checkpoint.</li>
+<li>Enter the team, organization, policy name, email, submission type, and robot embodiment, and choose a preferred contact channel.</li>
+<li>Review and acknowledge the evaluation protocol, then submit the application. The RUABench team will contact the participating team through the preferred channel (such as email) to arrange model access.</li>
+</ol>
+<h2 id="submission-privacy"><a aria-hidden="true" class="anchor" href="#submission-privacy">#</a>Code, weights and privacy</h2>
+<p>Participating teams decide whether to open-source their code and weights and can apply for official evaluation without making those materials public. To ensure reproducible runs and accurate inference-latency measurement across timing tiers, participating teams must provide reproducible inference code and the necessary model weights (or a mutually agreed private deployment or model interface) for official evaluation.</p>
+<p>The RUABench team respects the privacy of participating teams and uses private materials strictly within the agreed access scope for evaluation. The public leaderboard displays only official scores and model information agreed for publication. Without authorization from the participating team, the RUABench team will not disclose or redistribute private code, weights, or credentials.</p>
+<p>Participating teams should apply through the website and share private code, weights, and credentials via email or the channel arranged with the team.</p>
 </article>
       <nav class="pagination">
 <a href="evaluation-protocol.html" rel="prev"><span>‹ Prev</span><strong>Evaluation</strong></a><a href="common-issues.html" rel="next"><span>Next ›</span><strong>Common issues overview</strong></a>      </nav>
